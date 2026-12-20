@@ -8,14 +8,15 @@ add_library(cairn STATIC
 target_include_directories(cairn PRIVATE src)
 
 # TODO: Seperate modules (e.g. graphics)
-target_link_libraries(cairn PRIVATE engine_warnings)
+# add_subdirectory()
+target_link_libraries(cairn PUBLIC engine_sanitizers PRIVATE engine_warnings)
 
 # ----------------------------------------------------------------
 # Cairn tests
 # ----------------------------------------------------------------
 if(ENGINE_BUILD_TESTS)
     # Unit
-    add_subdirectory(unit)
+    add_subdirectory(tests/unit)
 
     # Integration
     # TODO: ...

@@ -33,12 +33,6 @@ include(cmake/Warnings.cmake)       # defines engine_warnings
 # ----------------------------------------------------------------
 find_package(Threads REQUIRED)      # For std::thread on older platforms
 
-# ----------------------------------------------------------------
-# Subdirs
-# ----------------------------------------------------------------
-add_subdirectory(cairn)
-add_subdirectory(editor)
-
 if(ENGINE_BUILD_TESTS)
     include(CTest)
     include(FetchContent)
@@ -52,3 +46,9 @@ if(ENGINE_BUILD_TESTS)
     list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)   # provides catch_discover_tests
     include(Catch)
 endif()
+
+# ----------------------------------------------------------------
+# Subdirs
+# ----------------------------------------------------------------
+add_subdirectory(cairn)
+# add_subdirectory(editor)

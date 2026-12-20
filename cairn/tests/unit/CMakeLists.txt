@@ -8,4 +8,4 @@ target_link_libraries(unit_tests PRIVATE
     Catch2::Catch2WithMain
 )
 
-catch_discover_tests(unit_tests TEST_PREFIX "unit" LABELS "unit_tests")
+catch_discover_tests(unit_tests TEST_PREFIX "unit." PROPERTIES LABELS "unit_tests")
