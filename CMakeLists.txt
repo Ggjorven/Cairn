@@ -38,3 +38,17 @@ find_package(Threads REQUIRED)      # For std::thread on older platforms
 # ----------------------------------------------------------------
 add_subdirectory(cairn)
 add_subdirectory(editor)
+
+if(ENGINE_BUILD_TESTS)
+    include(CTest)
+    include(FetchContent)
+
+    FetchContent_Declare(Catch2
+        GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+        GIT_TAG        v3.16.1
+        GIT_SHALLOW    TRUE)
+    FetchContent_MakeAvailable(Catch2)
+
+    list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)   # provides catch_discover_tests
+    include(Catch)
+endif()
