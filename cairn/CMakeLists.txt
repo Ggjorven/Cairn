@@ -1,15 +1,15 @@
 # ----------------------------------------------------------------
 # Cairn static library
 # ----------------------------------------------------------------
-add_library(cairn STATIC
-    src/main.cpp
-)
+add_subdirectory(core)
+add_subdirectory(graphics)
 
-target_include_directories(cairn PRIVATE src)
+add_library(cairn STATIC)
+add_library(Cairn::Cairn ALIAS cairn)
 
-# TODO: Seperate modules (e.g. graphics)
-# add_subdirectory()
-target_link_libraries(cairn PUBLIC engine_sanitizers PRIVATE engine_warnings)
+target_link_libraries(cairn
+    PUBLIC Cairn::Core Cairn::Graphics engine_sanitizers
+    PRIVATE engine_warnings)
 
 # ----------------------------------------------------------------
 # Cairn tests
