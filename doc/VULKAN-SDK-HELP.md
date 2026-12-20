@@ -21,8 +21,6 @@ This file contains instructions to help with installing the Vulkan SDK on any pl
     vulkaninfo --summary
     ```
 
-You also need a Vulkan-compatible graphics driver from your GPU manufacturer.
-
 ## Linux
 
 1. Download the latest Linux SDK tarball from [https://vulkan.lunarg.com/sdk/home](https://vulkan.lunarg.com/sdk/home).
