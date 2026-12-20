@@ -4,7 +4,9 @@
 add_subdirectory(core)
 add_subdirectory(graphics)
 
-add_library(cairn STATIC)
+add_library(cairn STATIC
+    src/library.cpp
+)
 add_library(Cairn::Cairn ALIAS cairn)
 
 target_link_libraries(cairn
