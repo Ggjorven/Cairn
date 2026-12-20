@@ -6,8 +6,8 @@ Contributions are highly appreciated. Please follow the rules and guidelines lis
 
 Open an issue using one of the templates:
 
-- [Bug report](https://github.com/ggjorven/Cairn/issues/new?template=BUG_REPORT.yml)
-- [Feature request](https://github.com/ggjorven/Cairn/issues/new?template=FEATURE_REQUEST.yml)
+- [Bug report](https://github.com/ggjorven/Cairn/issues/new?template=BUG-REPORT.yml)
+- [Feature request](https://github.com/ggjorven/Cairn/issues/new?template=FEATURE-REQUEST.yml)
 - [Other](https://github.com/ggjorven/Cairn/issues/new?template=BLANK_ISSUE)
 
 GitHub presents these automatically when you click **New issue**.
