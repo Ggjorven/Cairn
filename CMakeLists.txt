@@ -29,9 +29,10 @@ include(cmake/Sanitizers.cmake)     # defines engine_sanitizers
 include(cmake/Warnings.cmake)       # defines engine_warnings
 
 # ----------------------------------------------------------------
-# Global packages
+# Dependencies
 # ----------------------------------------------------------------
 find_package(Threads REQUIRED)      # For std::thread on older platforms
+find_package(Vulkan REQUIRED)
 
 if(ENGINE_BUILD_TESTS)
     include(CTest)
@@ -51,4 +52,4 @@ endif()
 # Subdirs
 # ----------------------------------------------------------------
 add_subdirectory(cairn)
-# add_subdirectory(editor)
+add_subdirectory(editor)
