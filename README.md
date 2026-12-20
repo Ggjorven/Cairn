@@ -32,9 +32,9 @@ cd Cairn
 ### Building
 
 Build instructions for this project can be found in the relevant BUILDING.md files. Supported platforms are:
-- **Windows**: [Visual Studio 2022](doc/BUILDING.win.md)
-- **Linux**: [Make](doc/BUILDING.lin.md)
-- **MacOS**: [XCode](doc/BUILDING.mac.md)
+- **Windows**: [Visual Studio 2022](./doc/BUILDING.win.md)
+- **Linux**: [Make](./doc/BUILDING.lin.md)
+- **MacOS**: [XCode](./doc/BUILDING.mac.md)
 
 ## Dependencies
 
