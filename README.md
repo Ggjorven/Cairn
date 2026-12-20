@@ -9,7 +9,7 @@ My attempt at a semi-professional C++23 game engine, bringing together everythin
 ## Features
 
 - **Vulkan Renderer** - Modern, explicit graphics.
-- **Cross-platform** - Windows, Linux and MacOS support
+- **Cross-platform** - Windows, Linux and MacOS support.
 - // TODO: More
 
 ## Getting Started
@@ -17,9 +17,9 @@ My attempt at a semi-professional C++23 game engine, bringing together everythin
 ### Prerequisites
 
 Ensure you have the following installed on your system:
-- A C++23 or later compiler (e.g., MSVC, GCC, or Clang)
-- [Vulkan SDK](https://vulkan.lunarg.com/)
-- Build tools: Make (Linux/Windows) or Visual Studio 2022 (Windows) or XCode (MacOS)
+- A C++23 or later compiler (e.g. MSVC, GCC or Clang)
+- [Vulkan SDK](./doc/VULKAN-SDK-HELP.md)
+- Build tools: Make (Linux) or Visual Studio 2022 (Windows) or XCode (MacOS)
 - Git
 
 ### Cloning
