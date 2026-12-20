@@ -19,7 +19,7 @@ My attempt at a semi-professional C++23 game engine, bringing together everythin
 Ensure you have the following installed on your system:
 - A C++23 or later compiler (e.g. MSVC, GCC or Clang)
 - [Vulkan SDK](./doc/VULKAN-SDK-HELP.md)
-- Build tools: Make (Linux) or Visual Studio 2022 (Windows) or XCode (MacOS)
+- CMake 3.24 or newer and a compatible build tool (make, vs2022 or xcode)
 - Git
 
 ### Cloning
