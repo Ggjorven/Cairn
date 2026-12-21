@@ -23,6 +23,16 @@ set_property(CACHE ENGINE_SANITIZER PROPERTY STRINGS none asan tsan)
 option(ENGINE_BUILD_TESTS "Build the test suites" ON)
 option(ENGINE_ENABLE_TRACY "Enable Tracy profiling" OFF)
 
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    set(ENGINE_LINUX_BACKEND "WAYLAND" CACHE STRING "Linux window system: WAYLAND or X11")
+
+    set_property(CACHE ENGINE_LINUX_BACKEND PROPERTY STRINGS WAYLAND X11)
+
+    if(NOT ENGINE_LINUX_BACKEND STREQUAL "WAYLAND" AND NOT ENGINE_LINUX_BACKEND STREQUAL "X11")
+        message(FATAL_ERROR "ENGINE_LINUX_BACKEND must be WAYLAND or X11 (got '${ENGINE_LINUX_BACKEND}').")
+    endif()
+endif()
+
 # ----------------------------------------------------------------
 # Includes
 # ----------------------------------------------------------------

@@ -9,6 +9,34 @@ This file contains the instructions for [building](#Building), [running](#Runnin
 
 1. Open a terminal in the root of the cloned `Cairn`.
 
+2. Install the packages for your chosen window system. [Wayland](#Wayland) is the default, but [X11](#X11) is also supported.
+
+### Wayland
+
+```sh
+# Ubuntu
+sudo apt install pkg-config libwayland-dev libxkbcommon-dev wayland-protocols
+
+# Fedora
+sudo dnf install pkgconf-pkg-config wayland-devel libxkbcommon-devel wayland-protocols-devel
+
+# Arch
+sudo pacman -S pkgconf wayland libxkbcommon wayland-protocols
+```
+
+### X11
+
+```sh
+# Ubuntu
+sudo apt install libx11-dev libxcursor-dev libxi-dev libxinerama-dev libxrandr-dev
+
+# Fedora
+sudo dnf install libX11-devel libXcursor-devel libXi-devel libXinerama-devel libXrandr-devel
+
+# Arch
+sudo pacman -S libx11 libxcursor libxi libxinerama libxrandr
+```
+
 ## Table of contents
 
 - [Presets](#Presets) - Information about all the different build presets.
@@ -36,6 +64,12 @@ There are also 2 sanitizer presets to make sure there is no undefined behavior o
     cmake --preset debug -G "Unix Makefiles"
     ```
     The `-G` means the generator, you can also use `Ninja`.
+
+    The default Linux window system is Wayland. To build for X11 instead, configure with:
+    ```sh
+    cmake --preset debug -G "Unix Makefiles" -DENGINE_LINUX_BACKEND=X11
+    ```
+    To switch back, configure with `-DENGINE_LINUX_BACKEND=WAYLAND`. The selected backend determines which GLFW support is built.
 
 2. Compile the engine, editor, and tests:
     ```sh
