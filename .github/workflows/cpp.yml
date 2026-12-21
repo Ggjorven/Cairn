@@ -3,16 +3,9 @@ name: C++
 on:
   push:
     branches: [ "main", "dev", "feature/**", "fix/**", "chore/**" ]
-    paths: # NOTE: All code folders need to be manually put here
-      - ".github/workflows/cpp.yml"
-      - "CMakeLists.txt"
-      - "CMakePresets.json"
   pull_request:
     branches: [ "main", "dev" ]
-    paths: # NOTE: All code folders need to be manually put here
-      - ".github/workflows/cpp.yml"
-      - "CMakeLists.txt"
-      - "CMakePresets.json"
+  workflow_dispatch:
 
 jobs:
   lint-codeql:
@@ -23,68 +16,137 @@ jobs:
       contents: read
       security-events: write
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v7
+      - name: Checkout repository
+        uses: actions/checkout@v7
 
-    - name: Initialize CodeQL
-      uses: github/codeql-action/init@v4
-      with:
-        languages: cpp
-        build-mode: none
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: cpp
+          build-mode: none
 
-    - name: Analyze code
-      uses: github/codeql-action/analyze@v4
-      with:
-        category: "/language:actions"
+      - name: Analyze code
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: '/language:cpp'
 
-  # lint-clang:
-  #   name: Lint (clang)
-  #   runs-on: ubuntu-24.04
-  #   permissions:
-  #     contents: read
-  #   steps:
-  #   - name: Checkout repository
-  #     uses: actions/checkout@v7
-  #
-  #   - name: Restore build cache
-  #     uses: actions/cache@v6
-  #     with:
-  #       path: TODO
-  #       key: TODO
-  #
-  #   - name: Install CMake and clang tools
-  #     run: |
-  #       sudo apt-get update
-  #       sudo apt-get install --yes --no-install-recommends \
-  #         cmake make build-essential \
-  #         libgmp3-dev libisl-dev libmpc-dev libmpfr-dev \
-  #         dosfstools mtools gdisk mingw-w64 \
-  #         clang-tidy clang-format
-  #
-  #   - name: Configure for debug
-  #     run: cmake --preset debug
-  #
-  #   - name: Run clang-tidy for debug
-  #     id: tidy-debug-job
-  #     run: TODO
-  #     continue-on-error: true
-  #
-  #   - name: Configure for release
-  #     run: cmake --preset release
-  #
-  #   - name: Run clang-tidy for release
-  #     id: tidy-release-job
-  #     run: TODO
-  #     continue-on-error: true
-  #
-  #   - name: Run clang-format
-  #     id: format-job
-  #     run: TODO
-  #     continue-on-error: true
-  #
-  #   - name: Fail on lint error
-  #     if: >-
-  #       steps.tidy-debug-job.outcome == 'failure' ||
-  #       steps.tidy-release-job.outcome == 'failure' ||
-  #       steps.format-job.outcome == 'failure'
-  #     run: exit 1
+  lint-clang:
+    name: Lint (clang)
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libvulkan-dev clang-tidy-19 clang-format-19
+
+      - name: Check formatting
+        id: format
+        continue-on-error: true
+        run: |
+          git ls-files -z 'cairn/*.cpp' 'cairn/*.hpp' 'cairn/*.h' 'editor/*.cpp' 'editor/*.hpp' 'editor/*.h' | xargs -0 -r clang-format-19 --dry-run --Werror
+
+      - name: Configure debug
+        run: cmake --preset debug -G Ninja
+
+      - name: Check debug with clang-tidy
+        id: tidy-debug
+        continue-on-error: true
+        run: run-clang-tidy-19 -p build/debug -warnings-as-errors='*' "$(pwd)/(cairn|editor)/.*"
+
+      - name: Configure release
+        run: cmake --preset release -G Ninja
+
+      - name: Check release with clang-tidy
+        id: tidy-release
+        continue-on-error: true
+        run: run-clang-tidy-19 -p build/release -warnings-as-errors='*' "$(pwd)/(cairn|editor)/.*"
+
+      - name: Fail on lint errors
+        if: steps.format.outcome == 'failure' || steps.tidy-debug.outcome == 'failure' || steps.tidy-release.outcome == 'failure'
+        run: exit 1
+
+  build:
+    name: Build (${{ matrix.os }}, ${{ matrix.preset }})
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022, macos-14]
+        preset: [debug, release, asan, tsan]
+        exclude:
+          # The presets use GCC/Clang sanitizer flags, which are not supported by MSVC.
+          - os: windows-2022
+            preset: asan
+          - os: windows-2022
+            preset: tsan
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install MSVC tools (on windows)
+        uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+
+      - name: Setup Vulkan SDK
+        uses: humbletim/setup-vulkan-sdk@v1.2.1
+        with:
+          vulkan-query-version: 1.4.370.0
+          vulkan-components: Vulkan-Headers, Vulkan-Loader
+          vulkan-use-cache: true
+
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }} -G Ninja
+
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }} --parallel
+
+      - name: Package build tree
+        shell: bash
+        run: tar -cf build.tar -C build '${{ matrix.preset }}'
+
+      - name: Upload build files (for reuse)
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-${{ matrix.os }}-${{ matrix.preset }}
+          path: build.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  test:
+    name: Test (${{ matrix.os }}, ${{ matrix.preset }})
+    needs: build
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022, macos-14]
+        preset: [debug, release, asan, tsan]
+        exclude:
+          - os: windows-2022
+            preset: asan
+          - os: windows-2022
+            preset: tsan
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Download build files
+        uses: actions/download-artifact@v4
+        with:
+          name: build-${{ matrix.os }}-${{ matrix.preset }}
+
+      - name: Restore build tree
+        shell: bash
+        run: mkdir -p build && tar -xf build.tar -C build
+
+      - name: Run tests
+        run: ctest --preset ${{ matrix.preset }} --no-tests=error
