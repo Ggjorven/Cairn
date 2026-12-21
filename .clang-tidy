@@ -11,7 +11,7 @@ Checks: >
 
 WarningsAsErrors: ''
 
-HeaderFilterRegex: '.*'
+HeaderFilterRegex: '(^|/)(cairn/(src|tests)|editor/src)/'
 
 CheckOptions:
   readability-identifier-naming.FunctionCase: CamelCase
