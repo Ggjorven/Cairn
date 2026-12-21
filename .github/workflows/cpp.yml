@@ -42,7 +42,14 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ninja-build libvulkan-dev clang-tidy-19 clang-format-19
+          sudo apt-get install -y ninja-build clang-tidy-19 clang-format-19 pkg-config libwayland-dev libxkbcommon-dev wayland-protocols
+
+      - name: Setup Vulkan SDK
+        uses: jakoch/install-vulkan-sdk-action@v1.7.0
+        with:
+          vulkan_version: 1.4.370.0
+          install_runtime: false
+          cache: true
 
       - name: Check formatting
         id: format
@@ -104,8 +111,11 @@ jobs:
         uses: jakoch/install-vulkan-sdk-action@v1.7.0
         with:
           vulkan_version: 1.4.370.0
+          # shaderc is part of the core SDK; Windows also needs its debug libraries.
+          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
           install_runtime: false
-          cache: true
+          # Avoid restoring older Windows/macOS SDK caches without these components.
+          cache: ${{ runner.os == 'Linux' }}
 
       - name: Configure
         run: cmake --preset ${{ matrix.preset }} -G Ninja
