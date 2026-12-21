@@ -10,6 +10,12 @@ find_package(Threads REQUIRED)
 # ----------------------------------------------------------------
 find_package(Vulkan REQUIRED COMPONENTS shaderc_combined)
 
+# The MacOS SDK's Vulkan framework uses @rpath in its install name. Add its
+# parent directory so executables can run directly from the build tree.
+if(APPLE AND DEFINED ENV{VULKAN_SDK} AND EXISTS "$ENV{VULKAN_SDK}/lib/vulkan.framework")
+    list(APPEND CMAKE_BUILD_RPATH "$ENV{VULKAN_SDK}/lib")
+endif()
+
 find_path(CAIRN_VMA_INCLUDE_DIR NAMES vk_mem_alloc.h
     HINTS ${Vulkan_INCLUDE_DIRS} # Use VMA from the same SDK as the Vulkan headers.
     PATH_SUFFIXES vma
