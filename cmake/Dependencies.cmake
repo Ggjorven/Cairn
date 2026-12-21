@@ -1,0 +1,75 @@
+include(FetchContent)
+
+# ----------------------------------------------------------------
+# std::thread (for older platforms)
+# ----------------------------------------------------------------
+find_package(Threads REQUIRED)
+
+# ----------------------------------------------------------------
+# Vulkan
+# ----------------------------------------------------------------
+find_package(Vulkan REQUIRED COMPONENTS shaderc_combined)
+
+find_path(CAIRN_VMA_INCLUDE_DIR NAMES vk_mem_alloc.h
+    HINTS ${Vulkan_INCLUDE_DIRS} # Use VMA from the same SDK as the Vulkan headers.
+    PATH_SUFFIXES vma
+    NO_DEFAULT_PATH)
+
+if(NOT CAIRN_VMA_INCLUDE_DIR)
+    message(FATAL_ERROR "Vulkan Memory Allocator headers not found in the Vulkan SDK. Install the SDK's VMA component.")
+endif()
+
+add_library(cairn_vma INTERFACE)
+target_include_directories(cairn_vma SYSTEM INTERFACE "${CAIRN_VMA_INCLUDE_DIR}")
+
+# ----------------------------------------------------------------
+# GLFW
+# ----------------------------------------------------------------
+set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
+set(GLFW_INSTALL OFF CACHE BOOL "" FORCE)
+set(GLM_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+
+FetchContent_Declare(glfw
+    GIT_REPOSITORY https://github.com/glfw/glfw.git
+    GIT_TAG 3.4
+    GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(glfw)
+
+# ----------------------------------------------------------------
+# GLM
+# ----------------------------------------------------------------
+FetchContent_Declare(glm
+	GIT_REPOSITORY https://github.com/g-truc/glm.git
+	GIT_TAG 1.0.1
+	GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(glm)
+
+# ----------------------------------------------------------------
+# Catch2
+# ----------------------------------------------------------------
+if(ENGINE_BUILD_TESTS)
+    include(CTest)
+    FetchContent_Declare(Catch2
+        GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+        GIT_TAG v3.16.1
+        GIT_SHALLOW TRUE)
+    FetchContent_MakeAvailable(Catch2)
+    list(APPEND CMAKE_MODULE_PATH "${catch2_SOURCE_DIR}/extras")
+    include(Catch)
+endif()
+
+# ----------------------------------------------------------------
+# Tracy
+# ----------------------------------------------------------------
+if(ENGINE_ENABLE_TRACY)
+    set(TRACY_ENABLE ON CACHE BOOL "" FORCE)
+
+    FetchContent_Declare(tracy
+        GIT_REPOSITORY https://github.com/wolfpld/tracy.git
+        GIT_TAG v0.11.1
+        GIT_SUBMODULES ""
+        GIT_SHALLOW TRUE)
+    FetchContent_MakeAvailable(tracy)
+endif()

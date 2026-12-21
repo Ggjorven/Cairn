@@ -14,7 +14,7 @@ This file contains instructions to help with installing the Vulkan SDK on any pl
 
 2. Run the installer, keep the defaults until the components.
 
-3. When asked for components make sure `VMA` and `shaderc` are checked.
+3. When asked for components make sure `shaderc` and `VMA` are checked.
 
 4. Finally for the location choose `~/VulkanSDK`.
 
@@ -76,7 +76,7 @@ This file contains instructions to help with installing the Vulkan SDK on any pl
 
 5. Now run the installer, keep the defaults until the components.
 
-6. When asked for components make sure `VMA` and `shaderc` are checked.
+6. When asked for components make sure `shaderc` and `VMA` are checked.
 
 7. Finally for the location choose `~/VulkanSDK`.
 
