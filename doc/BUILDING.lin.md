@@ -42,11 +42,6 @@ There are also 2 sanitizer presets to make sure there is no undefined behavior o
     cmake --build --preset debug
     ```
 
-3. Run the tests to check the build:
-    ```sh
-    ctest --preset debug
-    ```
-
 ## Running
 
 1. Start the editor from the root directory:
