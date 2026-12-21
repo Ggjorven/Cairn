@@ -33,7 +33,7 @@ set(GLM_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 
 FetchContent_Declare(glfw
     GIT_REPOSITORY https://github.com/glfw/glfw.git
-    GIT_TAG 3.4
+    GIT_TAG 3.5.1
     GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(glfw)
 
@@ -42,7 +42,7 @@ FetchContent_MakeAvailable(glfw)
 # ----------------------------------------------------------------
 FetchContent_Declare(glm
 	GIT_REPOSITORY https://github.com/g-truc/glm.git
-	GIT_TAG 1.0.1
+	GIT_TAG 1.0.3
 	GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(glm)
 
@@ -68,7 +68,7 @@ if(ENGINE_ENABLE_TRACY)
 
     FetchContent_Declare(tracy
         GIT_REPOSITORY https://github.com/wolfpld/tracy.git
-        GIT_TAG v0.11.1
+        GIT_TAG v0.15.1
         GIT_SUBMODULES ""
         GIT_SHALLOW TRUE)
     FetchContent_MakeAvailable(tracy)
