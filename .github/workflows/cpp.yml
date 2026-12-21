@@ -94,6 +94,12 @@ jobs:
         uses: ilammy/msvc-dev-cmd@v1
         if: runner.os == 'Windows'
 
+      - name: Install Wayland dependencies (on Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libwayland-dev libxkbcommon-dev wayland-protocols
+
       - name: Setup Vulkan SDK
         uses: jakoch/install-vulkan-sdk-action@v1.7.0
         with:
