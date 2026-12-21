@@ -1,5 +1,7 @@
 # Building on Linux
 
+This file contains the instructions for [building](#Building), [running](#Running) and [testing](#Testing) on linux.
+
 ## Prerequisites
 
 > [!IMPORTANT]
