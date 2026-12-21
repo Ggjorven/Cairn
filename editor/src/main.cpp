@@ -1,7 +1,9 @@
 #include <iostream>
 
+#include <cairn/core/Logger.hpp>
+
 int main()
 {
-    std::cout << "Hello, world!" << '\n';
+    cairn::core::Logger logger;
     return 0;
 }
