@@ -1,16 +1,21 @@
 # ----------------------------------------------------------------
 # Cairn static library
 # ----------------------------------------------------------------
-add_subdirectory(core)
-add_subdirectory(graphics)
+add_subdirectory(src/cairn/core)
+# add_subdirectory(src/graphics)
 
 add_library(cairn STATIC
-    src/library.cpp
+    src/cairn/lib.cpp
 )
 add_library(Cairn::Cairn ALIAS cairn)
 
+target_include_directories(cairn PUBLIC src)
+
 target_link_libraries(cairn
-    PUBLIC Cairn::Core Cairn::Graphics engine_sanitizers
+    PUBLIC
+    Cairn::Core
+    # Cairn::Graphics
+    engine_sanitizers
     PRIVATE engine_warnings)
 
 # ----------------------------------------------------------------
