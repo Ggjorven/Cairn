@@ -5,7 +5,7 @@ This file contains the instructions for [building](#Building), [running](#Runnin
 ## Prerequisites
 
 > [!IMPORTANT]
-> Make sure that you installed all the prerequisites listed in the [README](./../README.md).
+> Make sure that you installed all the prerequisites listed in the [README](./../README.md#Prerequisites).
 
 1. Open a terminal in the root of the cloned `Cairn`.
 
