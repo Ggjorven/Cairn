@@ -10,7 +10,6 @@
 ## Table of contents
 
 - [Presets](#Presets) - Information about all the different build presets.
-
 - [Building](#Building) - Build all the parts of cairn.
 - [Running](#Running) - Run the cairn editor.
 - [Testing](#Testing) - Run the unit, integration and end to end tests.
