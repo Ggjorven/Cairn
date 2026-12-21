@@ -12,11 +12,13 @@ This file contains instructions to help with installing the Vulkan SDK on any pl
 
 1. Download the latest windows installer from [https://vulkan.lunarg.com/sdk/home](https://vulkan.lunarg.com/sdk/home).
 
-2. Run the installer and keep the default components selected.
+2. Run the installer, keep the defaults until the components.
 
-3. Restart your terminal or IDE so it picks up the SDK environment variables.
+3. When asked for components make sure `VMA` and `shaderc` are checked.
 
-4. Open a new terminal and verify the installation:
+4. Finally for the location choose `~/VulkanSDK`.
+
+5. Open a new terminal and verify the installation:
     ```powershell
     vulkaninfo --summary
     ```
@@ -47,7 +49,7 @@ This file contains instructions to help with installing the Vulkan SDK on any pl
     ```sh
     source ~/vulkan-sdk/<version>/setup-env.sh
     ```
-    Where `<version>` is again the version of the SDK you downloaded.  
+    Where `<version>` is again the version of the SDK you downloaded.
     You can close the file by doing `Ctrl + X` and then `Y`.
 
 7. Now open a fresh terminal and verify the installation:
@@ -72,21 +74,25 @@ This file contains instructions to help with installing the Vulkan SDK on any pl
     mkdir -p ~/VulkanSDK
     ```
 
-5. Now run the installer and keep the defaults and when asked for the install location choose `~/VulkanSDK`.
+5. Now run the installer, keep the defaults until the components.
 
-6. Now we need to make it so all the environment variables are set up in each terminal. For zsh edit `~/.zshrc` and for bash edit `~/.bashrc`. We'll use zsh in this example, since it's the default on MacOS:
+6. When asked for components make sure `VMA` and `shaderc` are checked.
+
+7. Finally for the location choose `~/VulkanSDK`.
+
+8. Now we need to make it so all the environment variables are set up in each terminal. For zsh edit `~/.zshrc` and for bash edit `~/.bashrc`. We'll use zsh in this example, since it's the default on MacOS:
     ```sh
     nano ~/.zshrc
     ```
 
-7. At the bottom of the file add:
+9. At the bottom of the file add:
     ```sh
     source ~/VulkanSDK/<version>/setup-env.sh
     ```
-    Where `<version>` is again the version of the SDK you downloaded.  
+    Where `<version>` is again the version of the SDK you downloaded.
     You can close the file by doing `Ctrl + X` and then `Y`.
 
-8. Finally verify the installation:
+10. Finally verify the installation:
     ```sh
     vulkaninfo --summary
     ```
