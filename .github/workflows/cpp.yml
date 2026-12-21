@@ -95,19 +95,19 @@ jobs:
         if: runner.os == 'Windows'
 
       - name: Setup Vulkan SDK
-        if: runner.os != 'Windows'
-        uses: humbletim/setup-vulkan-sdk@v1.2.1
+        uses: jakoch/install-vulkan-sdk-action@v1.7.0
         with:
-          vulkan-query-version: 1.4.370.0
-          vulkan-components: Vulkan-Headers, Vulkan-Loader
-          vulkan-use-cache: true
-
-      - name: Install Vulkan SDK (on Windows)
-        if: runner.os == 'Windows'
-        uses: humbletim/install-vulkan-sdk@v1.2
-        with:
-          version: 1.4.370.0
+          vulkan_version: 1.4.370.0
+          install_runtime: false
           cache: true
+
+      - name: Verify Vulkan SDK (on Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not $env:VULKAN_SDK -or -not (Test-Path "$env:VULKAN_SDK\Include\vulkan\vulkan.h") -or -not (Test-Path "$env:VULKAN_SDK\Lib\vulkan-1.lib")) {
+            throw "Vulkan headers or library not found under VULKAN_SDK=$env:VULKAN_SDK"
+          }
 
       - name: Configure
         run: cmake --preset ${{ matrix.preset }} -G Ninja
