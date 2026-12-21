@@ -32,7 +32,7 @@ include(cmake/Warnings.cmake)       # defines engine_warnings
 # Dependencies
 # ----------------------------------------------------------------
 find_package(Threads REQUIRED)      # For std::thread on older platforms
-find_package(Vulkan REQUIRED)
+find_package(Vulkan REQUIRED COMPONENTS shaderc_combined)
 
 if(ENGINE_BUILD_TESTS)
     include(CTest)
