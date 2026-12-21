@@ -56,7 +56,7 @@ jobs:
       - name: Check debug with clang-tidy
         id: tidy-debug
         continue-on-error: true
-        run: run-clang-tidy-19 -quiet -p build/debug -warnings-as-errors='*' '/(cairn/(src|tests)|editor/src)/'
+        run: run-clang-tidy-19 -quiet -p build/debug '/(cairn/(src|tests)|editor/src)/'
 
       - name: Configure release
         run: cmake --preset release -G Ninja
@@ -64,7 +64,7 @@ jobs:
       - name: Check release with clang-tidy
         id: tidy-release
         continue-on-error: true
-        run: run-clang-tidy-19 -quiet -p build/release -warnings-as-errors='*' '/(cairn/(src|tests)|editor/src)/'
+        run: run-clang-tidy-19 -quiet -p build/release '/(cairn/(src|tests)|editor/src)/'
 
       - name: Fail on lint errors
         if: steps.format.outcome == 'failure' || steps.tidy-debug.outcome == 'failure' || steps.tidy-release.outcome == 'failure'

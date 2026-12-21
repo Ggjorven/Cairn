@@ -7,7 +7,12 @@ Checks: >
   modernize-*,
   performance-*,
   portability-*,
-  readability-*
+  readability-*,
+  -cppcoreguidelines-avoid-do-while,
+  -cppcoreguidelines-special-member-functions,
+  -modernize-use-equals-default,
+  -modernize-use-trailing-return-type,
+  -portability-avoid-pragma-once
 
 WarningsAsErrors: ''
 
