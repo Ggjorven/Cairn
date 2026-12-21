@@ -36,9 +36,14 @@ Build instructions for this project can be found in the relevant BUILDING.md fil
 - **Linux**: [Make](./doc/BUILDING.lin.md)
 - **MacOS**: [XCode](./doc/BUILDING.mac.md)
 
-## Dependencies
+## Third-party
 
-- // TODO: Windowing (GLFW/SDL), math (GLM), UI (ImGui), etc.
+- [GLFW](https://github.com/glfw/glfw) - Multi-platform library windowing and input.
+- [glm](https://github.com/g-truc/glm) - Mathematics library for graphics software.
+- [VMA](https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator) - Easy to integrate Vulkan memory allocation library.
+- [shaderc](https://github.com/google/shaderc) - A collection of tools, libraries and tests for shader compilation.
+- [tracy](https://github.com/wolfpld/tracy) - A real time, nanosecond resolution frame profiler.
+- [Catch2](https://github.com/catchorg/catch2) - A modern test framework for unit-tests.
 
 ## License
 
