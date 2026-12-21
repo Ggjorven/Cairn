@@ -1,27 +1,19 @@
 # Architecture
 
-// TODO: ...
+This document outlines several architecture choices.
 
-## Modules
+## Overview
 
-// TODO: ...
-
+```mermaid
+flowchart TD
+    Runtime --> Project & Scene
+    Project & Scene --> Scripting
+    Scripting --> Physics & Audio & Networking
+    Physics & Audio & Networking --> Asset
+    Asset --> Renderer
+    Renderer --> Graphics
+    Graphics --> Math
+    Math --> Core
 ```
-Runtime
-|
-Project | Scene
-|
-Scripting
-|
-Physics | Audio | Networking
-|
-Asset
-|
-Renderer
-|
-Graphics
-|
-Math
-|
-Core
-```
+
+Arrows show the intended top-to-bottom layering, rather than a complete list of module dependencies.
