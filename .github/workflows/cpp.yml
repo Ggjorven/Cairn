@@ -48,6 +48,7 @@ jobs:
         uses: jakoch/install-vulkan-sdk-action@v1.7.0
         with:
           vulkan_version: 1.4.370.0
+          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
           install_runtime: false
           cache: true
 
@@ -111,11 +112,9 @@ jobs:
         uses: jakoch/install-vulkan-sdk-action@v1.7.0
         with:
           vulkan_version: 1.4.370.0
-          # shaderc is part of the core SDK; Windows also needs its debug libraries.
           optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
           install_runtime: false
-          # Avoid restoring older Windows/macOS SDK caches without these components.
-          cache: ${{ runner.os == 'Linux' }}
+          cache: true
 
       - name: Configure
         run: cmake --preset ${{ matrix.preset }} -G Ninja
@@ -154,6 +153,14 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+
+      - name: Setup Vulkan SDK
+        uses: jakoch/install-vulkan-sdk-action@v1.7.0
+        with:
+          vulkan_version: 1.4.370.0
+          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
+          install_runtime: false
+          cache: true
 
       - name: Download build files
         uses: actions/download-artifact@v4
