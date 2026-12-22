@@ -178,7 +178,7 @@ BreakConstructorInitializers: BeforeColon
 BreakInheritanceList: BeforeColon
 AlwaysBreakTemplateDeclarations: Yes
 AllowBreakBeforeNoexceptSpecifier: Never
-PackConstructorInitializers: BinPack
+PackConstructorInitializers: NextLineOnly
 RequiresClausePosition: OwnLine
 RequiresExpressionIndentation: OuterScope
 
