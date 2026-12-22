@@ -16,11 +16,11 @@ target_link_libraries(cairn
     PUBLIC
     engine_sanitizers
     PRIVATE
+    glfw
+    glm::glm
     Vulkan::Vulkan
     Vulkan::shaderc_combined
     cairn_vma
-    glfw
-    glm::glm
     Threads::Threads
     engine_warnings
 )
