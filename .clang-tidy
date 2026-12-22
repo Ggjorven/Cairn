@@ -12,6 +12,7 @@ Checks: >
   -cppcoreguidelines-special-member-functions,
   -modernize-use-equals-default,
   -modernize-use-trailing-return-type,
+  -readability-redundant-access-specifiers,
   -portability-avoid-pragma-once
 
 WarningsAsErrors: ''
