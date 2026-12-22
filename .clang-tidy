@@ -39,8 +39,10 @@ CheckOptions:
   readability-identifier-naming.ConstantPrefix: 'c_'
   readability-identifier-naming.ConstantCase: CamelCase
 
-  readability-identifier-naming.GlobalVariablePrefix: 'g_'
-  readability-identifier-naming.GlobalVariableCase: CamelCase
-
   readability-identifier-naming.StaticVariablePrefix: 's_'
   readability-identifier-naming.StaticVariableCase: CamelCase
+  readability-identifier-naming.ClassMemberPrefix: 's_'
+  readability-identifier-naming.ClassMemberCase: CamelCase
+
+  readability-identifier-naming.GlobalVariablePrefix: 'g_'
+  readability-identifier-naming.GlobalVariableCase: CamelCase
