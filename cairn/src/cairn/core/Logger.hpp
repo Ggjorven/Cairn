@@ -1,9 +1,9 @@
 #pragma once
 
-#include <cstdint>
-#include <format>
-#include <string_view>
 #include <vector>
+#include <format>
+#include <cstdint>
+#include <string_view>
 
 namespace cairn::core
 {
@@ -61,7 +61,39 @@ namespace cairn::core
         Logger(std::vector<ISink*> sinks);
         ~Logger() = default;
 
-        // private:
+        // Methods
+        template<typename... TArgs>
+        void trace(std::format_string<TArgs...> fmt, TArgs&&... args)
+        {
+            log(LogLevel::Trace, fmt, std::forward<TArgs>(args)...);
+        }
+
+        template<typename... TArgs>
+        void info(std::format_string<TArgs...> fmt, TArgs&&... args)
+        {
+            log(LogLevel::Info, fmt, std::forward<TArgs>(args)...);
+        }
+
+        template<typename... TArgs>
+        void warn(std::format_string<TArgs...> fmt, TArgs&&... args)
+        {
+            log(LogLevel::Warning, fmt, std::forward<TArgs>(args)...);
+        }
+
+        template<typename... TArgs>
+        void error(std::format_string<TArgs...> fmt, TArgs&&... args)
+        {
+            log(LogLevel::Error, fmt, std::forward<TArgs>(args)...);
+        }
+
+        template<typename... TArgs>
+        void fatal(std::format_string<TArgs...> fmt, TArgs&&... args)
+        {
+            log(LogLevel::Fatal, fmt, std::forward<TArgs>(args)...);
+        }
+
+    private:
+        // Private methods
         template<typename... TArgs>
         void log(LogLevel level, std::format_string<TArgs...> fmt, TArgs&&... args)
         {
