@@ -15,6 +15,7 @@ target_include_directories(cairn PUBLIC src)
 
 target_compile_definitions(cairn PUBLIC
     _CRT_SECURE_NO_WARNINGS
+    _SILENCE_ALL_MS_EXT_DEPRECATION_WARNINGS
 )
 
 target_link_libraries(cairn
@@ -33,6 +34,11 @@ target_link_libraries(cairn
 
 if(ENGINE_ENABLE_TRACY)
     target_link_libraries(cairn PUBLIC Tracy::TracyClient)
+endif()
+
+if(MSVC)
+    # Public headers use __VA_OPT__, which requires MSVC's conforming preprocessor.
+    target_compile_options(cairn PUBLIC /Zc:preprocessor)
 endif()
 
 # ----------------------------------------------------------------
