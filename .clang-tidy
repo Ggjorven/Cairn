@@ -19,7 +19,7 @@ WarningsAsErrors: ''
 HeaderFilterRegex: '(^|/)(cairn/(src|tests)|editor/src)/'
 
 CheckOptions:
-  readability-identifier-naming.FunctionCase: CamelCase
+  readability-identifier-naming.FunctionCase: snake_case
   readability-identifier-naming.VariableCase: camelBack
   readability-identifier-naming.ParameterCase: camelBack
 
