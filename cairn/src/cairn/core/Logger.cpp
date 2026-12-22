@@ -84,9 +84,11 @@ namespace cairn::core
     ////////////////////////////////////////////////////////////////////////////////////
     // Logger
     ////////////////////////////////////////////////////////////////////////////////////
-    Logger::Logger(std::vector<ISink*> sinks)
-        : m_Sinks(std::move(sinks))
+    std::vector<ISink*> Logger::s_Sinks = {};
+
+    void Logger::init(std::vector<ISink*> sinks)
     {
+        s_Sinks = std::move(sinks);
     }
 
 }

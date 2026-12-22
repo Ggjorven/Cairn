@@ -62,7 +62,7 @@
     #define CAIRN_DEBUG_BREAK() __debugbreak() // NOLINT
 #elif defined(CAIRN_PLATFORM_LINUX) || defined(CAIRN_PLATFORM_APPLE)
     #include <csignal>
-    #define CAIRN_DEBUG_BREAK() std::raise(SIGTRAP) // NOLINT
+    #define CAIRN_DEBUG_BREAK() (void)std::raise(SIGTRAP) // NOLINT
 #else
     #include <cstdlib>
     #define CAIRN_DEBUG_BREAK() std::abort() // NOLINT
