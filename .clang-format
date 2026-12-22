@@ -176,7 +176,7 @@ AllowShortLambdasOnASingleLine: All
 BreakBeforeConceptDeclarations: Always
 BreakConstructorInitializers: BeforeColon
 BreakInheritanceList: BeforeColon
-AlwaysBreakTemplateDeclarations: MultiLine
+AlwaysBreakTemplateDeclarations: Yes
 AllowBreakBeforeNoexceptSpecifier: Never
 PackConstructorInitializers: BinPack
 RequiresClausePosition: OwnLine
@@ -185,7 +185,7 @@ RequiresExpressionIndentation: OuterScope
 Cpp11BracedListStyle: true
 LambdaBodyIndentation: Signature
 ReferenceAlignment: Pointer
-SpaceAfterTemplateKeyword: true
+SpaceAfterTemplateKeyword: false
 SpaceBeforeCpp11BracedList: false
 SpaceBeforeCtorInitializerColon: true
 SpaceBeforeInheritanceColon: true
