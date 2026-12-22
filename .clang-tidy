@@ -19,7 +19,7 @@ WarningsAsErrors: ''
 HeaderFilterRegex: '(^|/)(cairn/(src|tests)|editor/src)/'
 
 CheckOptions:
-  readability-identifier-naming.FunctionCase: snake_case
+  readability-identifier-naming.FunctionCase: lower_case
   readability-identifier-naming.VariableCase: camelBack
   readability-identifier-naming.ParameterCase: camelBack
 
@@ -28,6 +28,8 @@ CheckOptions:
 
   readability-identifier-naming.MemberPrefix: 'm_'
   readability-identifier-naming.MemberCase: CamelCase
+  readability-identifier-naming.ConstantMemberPrefix: 'm_'
+  readability-identifier-naming.ConstantMemberCase: CamelCase
 
   readability-identifier-naming.MacroDefinitionCase: UPPER_CASE
 
