@@ -1,11 +1,12 @@
 # ----------------------------------------------------------------
 # Cairn static library
 # ----------------------------------------------------------------
-add_subdirectory(src/cairn/core)
-add_subdirectory(src/cairn/graphics)
-
 add_library(cairn STATIC
-    src/cairn/lib.cpp
+    # Core
+    src/cairn/core/Logger.cpp
+
+    # Graphics
+    src/cairn/graphics/VMA.cpp
 )
 add_library(Cairn::Cairn ALIAS cairn)
 
@@ -13,10 +14,20 @@ target_include_directories(cairn PUBLIC src)
 
 target_link_libraries(cairn
     PUBLIC
-    Cairn::Core
-    Cairn::Graphics
     engine_sanitizers
-    PRIVATE engine_warnings)
+    PRIVATE
+    Vulkan::Vulkan
+    Vulkan::shaderc_combined
+    cairn_vma
+    glfw
+    glm::glm
+    Threads::Threads
+    engine_warnings
+)
+
+if(ENGINE_ENABLE_TRACY)
+    target_link_libraries(cairn PUBLIC Tracy::TracyClient)
+endif()
 
 # ----------------------------------------------------------------
 # Cairn tests
