@@ -38,6 +38,7 @@ endif()
 # ----------------------------------------------------------------
 include(cmake/Sanitizers.cmake)     # defines engine_sanitizers
 include(cmake/Warnings.cmake)       # defines engine_warnings
+include(cmake/Buildtype.cmake)      # defines engine_buildtype
 
 # ----------------------------------------------------------------
 # Dependencies

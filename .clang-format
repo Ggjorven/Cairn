@@ -9,7 +9,7 @@ IndentCaseBlocks: false
 IndentCaseLabels: false
 IndentExternBlock: AfterExternBlock
 IndentGotoLabels: true
-IndentPPDirectives: None
+IndentPPDirectives: BeforeHash
 IndentWrappedFunctionNames: false
 MaxEmptyLinesToKeep: 1
 KeepEmptyLinesAtEOF: false
