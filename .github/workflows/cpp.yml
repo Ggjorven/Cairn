@@ -78,22 +78,15 @@ jobs:
         if: steps.format.outcome == 'failure' || steps.tidy-debug.outcome == 'failure' || steps.tidy-release.outcome == 'failure'
         run: exit 1
 
-  build:
-    name: Build (${{ matrix.os }}, ${{ matrix.preset }})
-    runs-on: ${{ matrix.os }}
+  build-linux:
+    name: Build (ubuntu-26.04, ${{ matrix.preset }})
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-26.04, windows-2025, macos-26]
         preset: [debug, release, asan, tsan]
-        exclude:
-          # The presets use GCC/Clang sanitizer flags, which are not supported by MSVC.
-          - os: windows-2025
-            preset: asan
-          - os: windows-2025
-            preset: tsan
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -129,27 +122,120 @@ jobs:
       - name: Upload build files (for reuse)
         uses: actions/upload-artifact@v4
         with:
-          name: build-${{ matrix.os }}-${{ matrix.preset }}
+          name: build-ubuntu-26.04-${{ matrix.preset }}
           path: build.tar
           if-no-files-found: error
           retention-days: 1
 
-  test:
-    name: Test (${{ matrix.os }}, ${{ matrix.preset }})
-    needs: build
-    runs-on: ${{ matrix.os }}
+  build-windows:
+    name: Build (windows-2025, ${{ matrix.preset }})
+    runs-on: windows-2025
     permissions:
       contents: read
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-26.04, windows-2025, macos-26]
+        preset: [debug, release]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install MSVC tools (on windows)
+        uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+
+      - name: Install Wayland dependencies (on Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libwayland-dev libxkbcommon-dev wayland-protocols
+
+      - name: Setup Vulkan SDK
+        uses: jakoch/install-vulkan-sdk-action@v1.7.0
+        with:
+          vulkan_version: 1.4.370.0
+          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
+          install_runtime: false
+          cache: true
+
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }} -G Ninja
+
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }} --parallel
+
+      - name: Package build tree
+        shell: bash
+        run: tar -cf build.tar -C build '${{ matrix.preset }}'
+
+      - name: Upload build files (for reuse)
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-windows-2025-${{ matrix.preset }}
+          path: build.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  build-macos:
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
+    name: Build (macos-26, ${{ matrix.preset }})
+    runs-on: macos-26
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
         preset: [debug, release, asan, tsan]
-        exclude:
-          - os: windows-2025
-            preset: asan
-          - os: windows-2025
-            preset: tsan
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install MSVC tools (on windows)
+        uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+
+      - name: Install Wayland dependencies (on Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libwayland-dev libxkbcommon-dev wayland-protocols
+
+      - name: Setup Vulkan SDK
+        uses: jakoch/install-vulkan-sdk-action@v1.7.0
+        with:
+          vulkan_version: 1.4.370.0
+          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
+          install_runtime: false
+          cache: true
+
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }} -G Ninja
+
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }} --parallel
+
+      - name: Package build tree
+        shell: bash
+        run: tar -cf build.tar -C build '${{ matrix.preset }}'
+
+      - name: Upload build files (for reuse)
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-macos-26-${{ matrix.preset }}
+          path: build.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  test-linux:
+    name: Test (ubuntu-26.04, ${{ matrix.preset }})
+    needs: build-linux
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [debug, release, asan, tsan]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -165,7 +251,76 @@ jobs:
       - name: Download build files
         uses: actions/download-artifact@v4
         with:
-          name: build-${{ matrix.os }}-${{ matrix.preset }}
+          name: build-ubuntu-26.04-${{ matrix.preset }}
+
+      - name: Restore build tree
+        shell: bash
+        run: mkdir -p build && tar -xf build.tar -C build
+
+      - name: Run tests
+        run: ctest --preset ${{ matrix.preset }} --no-tests=error
+
+  test-windows:
+    name: Test (windows-2025, ${{ matrix.preset }})
+    needs: build-windows
+    runs-on: windows-2025
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [debug, release]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Vulkan SDK
+        uses: jakoch/install-vulkan-sdk-action@v1.7.0
+        with:
+          vulkan_version: 1.4.370.0
+          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
+          install_runtime: false
+          cache: true
+
+      - name: Download build files
+        uses: actions/download-artifact@v4
+        with:
+          name: build-windows-2025-${{ matrix.preset }}
+
+      - name: Restore build tree
+        shell: bash
+        run: mkdir -p build && tar -xf build.tar -C build
+
+      - name: Run tests
+        run: ctest --preset ${{ matrix.preset }} --no-tests=error
+
+  test-macos:
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
+    name: Test (macos-26, ${{ matrix.preset }})
+    needs: build-macos
+    runs-on: macos-26
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [debug, release, asan, tsan]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Vulkan SDK
+        uses: jakoch/install-vulkan-sdk-action@v1.7.0
+        with:
+          vulkan_version: 1.4.370.0
+          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
+          install_runtime: false
+          cache: true
+
+      - name: Download build files
+        uses: actions/download-artifact@v4
+        with:
+          name: build-macos-26-${{ matrix.preset }}
 
       - name: Restore build tree
         shell: bash
