@@ -8,7 +8,7 @@
 namespace
 {
 
-    inline constexpr const std::string_view c_ResetColours = "\033[0m";
+    inline constexpr const std::string_view g_ResetColours = "\033[0m";
 
     constexpr std::string_view loglevel_to_tag(cairn::core::LogLevel level)
     {
@@ -67,7 +67,7 @@ namespace cairn::core
     ////////////////////////////////////////////////////////////////////////////////////
     // ConsoleSink
     ////////////////////////////////////////////////////////////////////////////////////
-    ConsoleSink::ConsoleSink(LogLevel filter)
+    ConsoleSink::ConsoleSink(LogLevel filter) noexcept
         : m_Filter(filter)
     {
     }
@@ -77,7 +77,7 @@ namespace cairn::core
         if (level >= m_Filter)
         {
             std::println("{0}[{1}] [{2}]: {3}{4}", loglevel_to_colour(level), time_to_string(), loglevel_to_tag(level), content,
-                c_ResetColours);
+                g_ResetColours);
         }
     }
 
@@ -86,7 +86,7 @@ namespace cairn::core
     ////////////////////////////////////////////////////////////////////////////////////
     std::vector<ISink*> Logger::s_Sinks = {};
 
-    void Logger::init(std::vector<ISink*> sinks)
+    void Logger::init(std::vector<ISink*> sinks) noexcept
     {
         s_Sinks = std::move(sinks);
     }

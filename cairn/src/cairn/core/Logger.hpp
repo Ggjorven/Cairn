@@ -43,14 +43,14 @@ namespace cairn::core
     {
     public:
         // Constructor & Destructor
-        ConsoleSink(LogLevel filter = LogLevel::Info);
+        explicit ConsoleSink(LogLevel filter = LogLevel::Info) noexcept;
         ~ConsoleSink() = default;
 
         // Methods
         void write(LogLevel level, std::string_view content) override;
 
     private:
-        LogLevel m_Filter;
+        const LogLevel m_Filter;
     };
 
     ////////////////////////////////////////////////////////////////////////////////////
@@ -60,35 +60,35 @@ namespace cairn::core
     {
     public:
         // Static methods
-        static void init(std::vector<ISink*> sinks);
+        static void init(std::vector<ISink*> sinks) noexcept;
 
         // Static methods
         template<typename... TArgs>
-        static void trace(std::format_string<TArgs...> fmt, TArgs&&... args)
+        static void trace(std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {
             log(LogLevel::Trace, fmt, std::forward<TArgs>(args)...);
         }
 
         template<typename... TArgs>
-        static void info(std::format_string<TArgs...> fmt, TArgs&&... args)
+        static void info(std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {
             log(LogLevel::Info, fmt, std::forward<TArgs>(args)...);
         }
 
         template<typename... TArgs>
-        static void warn(std::format_string<TArgs...> fmt, TArgs&&... args)
+        static void warn(std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {
             log(LogLevel::Warning, fmt, std::forward<TArgs>(args)...);
         }
 
         template<typename... TArgs>
-        static void error(std::format_string<TArgs...> fmt, TArgs&&... args)
+        static void error(std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {
             log(LogLevel::Error, fmt, std::forward<TArgs>(args)...);
         }
 
         template<typename... TArgs>
-        static void fatal(std::format_string<TArgs...> fmt, TArgs&&... args)
+        static void fatal(std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {
             log(LogLevel::Fatal, fmt, std::forward<TArgs>(args)...);
         }
@@ -96,7 +96,7 @@ namespace cairn::core
     private:
         // Private methods
         template<typename... TArgs>
-        static void log(LogLevel level, std::format_string<TArgs...> fmt, TArgs&&... args)
+        static void log(LogLevel level, std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {
             std::string line = std::format(fmt, std::forward<TArgs>(args)...);
             for (ISink* sink : s_Sinks)

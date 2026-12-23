@@ -1,3 +1,4 @@
+#include <cairn/core/Window.hpp>
 #include <cairn/core/Logger.hpp>
 
 using namespace cairn;
@@ -14,8 +15,11 @@ int main()
     CAIRN_LOG_ERROR("hello {0}", "world");
     CAIRN_LOG_FATAL("hello {0}", "world");
 
-    CAIRN_ASSERT(false, "false {0}", "false");
+    core::Window window(core::WindowSpecification{
+        .Width = 1280, // NOLINT
+        .Height = 720, // NOLINT
+        .Title = "Test window",
+    });
 
-    CAIRN_UNREACHABLE();
     return 0;
 }
