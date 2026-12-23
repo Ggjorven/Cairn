@@ -127,7 +127,8 @@ namespace cairn::core
             {                                                                                                                    \
                 if (!(x))                                                                                                        \
                 {                                                                                                                \
-                    CAIRN_LOG_FATAL("Assertion failed: ({0}), {1}.", #x, std::format(fmt __VA_OPT__(, ) __VA_ARGS__));           \
+                    CAIRN_LOG_FATAL("assert: {0}, failed. {1}.\n  location: {2}:{3}\n  function: {4}", #x,                       \
+                        std::format(fmt __VA_OPT__(, ) __VA_ARGS__), __FILE__, __LINE__, __func__);                              \
                     CAIRN_ABORT();                                                                                               \
                 }                                                                                                                \
             }                                                                                                                    \
@@ -139,7 +140,8 @@ namespace cairn::core
         {                                                                                                                        \
             if (!(x))                                                                                                            \
             {                                                                                                                    \
-                CAIRN_LOG_FATAL("Verify failed: ({0}), {1}.", #x, std::format(fmt __VA_OPT__(, ) __VA_ARGS__));                  \
+                CAIRN_LOG_FATAL("verify: {0}, failed. {1}.\n  location: {2}:{3}\n  function: {4}", #x,                           \
+                    std::format(fmt __VA_OPT__(, ) __VA_ARGS__), __FILE__, __LINE__, __func__);                                  \
             }                                                                                                                    \
         }                                                                                                                        \
         while (false)

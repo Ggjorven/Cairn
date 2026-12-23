@@ -21,5 +21,8 @@ int main()
         .Title = "Test window",
     });
 
+    CAIRN_VERIFY(false, "false {0}", false);
+    CAIRN_ASSERT(false, "false {0}", false);
+
     return 0;
 }
