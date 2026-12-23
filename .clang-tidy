@@ -10,9 +10,11 @@ Checks: >
   readability-*,
   -cppcoreguidelines-avoid-do-while,
   -cppcoreguidelines-special-member-functions,
+  -cppcoreguidelines-avoid-const-or-ref-data-members,
   -modernize-use-equals-default,
   -modernize-use-trailing-return-type,
   -readability-redundant-access-specifiers,
+  -readability-identifier-length,
   -portability-avoid-pragma-once
 
 WarningsAsErrors: ''
