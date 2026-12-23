@@ -144,7 +144,7 @@ namespace cairn::core
         }                                                                                                                        \
         while (false)
 
-    #define CAIRN_UNREACHABLE() CAIRN_ASSERT(false, "Unreachable") // NOLINT
+    #define CAIRN_UNREACHABLE() CAIRN_ASSERT(false, "Unreachable code reached.") // NOLINT
 
 #else
     #define CAIRN_LOG_TRACE(fmt, ...)
