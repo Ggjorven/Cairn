@@ -27,24 +27,24 @@ namespace cairn::core
         }
 
         // Getters
-        [[nodiscard]] std::string flat_error() const noexcept
+        [[nodiscard]] std::string flat_error() const
         {
             return Exception::flat_error(std::runtime_error::what());
         }
 
-        [[nodiscard]] std::string error_sentence() const noexcept
+        [[nodiscard]] std::string error_sentence() const
         {
             return Exception::error_sentence(flat_error());
         }
 
-        [[nodiscard]] std::string debug_error() const noexcept
+        [[nodiscard]] std::string debug_error() const
         {
             return Exception::debug_error(error_sentence(), m_Location);
         }
 
     private:
         // Private static methods
-        [[nodiscard]] static std::string flat_error(const std::string& what) noexcept
+        [[nodiscard]] static std::string flat_error(const std::string& what)
         {
             const auto loweredView = std::ranges::views::transform(what, [](unsigned char c) { return std::tolower(c); });
             std::string lowered = std::string(loweredView.begin(), loweredView.end());
@@ -57,17 +57,15 @@ namespace cairn::core
             return lowered;
         }
 
-        [[nodiscard]] static std::string error_sentence(const std::string& flatError) noexcept
+        [[nodiscard]] static std::string error_sentence(const std::string& flatError)
         {
             std::string flat = flatError;
-            char firstChar = flat.at(1);
-            flat.replace(1UL, 1UL, std::string(1, firstChar));
+            flat.front() = static_cast<char>(std::toupper(static_cast<unsigned char>(flat.front())));
 
             return flat.append(std::string(1, '.'));
         }
 
-        [[nodiscard]] static std::string debug_error(
-            const std::string& errorSentence, const std::source_location& location) noexcept
+        [[nodiscard]] static std::string debug_error(const std::string& errorSentence, const std::source_location& location)
         {
             return std::format("{0}\n  location: {1}:{2}\n  function: {3}", errorSentence, location.file_name(), location.line(),
                 location.function_name());
