@@ -52,31 +52,31 @@ namespace cairn::core
     {
     public:
         // Constructor
-        constexpr Failure(E error = E()) noexcept
-            : m_Error(std::move(error))
+        constexpr Failure(E failure = E()) noexcept
+            : m_Failure(std::move(failure))
         {
         }
 
         template<typename O>
             requires(!std::same_as<O, E> && std::convertible_to<O, E>)
         constexpr Failure(Failure<O> other)
-            : m_Error(std::move(other.error()))
+            : m_Failure(std::move(other.failure()))
         {
         }
 
         // Getters
-        E& error() noexcept
+        E& failure() noexcept
         {
-            return m_Error;
+            return m_Failure;
         }
 
-        const E& error() const noexcept
+        const E& failure() const noexcept
         {
-            return m_Error;
+            return m_Failure;
         }
 
     private:
-        E m_Error;
+        E m_Failure;
     };
 
     ////////////////////////////////////////////////////////////////////////////////////
@@ -100,7 +100,7 @@ namespace cairn::core
         template<typename V>
             requires std::convertible_to<V, E>
         constexpr Result(Failure<V> failure) noexcept
-            : m_Data(std::in_place_type<Failure<E>>, std::move(failure.error()))
+            : m_Data(std::in_place_type<Failure<E>>, std::move(failure.failure()))
         {
         }
 
@@ -113,7 +113,7 @@ namespace cairn::core
 
             if (is_failure())
             {
-                return ResultType(Error<E>(error()));
+                return ResultType(Failure<E>(failure()));
             }
 
             if constexpr (std::is_void_v<FResult>)
@@ -139,13 +139,13 @@ namespace cairn::core
                 return ResultType(Success<Value>(value()));
             }
 
-            return ResultType(Failure<FResult>(std::invoke(std::forward<F>(func), error())));
+            return ResultType(Failure<FResult>(std::invoke(std::forward<F>(func), failure())));
         }
 
         // Getters
         constexpr Value value()
         {
-            CAIRN_ASSERT(is_success(), "Extracting succesful result from a error result.");
+            CAIRN_ASSERT(is_success(), "Extracting succesful result from a failure.");
             return std::move(std::get<Success<Value>>(m_Data).value());
         }
 
@@ -159,10 +159,10 @@ namespace cairn::core
             return std::move(fallback);
         }
 
-        constexpr E error()
+        constexpr E failure()
         {
-            CAIRN_ASSERT(is_failure(), "Extracting error result from a succesful result.");
-            return std::move(std::get<Failure<E>>(m_Data).error());
+            CAIRN_ASSERT(is_failure(), "Extracting failure result from a success.");
+            return std::move(std::get<Failure<E>>(m_Data).failure());
         }
 
         constexpr bool is_success() const noexcept
