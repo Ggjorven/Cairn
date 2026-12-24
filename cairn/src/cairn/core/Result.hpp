@@ -1,7 +1,9 @@
 #pragma once
 
+#include <concepts>
 #include <functional>
 #include <type_traits>
+#include <utility>
 #include <variant>
 
 #include "cairn/core/Logger.hpp"
@@ -17,7 +19,13 @@ namespace cairn::core
     {
     public:
         // Constructor
-        constexpr Success(T value = T()) noexcept
+        constexpr Success() noexcept(std::is_nothrow_default_constructible_v<T>)
+            requires std::default_initializable<T>
+            : m_Value()
+        {
+        }
+
+        constexpr Success(T value) noexcept(std::is_nothrow_move_constructible_v<T>)
             : m_Value(std::move(value))
         {
         }
@@ -52,7 +60,13 @@ namespace cairn::core
     {
     public:
         // Constructor
-        constexpr Failure(E failure = E()) noexcept
+        constexpr Failure() noexcept(std::is_nothrow_default_constructible_v<E>)
+            requires std::default_initializable<E>
+            : m_Failure()
+        {
+        }
+
+        constexpr Failure(E failure) noexcept(std::is_nothrow_move_constructible_v<E>)
             : m_Failure(std::move(failure))
         {
         }
