@@ -16,9 +16,9 @@ int main()
     CAIRN_LOG_FATAL("hello {0}", "world");
 
     core::Window window(core::WindowSpecification{
+        .Title = "Test window",
         .Width = 1280, // NOLINT
         .Height = 720, // NOLINT
-        .Title = "Test window",
     });
 
     CAIRN_VERIFY(false, "false {0}", false);

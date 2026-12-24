@@ -24,9 +24,9 @@ namespace cairn::core
     struct WindowSpecification
     {
     public:
+        std::string Title;
         uint32_t Width = 0;
         uint32_t Height = 0;
-        std::string Title;
     };
 
     ////////////////////////////////////////////////////////////////////////////////////

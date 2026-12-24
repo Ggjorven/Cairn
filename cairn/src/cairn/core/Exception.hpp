@@ -46,7 +46,8 @@ namespace cairn::core
         // Private static methods
         [[nodiscard]] static std::string flat_error(const std::string& what)
         {
-            const auto loweredView = std::ranges::views::transform(what, [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+            const auto loweredView =
+                std::ranges::views::transform(what, [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
             std::string lowered = std::string(loweredView.begin(), loweredView.end());
 
             if (lowered.ends_with('.'))
