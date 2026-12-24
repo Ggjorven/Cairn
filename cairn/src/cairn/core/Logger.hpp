@@ -135,17 +135,6 @@ namespace cairn::core
             while (false)
     #endif
 
-    #define CAIRN_VERIFY(x, fmt, ...)                                                                                            \
-        do                                                                                                                       \
-        {                                                                                                                        \
-            if (!(x))                                                                                                            \
-            {                                                                                                                    \
-                CAIRN_LOG_FATAL("verify: {0}, failed.\n  message: {1}\n  location: {2}:{3}\n  function: {4}", #x,                \
-                    std::format(fmt __VA_OPT__(, ) __VA_ARGS__), __FILE__, __LINE__, __func__);                                  \
-            }                                                                                                                    \
-        }                                                                                                                        \
-        while (false)
-
     #define CAIRN_UNREACHABLE() CAIRN_ASSERT(false, "Unreachable code reached.") // NOLINT
 
 #else

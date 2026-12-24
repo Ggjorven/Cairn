@@ -1,28 +1,34 @@
 #include <cairn/core/Window.hpp>
 #include <cairn/core/Logger.hpp>
+#include <cairn/core/Result.hpp>
 
 using namespace cairn;
 
 int main()
 {
+    // Logger
     core::ConsoleSink console(core::LogLevel::Trace);
     std::vector<core::ISink*> sinks = {&console};
     core::Logger::init(sinks);
 
-    CAIRN_LOG_TRACE("hello {0}", "world");
-    CAIRN_LOG_INFO("hello {0}", "world");
-    CAIRN_LOG_WARN("hello {0}", "world");
-    CAIRN_LOG_ERROR("hello {0}", "world");
-    CAIRN_LOG_FATAL("hello {0}", "world");
-
+    // Window
     core::Window window(core::WindowSpecification{
         .Title = "Test window",
         .Width = 1280, // NOLINT
         .Height = 720, // NOLINT
     });
 
-    CAIRN_VERIFY(false, "false {0}", false);
-    CAIRN_ASSERT(false, "false {0}", false);
+    // Testing ground
+    core::Success<int> suc = core::Success(10);
+    core::Result<int, std::string> res = suc;
 
+    CAIRN_LOG_INFO("{0}", res.value());
+
+    core::Success<int> suc2 = core::Success(20);
+    core::Result<int, std::string> res2 = suc2;
+
+    CAIRN_LOG_INFO("{0}", res2.map([](int a) { return a * 2; }).value());
+
+    CAIRN_UNREACHABLE();
     return 0;
 }
