@@ -51,6 +51,7 @@ Below are the different presets you can choose from. To use them replace the `de
 
 - `debug` - debug build.
 - `release` - optimized release build.
+- `release-debug` - release-optimized build with debug symbols and logging.
 
 There are also 2 sanitizer presets to make sure there is no undefined behavior or anything of the sort:
 
