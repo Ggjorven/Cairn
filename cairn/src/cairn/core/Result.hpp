@@ -45,21 +45,21 @@ namespace cairn::core
     };
 
     ////////////////////////////////////////////////////////////////////////////////////
-    // Error
+    // Failure
     ////////////////////////////////////////////////////////////////////////////////////
     template<typename E>
-    struct Error
+    struct Failure
     {
     public:
         // Constructor
-        constexpr Error(E error = E()) noexcept
+        constexpr Failure(E error = E()) noexcept
             : m_Error(std::move(error))
         {
         }
 
         template<typename O>
             requires(!std::same_as<O, E> && std::convertible_to<O, E>)
-        constexpr Error(Error<O> other)
+        constexpr Failure(Failure<O> other)
             : m_Error(std::move(other.error()))
         {
         }
@@ -99,8 +99,8 @@ namespace cairn::core
 
         template<typename V>
             requires std::convertible_to<V, E>
-        constexpr Result(Error<V> error) noexcept
-            : m_Data(std::in_place_type<Error<E>>, std::move(error.error()))
+        constexpr Result(Failure<V> failure) noexcept
+            : m_Data(std::in_place_type<Failure<E>>, std::move(failure.error()))
         {
         }
 
@@ -111,7 +111,7 @@ namespace cairn::core
             using FResult = std::remove_cvref_t<decltype(call(std::forward<F>(func)))>;
             using ResultType = Result<FResult, E>;
 
-            if (is_error())
+            if (is_failure())
             {
                 return ResultType(Error<E>(error()));
             }
@@ -129,7 +129,7 @@ namespace cairn::core
 
         template<typename F>
             requires(!std::is_same_v<std::invoke_result_t<F, E>, void>)
-        constexpr auto map_err(F&& func)
+        constexpr auto map_fail(F&& func)
         {
             using FResult = std::remove_cvref_t<std::invoke_result_t<F, E>>;
             using ResultType = Result<T, FResult>;
@@ -161,15 +161,15 @@ namespace cairn::core
 
         constexpr E error()
         {
-            CAIRN_ASSERT(is_error(), "Extracting error result from a succesful result.");
-            return std::move(std::get<Error<E>>(m_Data).error());
+            CAIRN_ASSERT(is_failure(), "Extracting error result from a succesful result.");
+            return std::move(std::get<Failure<E>>(m_Data).error());
         }
 
         constexpr bool is_success() const noexcept
         {
             return m_Data.index() == 0;
         }
-        constexpr bool is_error() const noexcept
+        constexpr bool is_failure() const noexcept
         {
             return !is_success();
         }
@@ -196,7 +196,7 @@ namespace cairn::core
         }
 
     private:
-        std::variant<Success<Value>, Error<E>> m_Data;
+        std::variant<Success<Value>, Failure<E>> m_Data;
     };
 
 }
