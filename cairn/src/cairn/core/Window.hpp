@@ -3,7 +3,8 @@
 #include <string>
 #include <cstdint>
 
-#include "cairn/core/Exception.hpp"
+#include "cairn/core/Result.hpp"
+#include "cairn/core/Error.hpp"
 
 namespace cairn::core
 {
@@ -11,7 +12,7 @@ namespace cairn::core
     ////////////////////////////////////////////////////////////////////////////////////
     // Exceptions
     ////////////////////////////////////////////////////////////////////////////////////
-    CAIRN_EXCEPTION(WindowPlatformInitException);
+    CAIRN_ERROR(WindowPlatformInitError);
 
     ////////////////////////////////////////////////////////////////////////////////////
     // WindowSpecification
@@ -35,17 +36,22 @@ namespace cairn::core
     class Window
     {
     public:
-        // Constructor & Destructor
-        Window(const WindowSpecification& specs);
+        // Create & Destructor
+        static Result<Window, Error> create(const WindowSpecification& specs) noexcept;
         ~Window() noexcept;
 
+        // Copy
         Window(const Window&) = delete;
         Window& operator=(const Window&) = delete;
 
     private:
+        // Constructor
+        Window(const WindowSpecification& specs, void* window);
+
+    private:
         const WindowSpecification m_Specification;
 
-        void* m_Window = nullptr;
+        void* m_Window;
     };
 
 }
