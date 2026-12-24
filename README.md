@@ -38,7 +38,7 @@ Build instructions for this project can be found in the relevant BUILDING.md fil
 
 ## Third-party
 
-- [GLFW](https://github.com/glfw/glfw) - Multi-platform library windowing and input.
+- [GLFW](https://github.com/glfw/glfw) - Multi-platform library for windowing and input.
 - [glm](https://github.com/g-truc/glm) - Mathematics library for graphics software.
 - [VMA](https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator) - Easy to integrate Vulkan memory allocation library.
 - [shaderc](https://github.com/google/shaderc) - A collection of tools, libraries and tests for shader compilation.
