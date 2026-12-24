@@ -29,25 +29,25 @@ namespace cairn::core
     {
     public:
         // Constructor & Destructor
-        ISink() = default;
-        virtual ~ISink() = default;
+        ISink() noexcept = default;
+        virtual ~ISink() noexcept = default;
 
         // Methods
-        virtual void write(LogLevel level, std::string_view content) = 0;
+        virtual void write(LogLevel level, std::string_view content) noexcept = 0;
     };
 
     ////////////////////////////////////////////////////////////////////////////////////
     // ConsoleSink
     ////////////////////////////////////////////////////////////////////////////////////
-    class ConsoleSink : public ISink
+    class ConsoleSink final : public ISink
     {
     public:
         // Constructor & Destructor
         explicit ConsoleSink(LogLevel filter = LogLevel::Info) noexcept;
-        ~ConsoleSink() = default;
+        ~ConsoleSink() noexcept = default;
 
         // Methods
-        void write(LogLevel level, std::string_view content) override;
+        void write(LogLevel level, std::string_view content) noexcept override;
 
     private:
         const LogLevel m_Filter;
@@ -64,31 +64,31 @@ namespace cairn::core
 
         // Static methods
         template<typename... TArgs>
-        static void trace(std::format_string<TArgs...> fmt, TArgs&&... args)
+        static void trace(std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {
             log(LogLevel::Trace, fmt, std::forward<TArgs>(args)...);
         }
 
         template<typename... TArgs>
-        static void info(std::format_string<TArgs...> fmt, TArgs&&... args)
+        static void info(std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {
             log(LogLevel::Info, fmt, std::forward<TArgs>(args)...);
         }
 
         template<typename... TArgs>
-        static void warn(std::format_string<TArgs...> fmt, TArgs&&... args)
+        static void warn(std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {
             log(LogLevel::Warning, fmt, std::forward<TArgs>(args)...);
         }
 
         template<typename... TArgs>
-        static void error(std::format_string<TArgs...> fmt, TArgs&&... args)
+        static void error(std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {
             log(LogLevel::Error, fmt, std::forward<TArgs>(args)...);
         }
 
         template<typename... TArgs>
-        static void fatal(std::format_string<TArgs...> fmt, TArgs&&... args)
+        static void fatal(std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {
             log(LogLevel::Fatal, fmt, std::forward<TArgs>(args)...);
         }
@@ -96,7 +96,7 @@ namespace cairn::core
     private:
         // Private methods
         template<typename... TArgs>
-        static void log(LogLevel level, std::format_string<TArgs...> fmt, TArgs&&... args)
+        static void log(LogLevel level, std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {
             std::string line = std::format(fmt, std::forward<TArgs>(args)...);
             for (ISink* sink : s_Sinks)
@@ -127,7 +127,7 @@ namespace cairn::core
             {                                                                                                                    \
                 if (!(x))                                                                                                        \
                 {                                                                                                                \
-                    CAIRN_LOG_FATAL("assert: {0}, failed. {1}.\n  location: {2}:{3}\n  function: {4}", #x,                       \
+                    CAIRN_LOG_FATAL("assert: {0}, failed.\n  message: {1}.\n  location: {2}:{3}\n  function: {4}", #x,           \
                         std::format(fmt __VA_OPT__(, ) __VA_ARGS__), __FILE__, __LINE__, __func__);                              \
                     CAIRN_ABORT();                                                                                               \
                 }                                                                                                                \
@@ -140,7 +140,7 @@ namespace cairn::core
         {                                                                                                                        \
             if (!(x))                                                                                                            \
             {                                                                                                                    \
-                CAIRN_LOG_FATAL("verify: {0}, failed. {1}.\n  location: {2}:{3}\n  function: {4}", #x,                           \
+                CAIRN_LOG_FATAL("verify: {0}, failed.\n  message: {1}.\n  location: {2}:{3}\n  function: {4}", #x,               \
                     std::format(fmt __VA_OPT__(, ) __VA_ARGS__), __FILE__, __LINE__, __func__);                                  \
             }                                                                                                                    \
         }                                                                                                                        \

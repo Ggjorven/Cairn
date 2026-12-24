@@ -10,7 +10,7 @@ namespace
 
     inline constexpr const std::string_view g_ResetColours = "\033[0m";
 
-    constexpr std::string_view loglevel_to_tag(cairn::core::LogLevel level)
+    constexpr std::string_view loglevel_to_tag(cairn::core::LogLevel level) noexcept
     {
         switch (level)
         {
@@ -29,7 +29,7 @@ namespace
         return "UNREACHABLE";
     }
 
-    constexpr std::string_view loglevel_to_colour(cairn::core::LogLevel level)
+    constexpr std::string_view loglevel_to_colour(cairn::core::LogLevel level) noexcept
     {
         switch (level)
         {
@@ -48,7 +48,7 @@ namespace
         return "UNREACHABLE";
     }
 
-    std::string time_to_string()
+    std::string time_to_string() noexcept
     {
         auto now = std::chrono::system_clock::now();
         std::time_t nowTime = std::chrono::system_clock::to_time_t(now);
@@ -72,7 +72,7 @@ namespace cairn::core
     {
     }
 
-    void ConsoleSink::write(LogLevel level, std::string_view content)
+    void ConsoleSink::write(LogLevel level, std::string_view content) noexcept
     {
         if (level >= m_Filter)
         {
