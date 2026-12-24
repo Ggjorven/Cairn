@@ -48,10 +48,12 @@
 ////////////////////////////////////////////////////////////////////////////////////
 // Configuration
 ////////////////////////////////////////////////////////////////////////////////////
-#if !defined(NDEBUG) && !defined(CAIRN_CONFIG_DEBUG)
-    #define CAIRN_CONFIG_DEBUG 1 // NOLINT
-#elif !defined(CAIRN_CONFIG_DEBUG) && !defined(CAIRN_CONFIG_RELEASE)
-    #define CAIRN_CONFIG_RELEASE 1 // NOLINT
+#if !defined(CAIRN_CONFIG_DEBUG) && !defined(CAIRN_CONFIG_RELEASE)
+    #if defined(NDEBUG)
+        #define CAIRN_CONFIG_RELEASE 1 // NOLINT
+    #else
+        #define CAIRN_CONFIG_DEBUG 1 // NOLINT
+    #endif
 #endif
 
 ////////////////////////////////////////////////////////////////////////////////////
