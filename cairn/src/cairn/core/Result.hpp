@@ -139,7 +139,7 @@ namespace cairn::core
                 return ResultType(Success<Value>(value()));
             }
 
-            return ResultType(Err<FResult>(std::invoke(std::forward<F>(func), error())));
+            return ResultType(Failure<FResult>(std::invoke(std::forward<F>(func), error())));
         }
 
         // Getters
