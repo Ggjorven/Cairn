@@ -6,13 +6,13 @@ using namespace cairn::core;
 
 int main()
 {
+    // Logger
+    ConsoleSink console(LogLevel::Trace);
+    std::vector<ISink*> sinks = {&console};
+    Logger::init(sinks);
+
     try
     {
-        // Logger
-        ConsoleSink console(LogLevel::Trace);
-        std::vector<ISink*> sinks = {&console};
-        Logger::init(sinks);
-
         // Window
         Window window = Window(WindowSpecification{
             .Title = "Test window",
@@ -24,15 +24,7 @@ int main()
     }
     catch (Exception& ex)
     {
-        ExceptionHandler handler(ex);
-        handler.handle<WindowPlatformInitException>(
-            [](WindowPlatformInitException& wex)
-            {
-                CAIRN_LOG_TRACE("Window platform init exception: {}", wex.debug_error());
-                return true;
-            });
-
-        CAIRN_LOG_TRACE("{0}", ex.debug_error());
+        CAIRN_LOG_FATAL("unhandled exception: {0}", ex.debug_error());
         return 1;
     }
 }

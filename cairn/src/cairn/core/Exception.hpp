@@ -34,7 +34,7 @@ namespace cairn::core
         // Getters
         [[nodiscard]] std::string flat_error() const noexcept
         {
-            return Exception::flat_error(std::runtime_error::what());
+            return Exception::flat_error(m_Message);
         }
 
         [[nodiscard]] std::string error_sentence() const noexcept

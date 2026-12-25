@@ -31,8 +31,12 @@ namespace cairn::core
             int result = glfwInit();
             if (result == GLFW_FALSE)
             {
+                const char* description = nullptr;
+                int errorCode = glfwGetError(&description);
+
+                throw WindowPlatformInitException(std::source_location::current(), "failed to initialize glfw ({}): {}",
+                    errorCode, ((description != nullptr) ? description : "no description available"));
             }
-            throw WindowPlatformInitException(std::source_location::current(), "failed to initialize glfw", result);
         }
 
         g_ActiveWindows++;
@@ -41,7 +45,6 @@ namespace cairn::core
     Window::~Window() noexcept
     {
         std::scoped_lock<std::mutex> lock(g_InitializerGuard);
-        CAIRN_LOG_TRACE("DESTURCTOR");
 
         if (g_ActiveWindows == 1)
         {
