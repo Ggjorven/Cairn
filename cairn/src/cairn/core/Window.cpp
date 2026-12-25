@@ -1,10 +1,11 @@
 #include "Window.hpp"
-#include "cairn/core/Result.hpp"
 
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
 
 #include <mutex>
+
+#include "cairn/core/Logger.hpp"
 
 namespace
 {
@@ -20,7 +21,8 @@ namespace cairn::core
     ////////////////////////////////////////////////////////////////////////////////////
     // Window
     ////////////////////////////////////////////////////////////////////////////////////
-    static Result<Window, Error> Window::create(const WindowSpecification& specs) noexcept
+    Window::Window(const WindowSpecification& specs)
+        : m_Specification(specs)
     {
         std::scoped_lock<std::mutex> lock(g_InitializerGuard);
 
@@ -29,18 +31,17 @@ namespace cairn::core
             int result = glfwInit();
             if (result == GLFW_FALSE)
             {
-                return Failure(WindowPlatformInitError(std::source_location::current(), "failed to initialize glfw", result));
             }
+            throw WindowPlatformInitException(std::source_location::current(), "failed to initialize glfw", result);
         }
 
         g_ActiveWindows++;
-
-        return Success(Window(specs, nullptr));
     }
 
     Window::~Window() noexcept
     {
         std::scoped_lock<std::mutex> lock(g_InitializerGuard);
+        CAIRN_LOG_TRACE("DESTURCTOR");
 
         if (g_ActiveWindows == 1)
         {
@@ -48,11 +49,6 @@ namespace cairn::core
         }
 
         g_ActiveWindows--;
-    }
-
-    Window::Window(const WindowSpecification& specs, void* window)
-        : m_Specification(specs), m_Window(window)
-    {
     }
 
 }

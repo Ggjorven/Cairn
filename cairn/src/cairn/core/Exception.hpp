@@ -1,10 +1,13 @@
 #pragma once
 
 #include <cctype>
+#include <cstdint>
 #include <ranges>
 #include <format>
 #include <source_location>
 #include <stdexcept>
+#include <type_traits>
+#include <typeindex>
 
 namespace cairn::core
 {
@@ -19,32 +22,39 @@ namespace cairn::core
 
     public:
         // Constructor
-        explicit Exception(const std::string& message, std::source_location location = std::source_location::current())
+        explicit Exception(
+            const std::string& message, std::type_index type, std::source_location location = std::source_location::current())
             : std::runtime_error(Exception::debug_error((message.empty() ? std::string(s_EmptyMessage) : message), location)),
               m_Message((message.empty() ? s_EmptyMessage : message)),
-              m_Location(location)
+              m_Location(location),
+              m_Type(type)
         {
         }
 
         // Getters
-        [[nodiscard]] std::string flat_error() const
+        [[nodiscard]] std::string flat_error() const noexcept
         {
             return Exception::flat_error(std::runtime_error::what());
         }
 
-        [[nodiscard]] std::string error_sentence() const
+        [[nodiscard]] std::string error_sentence() const noexcept
         {
             return Exception::error_sentence(flat_error());
         }
 
-        [[nodiscard]] std::string debug_error() const
+        [[nodiscard]] std::string debug_error() const noexcept
         {
             return Exception::debug_error(error_sentence(), m_Location);
         }
 
+        [[nodiscard]] std::type_index static_type() const noexcept
+        {
+            return m_Type;
+        }
+
     private:
         // Private static methods
-        [[nodiscard]] static std::string flat_error(const std::string& what)
+        [[nodiscard]] static std::string flat_error(const std::string& what) noexcept
         {
             const auto loweredView =
                 std::ranges::views::transform(what, [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
@@ -58,7 +68,7 @@ namespace cairn::core
             return lowered;
         }
 
-        [[nodiscard]] static std::string error_sentence(const std::string& flatError)
+        [[nodiscard]] static std::string error_sentence(const std::string& flatError) noexcept
         {
             std::string flat = flatError;
             flat.front() = static_cast<char>(std::toupper(static_cast<unsigned char>(flat.front())));
@@ -66,7 +76,8 @@ namespace cairn::core
             return flat.append(std::string(1, '.'));
         }
 
-        [[nodiscard]] static std::string debug_error(const std::string& errorSentence, const std::source_location& location)
+        [[nodiscard]] static std::string debug_error(
+            const std::string& errorSentence, const std::source_location& location) noexcept
         {
             return std::format("{0}\n  location: {1}:{2}\n  function: {3}", errorSentence, location.file_name(), location.line(),
                 location.function_name());
@@ -75,6 +86,40 @@ namespace cairn::core
     private:
         const std::string m_Message;
         const std::source_location m_Location;
+        const std::type_index m_Type; // NOTE: Used for ExceptionHandler
+    };
+
+    ////////////////////////////////////////////////////////////////////////////////////
+    // ExceptionHandler
+    ////////////////////////////////////////////////////////////////////////////////////
+    class ExceptionHandler
+    {
+    public:
+        // Constructor
+        explicit ExceptionHandler(Exception& exception)
+            : m_Exception(exception)
+        {
+        }
+
+        // Methods
+        template<typename TException, typename F>
+        bool handle(const F& func)
+            requires(std::is_base_of_v<Exception, TException> &&
+                     std::is_same_v<std::invoke_result_t<F, std::remove_cvref_t<TException>&>, bool>)
+        {
+            using TClean = std::remove_cvref_t<TException>;
+
+            if (m_Exception.static_type() == std::type_index(typeid(TClean)))
+            {
+                func(static_cast<TException&>(m_Exception));
+                return true;
+            }
+
+            return false;
+        }
+
+    private:
+        Exception& m_Exception;
     };
 
 }
@@ -92,7 +137,7 @@ namespace cairn::core
     public:                                                                                                                      \
         template<typename... TArgs>                                                                                              \
         explicit name(std::source_location location, std::format_string<TArgs...> fmt, TArgs&&... args)                          \
-            : Exception(std::format(fmt, std::forward<TArgs>(args)...), location)                                                \
+            : Exception(std::format(fmt, std::forward<TArgs>(args)...), std::type_index(typeid(name)), location)                 \
         {                                                                                                                        \
         }                                                                                                                        \
     }

@@ -1,34 +1,38 @@
 #include <cairn/core/Window.hpp>
 #include <cairn/core/Logger.hpp>
-#include <cairn/core/Result.hpp>
 
 using namespace cairn;
+using namespace cairn::core;
 
 int main()
 {
-    // Logger
-    core::ConsoleSink console(core::LogLevel::Trace);
-    std::vector<core::ISink*> sinks = {&console};
-    core::Logger::init(sinks);
+    try
+    {
+        // Logger
+        ConsoleSink console(LogLevel::Trace);
+        std::vector<ISink*> sinks = {&console};
+        Logger::init(sinks);
 
-    // Window
-    core::Window window(core::WindowSpecification{
-        .Title = "Test window",
-        .Width = 1280, // NOLINT
-        .Height = 720, // NOLINT
-    });
+        // Window
+        Window window = Window(WindowSpecification{
+            .Title = "Test window",
+            .Width = 1280, // NOLINT
+            .Height = 720, // NOLINT
+        });
 
-    // Testing ground
-    core::Success<int> suc = core::Success(10);
-    core::Result<int, std::string> res = suc;
+        return 0;
+    }
+    catch (Exception& ex)
+    {
+        ExceptionHandler handler(ex);
+        handler.handle<WindowPlatformInitException>(
+            [](WindowPlatformInitException& wex)
+            {
+                CAIRN_LOG_TRACE("Window platform init exception: {}", wex.debug_error());
+                return true;
+            });
 
-    CAIRN_LOG_INFO("{0}", res.value());
-
-    core::Success<int> suc2 = core::Success(20);
-    core::Result<int, std::string> res2 = suc2;
-
-    CAIRN_LOG_INFO("{0}", res2.map([](int a) { return a * 2; }).value());
-
-    CAIRN_UNREACHABLE();
-    return 0;
+        CAIRN_LOG_TRACE("{0}", ex.debug_error());
+        return 1;
+    }
 }
