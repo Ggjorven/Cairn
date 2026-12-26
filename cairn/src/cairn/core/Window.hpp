@@ -69,9 +69,9 @@ namespace cairn
         Window(const WindowSpecification& specs);
         ~Window() noexcept;
 
-        // Copy
-        Window(const Window&) = delete;
-        Window& operator=(const Window&) = delete;
+        static void poll_events();
+
+        [[nodiscard]] bool is_open() const;
 
     private:
         WindowSpecification m_Specification;

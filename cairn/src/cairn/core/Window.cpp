@@ -15,7 +15,7 @@ namespace
 
     void glfw_error_callback(int errorCode, const char* description)
     {
-        CAIRN_LOG_ERROR("[Window] Received error: {0} ({1})", description, errorCode);
+        CAIRN_LOG_ERROR("GLFW received error: {0} ({1})", description, errorCode);
     }
 
 }
@@ -98,4 +98,13 @@ namespace cairn
         g_ActiveWindows--;
     }
 
+    void Window::poll_events()
+    {
+        glfwPollEvents();
+    }
+
+    bool Window::is_open() const
+    {
+        return !static_cast<bool>(glfwWindowShouldClose(static_cast<GLFWwindow*>(m_Window)));
+    }
 }

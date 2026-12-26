@@ -17,8 +17,9 @@ int main()
         Window window =
             Window(WindowSpecification().set_title("Test window").set_size(1280, 720).set_flags(WindowFlags::Default));
 
-        while (true)
+        while (window.is_open())
         {
+            Window::poll_events();
         }
 
         return 0;
