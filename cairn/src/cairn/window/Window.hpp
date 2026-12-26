@@ -70,9 +70,9 @@ namespace cairn
         ~Window() noexcept;
 
         /**
-         * @brief Polls window events for all windows
+         * @brief Polls window events for all windows.
          *
-         * @warning Must be called from the main thread
+         * @warning Must be called from the main thread.
          */
         static void poll_events() noexcept;
 

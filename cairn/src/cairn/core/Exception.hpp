@@ -20,7 +20,6 @@ namespace cairn
         static constexpr const std::string_view s_EmptyMessage = "developer left error message empty";
 
     public:
-        // Constructor
         explicit Exception(
             const std::string& message, std::type_index type, std::source_location location = std::source_location::current())
             : std::runtime_error(Exception::debug_error((message.empty() ? std::string(s_EmptyMessage) : message), location)),
@@ -30,7 +29,6 @@ namespace cairn
         {
         }
 
-        // Getters
         [[nodiscard]] std::string flat_error() const noexcept
         {
             return Exception::flat_error(m_Message);
@@ -52,7 +50,6 @@ namespace cairn
         }
 
     private:
-        // Private static methods
         [[nodiscard]] static std::string flat_error(const std::string& what) noexcept
         {
             const auto loweredView =
@@ -94,13 +91,11 @@ namespace cairn
     class ExceptionHandler
     {
     public:
-        // Constructor
         explicit ExceptionHandler(Exception& exception)
             : m_Exception(exception)
         {
         }
 
-        // Methods
         template<typename TException, typename F>
         bool handle(const F& func)
             requires(std::is_base_of_v<Exception, TException> &&

@@ -28,11 +28,9 @@ namespace cairn
     class ISink
     {
     public:
-        // Constructor & Destructor
         ISink() noexcept = default;
         virtual ~ISink() noexcept = default;
 
-        // Methods
         virtual void write(LogLevel level, std::string_view content) noexcept = 0;
     };
 
@@ -42,11 +40,9 @@ namespace cairn
     class ConsoleSink final : public ISink
     {
     public:
-        // Constructor & Destructor
         explicit ConsoleSink(LogLevel filter = LogLevel::Info) noexcept;
         ~ConsoleSink() noexcept = default;
 
-        // Methods
         void write(LogLevel level, std::string_view content) noexcept override;
 
     private:
@@ -59,10 +55,8 @@ namespace cairn
     class Logger
     {
     public:
-        // Static methods
         static void init(std::vector<ISink*> sinks) noexcept;
 
-        // Static methods
         template<typename... TArgs>
         static void trace(std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {
@@ -94,7 +88,6 @@ namespace cairn
         }
 
     private:
-        // Private methods
         template<LogLevel level, typename... TArgs>
         static void log(std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {

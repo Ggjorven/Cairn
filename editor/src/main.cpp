@@ -1,7 +1,7 @@
 #include <exception>
 
-#include <cairn/core/Window.hpp>
 #include <cairn/core/Logger.hpp>
+#include <cairn/window/Window.hpp>
 
 using namespace cairn;
 
