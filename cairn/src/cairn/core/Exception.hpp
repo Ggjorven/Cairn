@@ -141,3 +141,15 @@ namespace cairn::core
         {                                                                                                                        \
         }                                                                                                                        \
     }
+
+#ifndef CAIRN_VERIFY
+    #define CAIRN_VERIFY(condition, exception, fmt, ...) /*NOLINT*/                                                              \
+        do                                                                                                                       \
+        {                                                                                                                        \
+            if (!(condition))                                                                                                    \
+            {                                                                                                                    \
+                throw exception(std::source_location::current(), fmt __VA_OPT__(, ) __VA_ARGS__);                                \
+            }                                                                                                                    \
+        }                                                                                                                        \
+        while (false)
+#endif

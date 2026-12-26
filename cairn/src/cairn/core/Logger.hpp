@@ -145,6 +145,5 @@ namespace cairn::core
     #define CAIRN_LOG_FATAL(fmt, ...)
 
     #define CAIRN_ASSERT(x, fmt, ...)
-    #define CAIRN_VERIFY(x, fmt, ...)
     #define CAIRN_UNREACHABLE()
 #endif

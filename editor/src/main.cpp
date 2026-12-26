@@ -1,3 +1,5 @@
+#include <exception>
+
 #include <cairn/core/Window.hpp>
 #include <cairn/core/Logger.hpp>
 
@@ -13,18 +15,17 @@ int main()
 
     try
     {
-        // Window
-        Window window = Window(WindowSpecification{
-            .Title = "Test window",
-            .Width = 1280, // NOLINT
-            .Height = 720, // NOLINT
-        });
-
+        Window window = Window(WindowSpecification().set_title("Test window").set_size(1280, 720));
         return 0;
     }
     catch (Exception& ex)
     {
         CAIRN_LOG_FATAL("unhandled exception: {0}", ex.debug_error());
         return 1;
+    }
+    catch (const std::exception& ex)
+    {
+        CAIRN_LOG_FATAL("unhandled std exception: {0}", ex.what());
+        return 2;
     }
 }

@@ -24,6 +24,10 @@ namespace cairn::core
     Window::Window(const WindowSpecification& specs)
         : m_Specification(specs)
     {
+        CAIRN_VERIFY(!m_Specification.Title.empty(), WindowInvalidSpecificationException, "window title must not be empty");
+        CAIRN_VERIFY(!(m_Specification.Width == 0), WindowInvalidSpecificationException, "window width must be non-zero");
+        CAIRN_VERIFY(!(m_Specification.Height == 0), WindowInvalidSpecificationException, "window height must be non-zero");
+
         std::scoped_lock<std::mutex> lock(g_InitializerGuard);
 
         if (g_ActiveWindows == 0)
