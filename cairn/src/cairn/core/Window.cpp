@@ -98,12 +98,12 @@ namespace cairn
         g_ActiveWindows--;
     }
 
-    void Window::poll_events()
+    void Window::poll_events() noexcept
     {
         glfwPollEvents();
     }
 
-    bool Window::is_open() const
+    bool Window::is_open() const noexcept
     {
         return !static_cast<bool>(glfwWindowShouldClose(static_cast<GLFWwindow*>(m_Window)));
     }

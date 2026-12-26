@@ -69,9 +69,12 @@ namespace cairn
         Window(const WindowSpecification& specs);
         ~Window() noexcept;
 
-        static void poll_events();
+        /**
+         * @warning Must be called from the main thread
+         */
+        static void poll_events() noexcept;
 
-        [[nodiscard]] bool is_open() const;
+        [[nodiscard]] bool is_open() const noexcept;
 
     private:
         WindowSpecification m_Specification;
