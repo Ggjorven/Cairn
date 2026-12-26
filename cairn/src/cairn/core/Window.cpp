@@ -5,11 +5,18 @@
 
 #include <mutex>
 
+#include "cairn/core/Logger.hpp"
+
 namespace
 {
 
     std::mutex g_InitializerGuard; // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
     uint32_t g_ActiveWindows = 0;  // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
+
+    void glfw_error_callback(int errorCode, const char* description)
+    {
+        CAIRN_LOG_ERROR("[Window] Received error: {0} ({1})", description, errorCode);
+    }
 
 }
 
@@ -39,15 +46,50 @@ namespace cairn
                 throw WindowPlatformInitException(std::source_location::current(), "failed to initialize glfw ({}): {}",
                     errorCode, ((description != nullptr) ? description : "no description available"));
             }
+
+            glfwSetErrorCallback(glfw_error_callback);
         }
+
+        // Set user set flags
+        glfwWindowHint(GLFW_RESIZABLE, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::Resizable)));
+        glfwWindowHint(GLFW_VISIBLE, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::Visible)));
+        glfwWindowHint(GLFW_MAXIMIZED, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::Maximized)));
+        glfwWindowHint(GLFW_FLOATING, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::AlwaysOnTop)));
+        glfwWindowHint(GLFW_TRANSPARENT_FRAMEBUFFER, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::Transparent)));
+        glfwWindowHint(GLFW_FOCUSED, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::Focused)));
+        glfwWindowHint(GLFW_FOCUS_ON_SHOW, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::FocusOnShow)));
+        glfwWindowHint(GLFW_CENTER_CURSOR, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::CenterCursor)));
+
+        // Create the window
+        glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
+        m_Window = glfwCreateWindow(
+            static_cast<int>(specs.Width), static_cast<int>(specs.Height), specs.Title.c_str(), nullptr, nullptr);
+
+        if (m_Window == nullptr)
+        {
+            const char* description = nullptr;
+            int errorCode = glfwGetError(&description);
+
+            throw WindowCreateException(std::source_location::current(), "failed to create window: ", errorCode,
+                ((description != nullptr) ? description : "no description available"));
+        }
+
+        // Note: Decorated must be set after the window is created: https://github.com/glfw/glfw/issues/2060
+        glfwSetWindowAttrib(static_cast<GLFWwindow*>(m_Window), GLFW_DECORATED,
+            static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::Decorated)));
+
+        // Making sure we can access the data in the callbacks
+        glfwSetWindowUserPointer(static_cast<GLFWwindow*>(m_Window), (void*)&m_Specification);
 
         g_ActiveWindows++;
     }
 
     Window::~Window() noexcept
     {
-        std::scoped_lock<std::mutex> lock(g_InitializerGuard);
+        glfwDestroyWindow(static_cast<GLFWwindow*>(m_Window));
+        m_Window = nullptr;
 
+        std::scoped_lock<std::mutex> lock(g_InitializerGuard);
         if (g_ActiveWindows == 1)
         {
             glfwTerminate();

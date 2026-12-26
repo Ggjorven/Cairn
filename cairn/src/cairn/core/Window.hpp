@@ -3,6 +3,7 @@
 #include <string>
 #include <cstdint>
 
+#include "cairn/core/Core.hpp"
 #include "cairn/core/Exception.hpp"
 
 namespace cairn
@@ -13,14 +14,28 @@ namespace cairn
     ////////////////////////////////////////////////////////////////////////////////////
     CAIRN_EXCEPTION(WindowInvalidSpecificationException);
     CAIRN_EXCEPTION(WindowPlatformInitException);
+    CAIRN_EXCEPTION(WindowCreateException);
 
     ////////////////////////////////////////////////////////////////////////////////////
     // WindowSpecification
     ////////////////////////////////////////////////////////////////////////////////////
-    enum class WindowFlags : uint8_t
+    enum class WindowFlags : uint16_t
     {
         None = 0,
+
+        Resizable = BIT(0),
+        Decorated = BIT(1),
+        Visible = BIT(2),
+        Maximized = BIT(3),
+        AlwaysOnTop = BIT(4),
+        Transparent = BIT(5),
+        Focused = BIT(6),
+        FocusOnShow = BIT(7),
+        CenterCursor = BIT(8),
+
+        Default = Resizable | Decorated | Visible | Focused | FocusOnShow,
     };
+    EC_DEFINE_BITWISE(WindowFlags);
 
     struct WindowSpecification
     {
@@ -28,6 +43,7 @@ namespace cairn
         std::string Title;
         uint32_t Width = 0;
         uint32_t Height = 0;
+        WindowFlags Flags = WindowFlags::None;
 
     public:
         // clang-format off
@@ -35,6 +51,8 @@ namespace cairn
         WindowSpecification& set_width(uint32_t width) { Width = width; return *this; }
         WindowSpecification& set_height(uint32_t height) { Height = height; return *this; }
         WindowSpecification& set_size(uint32_t width, uint32_t height) { Width = width; Height = height; return *this; }
+        WindowSpecification& set_flags(WindowFlags flags) { Flags = flags; return *this; }
+        WindowSpecification& add_flags(WindowFlags flags) { Flags |= flags; return *this; }
         // clang-format on
     };
 
