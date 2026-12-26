@@ -9,7 +9,7 @@ add_library(cairn STATIC
     src/cairn/window/Window.cpp
 
     # Graphics
-    # src/cairn/graphics/VMA.cpp
+    src/cairn/graphics/VMA.cpp
 )
 add_library(Cairn::Cairn ALIAS cairn)
 
