@@ -4,7 +4,6 @@
 #include <cairn/core/Logger.hpp>
 
 using namespace cairn;
-using namespace cairn::core;
 
 int main()
 {
@@ -18,7 +17,7 @@ int main()
         Window window = Window(WindowSpecification().set_title("Test window").set_size(1280, 720));
         return 0;
     }
-    catch (Exception& ex)
+    catch (const Exception& ex)
     {
         CAIRN_LOG_FATAL("unhandled exception: {0}", ex.debug_error());
         return 1;

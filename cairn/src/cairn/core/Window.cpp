@@ -5,8 +5,6 @@
 
 #include <mutex>
 
-#include "cairn/core/Logger.hpp"
-
 namespace
 {
 
@@ -15,7 +13,7 @@ namespace
 
 }
 
-namespace cairn::core
+namespace cairn
 {
 
     ////////////////////////////////////////////////////////////////////////////////////

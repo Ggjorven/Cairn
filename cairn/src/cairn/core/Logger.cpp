@@ -10,38 +10,38 @@ namespace
 
     inline constexpr const std::string_view g_ResetColours = "\033[0m";
 
-    constexpr std::string_view loglevel_to_tag(cairn::core::LogLevel level) noexcept
+    constexpr std::string_view loglevel_to_tag(cairn::LogLevel level) noexcept
     {
         switch (level)
         {
-        case cairn::core::LogLevel::Trace:
+        case cairn::LogLevel::Trace:
             return "TRACE";
-        case cairn::core::LogLevel::Info:
+        case cairn::LogLevel::Info:
             return "INFO";
-        case cairn::core::LogLevel::Warning:
+        case cairn::LogLevel::Warning:
             return "WARN";
-        case cairn::core::LogLevel::Error:
+        case cairn::LogLevel::Error:
             return "ERROR";
-        case cairn::core::LogLevel::Fatal:
+        case cairn::LogLevel::Fatal:
             return "FATAL";
         }
 
         return "UNREACHABLE";
     }
 
-    constexpr std::string_view loglevel_to_colour(cairn::core::LogLevel level) noexcept
+    constexpr std::string_view loglevel_to_colour(cairn::LogLevel level) noexcept
     {
         switch (level)
         {
-        case cairn::core::LogLevel::Trace:
+        case cairn::LogLevel::Trace:
             return "\033[37m";
-        case cairn::core::LogLevel::Info:
+        case cairn::LogLevel::Info:
             return "\033[32m";
-        case cairn::core::LogLevel::Warning:
+        case cairn::LogLevel::Warning:
             return "\033[33m";
-        case cairn::core::LogLevel::Error:
+        case cairn::LogLevel::Error:
             return "\033[31m";
-        case cairn::core::LogLevel::Fatal:
+        case cairn::LogLevel::Fatal:
             return "\033[101m\033[90m";
         }
 
@@ -61,7 +61,7 @@ namespace
 
 }
 
-namespace cairn::core
+namespace cairn
 {
 
     ////////////////////////////////////////////////////////////////////////////////////

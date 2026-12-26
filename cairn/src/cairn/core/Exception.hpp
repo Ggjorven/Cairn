@@ -1,7 +1,6 @@
 #pragma once
 
 #include <cctype>
-#include <cstdint>
 #include <ranges>
 #include <format>
 #include <source_location>
@@ -9,7 +8,7 @@
 #include <type_traits>
 #include <typeindex>
 
-namespace cairn::core
+namespace cairn
 {
 
     ////////////////////////////////////////////////////////////////////////////////////
@@ -128,11 +127,11 @@ namespace cairn::core
 // Macros
 ////////////////////////////////////////////////////////////////////////////////////
 // NOLINT
-#define CAIRN_EXCEPTION(name)                    /* NOLINT */                                                                    \
-    class name : public ::cairn::core::Exception /* NOLINT */                                                                    \
+#define CAIRN_EXCEPTION(name)              /* NOLINT */                                                                          \
+    class name : public ::cairn::Exception /* NOLINT */                                                                          \
     {                                                                                                                            \
     public:                                                                                                                      \
-        using ::cairn::core::Exception::Exception;                                                                               \
+        using ::cairn::Exception::Exception;                                                                                     \
                                                                                                                                  \
     public:                                                                                                                      \
         template<typename... TArgs>                                                                                              \

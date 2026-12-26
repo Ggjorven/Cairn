@@ -7,7 +7,7 @@
 
 #include <cairn/core/Core.hpp>
 
-namespace cairn::core
+namespace cairn
 {
 
     ////////////////////////////////////////////////////////////////////////////////////
@@ -115,11 +115,11 @@ namespace cairn::core
 // Macros
 ////////////////////////////////////////////////////////////////////////////////////
 #ifdef CAIRN_CONFIG_DEBUG
-    #define CAIRN_LOG_TRACE(fmt, ...) ::cairn::core::Logger::trace(fmt __VA_OPT__(, ) __VA_ARGS__) // NOLINT
-    #define CAIRN_LOG_INFO(fmt, ...) ::cairn::core::Logger::info(fmt __VA_OPT__(, ) __VA_ARGS__)   // NOLINT
-    #define CAIRN_LOG_WARN(fmt, ...) ::cairn::core::Logger::warn(fmt __VA_OPT__(, ) __VA_ARGS__)   // NOLINT
-    #define CAIRN_LOG_ERROR(fmt, ...) ::cairn::core::Logger::error(fmt __VA_OPT__(, ) __VA_ARGS__) // NOLINT
-    #define CAIRN_LOG_FATAL(fmt, ...) ::cairn::core::Logger::fatal(fmt __VA_OPT__(, ) __VA_ARGS__) // NOLINT
+    #define CAIRN_LOG_TRACE(fmt, ...) ::cairn::Logger::trace(fmt __VA_OPT__(, ) __VA_ARGS__) // NOLINT
+    #define CAIRN_LOG_INFO(fmt, ...) ::cairn::Logger::info(fmt __VA_OPT__(, ) __VA_ARGS__)   // NOLINT
+    #define CAIRN_LOG_WARN(fmt, ...) ::cairn::Logger::warn(fmt __VA_OPT__(, ) __VA_ARGS__)   // NOLINT
+    #define CAIRN_LOG_ERROR(fmt, ...) ::cairn::Logger::error(fmt __VA_OPT__(, ) __VA_ARGS__) // NOLINT
+    #define CAIRN_LOG_FATAL(fmt, ...) ::cairn::Logger::fatal(fmt __VA_OPT__(, ) __VA_ARGS__) // NOLINT
 
     #ifndef CAIRN_ASSERT
         #define CAIRN_ASSERT(x, fmt, ...)                                                                                        \
