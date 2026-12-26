@@ -4,10 +4,12 @@
 add_library(cairn STATIC
     # Core
     src/cairn/core/Logger.cpp
-    src/cairn/core/Window.cpp
+
+    # Window
+    src/cairn/window/Window.cpp
 
     # Graphics
-    src/cairn/graphics/VMA.cpp
+    # src/cairn/graphics/VMA.cpp
 )
 add_library(Cairn::Cairn ALIAS cairn)
 
