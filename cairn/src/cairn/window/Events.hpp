@@ -1,11 +1,7 @@
 #pragma once
 
 #include <cstdint>
-#include <string>
-#include <sstream>
 #include <variant>
-#include <concepts>
-#include <functional>
 #include <type_traits>
 
 #include "cairn/window/Keycodes.hpp"
@@ -21,7 +17,7 @@ namespace cairn
     class WindowResizeEvent
     {
     public:
-        constexpr WindowResizeEvent(uint32_t width, uint32_t height) noexcept
+        constexpr WindowResizeEvent(uint32_t width, uint32_t height) noexcept // NOLINT
             : m_Width(width), m_Height(height)
         {
         }
@@ -55,7 +51,7 @@ namespace cairn
     class KeyPressedEvent
     {
     public:
-        constexpr KeyPressedEvent(int keycode, int repeatCount) noexcept
+        constexpr KeyPressedEvent(int keycode, int repeatCount) noexcept // NOLINT
             : m_Keycode(static_cast<Key>(keycode)), m_RepeatCount(repeatCount)
         {
         }
@@ -97,19 +93,19 @@ namespace cairn
     class KeyTypedEvent
     {
     public:
-        constexpr KeyTypedEvent(int keycode) noexcept
-            : m_KeyCode(static_cast<Key>(keycode))
+        constexpr KeyTypedEvent(unsigned int keycode) noexcept
+            : m_KeyCode(keycode)
         {
         }
         constexpr ~KeyTypedEvent() noexcept = default;
 
-        constexpr Key key_code() const noexcept
+        constexpr unsigned int key_code() const noexcept
         {
             return m_KeyCode;
         }
 
     private:
-        Key m_KeyCode;
+        unsigned int m_KeyCode;
     };
 
     ////////////////////////////////////////////////////////////////////////////////////
@@ -118,7 +114,7 @@ namespace cairn
     class MouseMovedEvent
     {
     public:
-        constexpr MouseMovedEvent(float x, float y) noexcept
+        constexpr MouseMovedEvent(float x, float y) noexcept // NOLINT
             : m_MouseX(x), m_MouseY(y)
         {
         }
@@ -224,7 +220,7 @@ namespace cairn
 
             if (std::holds_alternative<TClean>(m_Event))
             {
-                func(std::get<TClean&>(m_Event));
+                func(std::get<TClean>(m_Event));
                 return true;
             }
 

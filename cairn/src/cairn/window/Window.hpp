@@ -2,9 +2,11 @@
 
 #include <string>
 #include <cstdint>
+#include <functional>
 
 #include "cairn/core/Core.hpp"
 #include "cairn/core/Exception.hpp"
+#include "cairn/window/Events.hpp"
 
 namespace cairn
 {
@@ -40,19 +42,25 @@ namespace cairn
     struct WindowSpecification
     {
     public:
+        using EventCallbackFn = std::function<void(Event e)>;
+
+    public:
         std::string Title;
         uint32_t Width = 0;
         uint32_t Height = 0;
         WindowFlags Flags = WindowFlags::None;
+
+        EventCallbackFn EventCallback = nullptr;
 
     public:
         // clang-format off
         WindowSpecification& set_title(const std::string& title) { Title = title; return *this; }
         WindowSpecification& set_width(uint32_t width) { Width = width; return *this; }
         WindowSpecification& set_height(uint32_t height) { Height = height; return *this; }
-        WindowSpecification& set_size(uint32_t width, uint32_t height) { Width = width; Height = height; return *this; }
+        WindowSpecification& set_size(uint32_t width, uint32_t height) { Width = width; Height = height; return *this; } // NOLINT
         WindowSpecification& set_flags(WindowFlags flags) { Flags = flags; return *this; }
         WindowSpecification& add_flags(WindowFlags flags) { Flags |= flags; return *this; }
+        WindowSpecification& set_event_callback(EventCallbackFn callback) { EventCallback = std::move(callback); return *this; }
         // clang-format on
     };
 

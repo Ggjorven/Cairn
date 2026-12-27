@@ -29,9 +29,14 @@ namespace cairn
     Window::Window(const WindowSpecification& specs)
         : m_Specification(specs)
     {
+        CAIRN_LOG_TRACE(LogSystem::Graphics, "Creating new window {{ Title: \"{0}\", Width: {1}, Height: {2} }}.",
+            m_Specification.Title, m_Specification.Width, m_Specification.Height);
+
         CAIRN_VERIFY(!m_Specification.Title.empty(), WindowInvalidSpecificationException, "window title must not be empty");
-        CAIRN_VERIFY(!(m_Specification.Width == 0), WindowInvalidSpecificationException, "window width must be non-zero");
-        CAIRN_VERIFY(!(m_Specification.Height == 0), WindowInvalidSpecificationException, "window height must be non-zero");
+        CAIRN_VERIFY(m_Specification.Width != 0, WindowInvalidSpecificationException, "window width must be non-zero");
+        CAIRN_VERIFY(m_Specification.Height != 0, WindowInvalidSpecificationException, "window height must be non-zero");
+        CAIRN_VERIFY(
+            m_Specification.EventCallback != nullptr, WindowInvalidSpecificationException, "window must have an event callback");
 
         // GLFW initialization
         {
@@ -85,6 +90,111 @@ namespace cairn
 
         // Making sure we can access the data in the callbacks
         glfwSetWindowUserPointer(static_cast<GLFWwindow*>(m_Window), (void*)&m_Specification);
+
+        // Setting the callbacks
+        glfwSetWindowSizeCallback(static_cast<GLFWwindow*>(m_Window),
+            [](GLFWwindow* window, int width, int height) // NOLINT
+            {
+                WindowSpecification& data = *static_cast<WindowSpecification*>(glfwGetWindowUserPointer(window));
+                data.Width = width;
+                data.Height = height;
+
+                WindowResizeEvent event = WindowResizeEvent(width, height);
+                data.EventCallback(event);
+            });
+        glfwSetWindowCloseCallback(static_cast<GLFWwindow*>(m_Window),
+            [](GLFWwindow* window)
+            {
+                WindowSpecification& data = *static_cast<WindowSpecification*>(glfwGetWindowUserPointer(window));
+
+                WindowCloseEvent event = WindowCloseEvent();
+                data.EventCallback(event);
+            });
+
+        glfwSetKeyCallback(static_cast<GLFWwindow*>(m_Window),
+            [](GLFWwindow* window, int key, int, int action, int)
+            {
+                WindowSpecification& data = *static_cast<WindowSpecification*>(glfwGetWindowUserPointer(window));
+
+                switch (action)
+                {
+                case GLFW_PRESS:
+                {
+                    KeyPressedEvent event = KeyPressedEvent(key, 0);
+                    data.EventCallback(event);
+                    break;
+                }
+                case GLFW_RELEASE:
+                {
+                    KeyReleasedEvent event = KeyReleasedEvent(key);
+                    data.EventCallback(event);
+                    break;
+                }
+                case GLFW_REPEAT:
+                {
+                    KeyPressedEvent event = KeyPressedEvent(key, 1);
+                    data.EventCallback(event);
+                    break;
+                }
+
+                default:
+                    CAIRN_LOG_WARN(LogSystem::Graphics, "Received key callback for keycode: {0} but the action is unknown: {1}.",
+                        key, action);
+                    break;
+                }
+            });
+        glfwSetCharCallback(static_cast<GLFWwindow*>(m_Window), // NOTE: This is for unicode keys that are not 1:1 mappings of
+                                                                // physical keys
+            [](GLFWwindow* window, unsigned int keycode)
+            {
+                WindowSpecification& data = *static_cast<WindowSpecification*>(glfwGetWindowUserPointer(window));
+
+                KeyTypedEvent event = KeyTypedEvent(keycode);
+                data.EventCallback(event);
+            });
+
+        glfwSetMouseButtonCallback(static_cast<GLFWwindow*>(m_Window),
+            [](GLFWwindow* window, int button, int action, int) // NOLINT
+            {
+                WindowSpecification& data = *static_cast<WindowSpecification*>(glfwGetWindowUserPointer(window));
+
+                switch (action)
+                {
+                case GLFW_PRESS:
+                {
+                    MouseButtonPressedEvent event = MouseButtonPressedEvent(button);
+                    data.EventCallback(event);
+                    break;
+                }
+                case GLFW_RELEASE:
+                {
+                    MouseButtonReleasedEvent event = MouseButtonReleasedEvent(button);
+                    data.EventCallback(event);
+                    break;
+                }
+
+                default:
+                    CAIRN_LOG_WARN(LogSystem::Graphics,
+                        "Received mouse callback for mousebutton: {0} but the action is unknown: {1}.", button, action);
+                    break;
+                }
+            });
+        glfwSetScrollCallback(static_cast<GLFWwindow*>(m_Window),
+            [](GLFWwindow* window, double xOffset, double yOffset)
+            {
+                WindowSpecification& data = *static_cast<WindowSpecification*>(glfwGetWindowUserPointer(window));
+
+                MouseScrolledEvent event = MouseScrolledEvent(static_cast<float>(xOffset), static_cast<float>(yOffset));
+                data.EventCallback(event);
+            });
+        glfwSetCursorPosCallback(static_cast<GLFWwindow*>(m_Window),
+            [](GLFWwindow* window, double xPos, double yPos)
+            {
+                WindowSpecification& data = *static_cast<WindowSpecification*>(glfwGetWindowUserPointer(window));
+
+                MouseMovedEvent event = MouseMovedEvent(static_cast<float>(xPos), static_cast<float>(yPos));
+                data.EventCallback(event);
+            });
     }
 
     Window::~Window() noexcept
@@ -92,13 +202,15 @@ namespace cairn
         glfwDestroyWindow(static_cast<GLFWwindow*>(m_Window));
         m_Window = nullptr;
 
-        std::scoped_lock<std::mutex> lock(g_InitializerGuard);
-        if (g_ActiveWindows == 1)
         {
-            glfwTerminate();
-        }
+            std::scoped_lock<std::mutex> lock(g_InitializerGuard);
+            if (g_ActiveWindows == 1)
+            {
+                glfwTerminate();
+            }
 
-        g_ActiveWindows--;
+            g_ActiveWindows--;
+        }
     }
 
     void Window::poll_events() noexcept

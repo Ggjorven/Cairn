@@ -14,8 +14,22 @@ int main()
 
     try
     {
-        Window window =
-            Window(WindowSpecification().set_title("Test window").set_size(1280, 720).set_flags(WindowFlags::Default));
+        Window window = Window(WindowSpecification()
+                .set_title("Test window")
+                .set_size(1280, 720)
+                .set_flags(WindowFlags::Default)
+                .set_event_callback(
+                    [](Event e)
+                    {
+                        EventHandler handler(e);
+                        handler.handle<WindowResizeEvent>(
+                            [](WindowResizeEvent& wre)
+                            {
+                                CAIRN_LOG_TRACE(LogSystem::Graphics, "Resizing window to {{ Width: {0}, Height: {1} }}",
+                                    wre.width(), wre.height());
+                                return true;
+                            });
+                    }));
 
         while (window.is_open())
         {
