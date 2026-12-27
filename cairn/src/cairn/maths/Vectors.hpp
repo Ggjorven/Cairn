@@ -57,6 +57,13 @@ namespace cairn
     public:
         Vec2() noexcept = default;
         Vec2(T x, T y) noexcept;
+        ~Vec2() noexcept = default;
+
+        T x() const noexcept;
+        T y() const noexcept;
+
+        void set_x(T x) noexcept;
+        void set_y(T y) noexcept;
 
     private:
         detail::Vec2<T>::Type m_Data;
