@@ -6,7 +6,7 @@ end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[*.{c,cpp,h,hpp,cc,hh,cxx,hxx}]
+[*.{c,cpp,h,hpp,cc,hh,cxx,hxx,inl}]
 indent_style = space
 indent_size = 4
 tab_width = 4

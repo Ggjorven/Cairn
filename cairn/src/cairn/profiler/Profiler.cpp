@@ -8,7 +8,7 @@
 namespace
 {
 
-    void* allocate(std::size_t size, std::size_t alignment = 0) // NOLINT
+    void* allocate(std::size_t size, std::size_t alignment = 0)
     {
         const auto actualSize = size == 0 ? 1 : size;
         for (;;)

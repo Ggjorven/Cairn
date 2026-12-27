@@ -6,7 +6,7 @@
 
 #include "cairn/window/Keycodes.hpp"
 #include "cairn/window/Mousecodes.hpp"
-#include "cairn/util/Concepts.hpp"
+#include "cairn/utils/Concepts.hpp"
 
 namespace cairn
 {
@@ -17,7 +17,7 @@ namespace cairn
     class WindowResizeEvent
     {
     public:
-        constexpr WindowResizeEvent(uint32_t width, uint32_t height) noexcept // NOLINT
+        constexpr WindowResizeEvent(uint32_t width, uint32_t height) noexcept
             : m_Width(width), m_Height(height)
         {
         }
@@ -51,7 +51,7 @@ namespace cairn
     class KeyPressedEvent
     {
     public:
-        constexpr KeyPressedEvent(int keycode, int repeatCount) noexcept // NOLINT
+        constexpr KeyPressedEvent(int keycode, int repeatCount) noexcept
             : m_Keycode(static_cast<Key>(keycode)), m_RepeatCount(repeatCount)
         {
         }
@@ -114,7 +114,7 @@ namespace cairn
     class MouseMovedEvent
     {
     public:
-        constexpr MouseMovedEvent(float x, float y) noexcept // NOLINT
+        constexpr MouseMovedEvent(float x, float y) noexcept
             : m_MouseX(x), m_MouseY(y)
         {
         }
