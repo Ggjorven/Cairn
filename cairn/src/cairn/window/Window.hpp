@@ -66,7 +66,7 @@ namespace cairn
          * @throws WindowInvalidSpecificationException if specification is invalid.
          * @throws WindowPlatformInitException if unable to initialize windowing platform.
          */
-        Window(const WindowSpecification& specs);
+        explicit Window(const WindowSpecification& specs);
         ~Window() noexcept;
 
         /**
