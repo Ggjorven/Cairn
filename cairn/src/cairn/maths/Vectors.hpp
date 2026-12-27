@@ -1,7 +1,5 @@
 #pragma once
 
-#include <cstdint>
-
 #include <glm/glm.hpp>
 
 namespace cairn::detail
@@ -58,7 +56,7 @@ namespace cairn
     {
     public:
         Vec2() noexcept = default;
-        // Vec2(T x, T y) noexcept;
+        Vec2(T x, T y) noexcept;
 
     private:
         detail::Vec2<T>::Type m_Data;
@@ -72,3 +70,5 @@ namespace cairn
     // using Vec4 = typename detail::Vec4<T>::Type;
 
 }
+
+#include "cairn/maths/Vectors.inl"
