@@ -45,7 +45,7 @@ jobs:
           sudo apt-get install -y ninja-build clang-tidy-19 clang-format-19 pkg-config libwayland-dev libxkbcommon-dev wayland-protocols
 
       - name: Setup Vulkan SDK
-        uses: jakoch/install-vulkan-sdk-action@v1.7.0
+        uses: jakoch/install-vulkan-sdk-action@v1.8.2
         with:
           vulkan_version: 1.4.370.0
           optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
@@ -102,7 +102,7 @@ jobs:
           sudo apt-get install -y pkg-config libwayland-dev libxkbcommon-dev wayland-protocols
 
       - name: Setup Vulkan SDK
-        uses: jakoch/install-vulkan-sdk-action@v1.7.0
+        uses: jakoch/install-vulkan-sdk-action@v1.8.2
         with:
           vulkan_version: 1.4.370.0
           optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
@@ -151,7 +151,7 @@ jobs:
           sudo apt-get install -y pkg-config libwayland-dev libxkbcommon-dev wayland-protocols
 
       - name: Setup Vulkan SDK
-        uses: jakoch/install-vulkan-sdk-action@v1.7.0
+        uses: jakoch/install-vulkan-sdk-action@v1.8.2
         with:
           vulkan_version: 1.4.370.0
           optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
@@ -201,7 +201,7 @@ jobs:
           sudo apt-get install -y pkg-config libwayland-dev libxkbcommon-dev wayland-protocols
 
       - name: Setup Vulkan SDK
-        uses: jakoch/install-vulkan-sdk-action@v1.7.0
+        uses: jakoch/install-vulkan-sdk-action@v1.8.2
         with:
           vulkan_version: 1.4.370.0
           optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
@@ -241,7 +241,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup Vulkan SDK
-        uses: jakoch/install-vulkan-sdk-action@v1.7.0
+        uses: jakoch/install-vulkan-sdk-action@v1.8.2
         with:
           vulkan_version: 1.4.370.0
           optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
@@ -275,7 +275,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup Vulkan SDK
-        uses: jakoch/install-vulkan-sdk-action@v1.7.0
+        uses: jakoch/install-vulkan-sdk-action@v1.8.2
         with:
           vulkan_version: 1.4.370.0
           optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
@@ -310,7 +310,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup Vulkan SDK
-        uses: jakoch/install-vulkan-sdk-action@v1.7.0
+        uses: jakoch/install-vulkan-sdk-action@v1.8.2
         with:
           vulkan_version: 1.4.370.0
           optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
