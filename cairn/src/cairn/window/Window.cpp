@@ -33,21 +33,25 @@ namespace cairn
         CAIRN_VERIFY(!(m_Specification.Width == 0), WindowInvalidSpecificationException, "window width must be non-zero");
         CAIRN_VERIFY(!(m_Specification.Height == 0), WindowInvalidSpecificationException, "window height must be non-zero");
 
-        std::scoped_lock<std::mutex> lock(g_InitializerGuard);
-
-        if (g_ActiveWindows == 0)
+        // GLFW initialization
         {
-            int result = glfwInit();
-            if (result == GLFW_FALSE)
+            std::scoped_lock<std::mutex> lock(g_InitializerGuard);
+            if (g_ActiveWindows == 0)
             {
-                const char* description = nullptr;
-                int errorCode = glfwGetError(&description);
+                int result = glfwInit();
+                if (result == GLFW_FALSE)
+                {
+                    const char* description = nullptr;
+                    int errorCode = glfwGetError(&description);
 
-                throw WindowPlatformInitException(std::source_location::current(), "failed to initialize glfw ({}): {}",
-                    errorCode, ((description != nullptr) ? description : "no description available"));
+                    throw WindowPlatformInitException(std::source_location::current(), "failed to initialize glfw ({}): {}",
+                        errorCode, ((description != nullptr) ? description : "no description available"));
+                }
+
+                glfwSetErrorCallback(glfw_error_callback);
             }
 
-            glfwSetErrorCallback(glfw_error_callback);
+            g_ActiveWindows++;
         }
 
         // Set user set flags
@@ -70,6 +74,7 @@ namespace cairn
             const char* description = nullptr;
             int errorCode = glfwGetError(&description);
 
+            g_ActiveWindows--;
             throw WindowCreateException(std::source_location::current(), "failed to create window: ", errorCode,
                 ((description != nullptr) ? description : "no description available"));
         }
