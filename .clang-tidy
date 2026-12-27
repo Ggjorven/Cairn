@@ -13,6 +13,7 @@ Checks: >
   -cppcoreguidelines-avoid-const-or-ref-data-members,
   -modernize-use-equals-default,
   -modernize-use-trailing-return-type,
+  -readability-named-parameter,
   -readability-redundant-access-specifiers,
   -readability-identifier-length,
   -portability-avoid-pragma-once

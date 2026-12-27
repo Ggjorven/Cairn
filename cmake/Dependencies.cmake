@@ -79,7 +79,7 @@ endif()
 # ----------------------------------------------------------------
 # Tracy
 # ----------------------------------------------------------------
-if(ENGINE_ENABLE_TRACY)
+if(ENGINE_PROFILING)
     set(TRACY_ENABLE ON CACHE BOOL "" FORCE)
 
     FetchContent_Declare(tracy

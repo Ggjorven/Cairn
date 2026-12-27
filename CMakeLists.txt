@@ -21,7 +21,8 @@ set(ENGINE_SANITIZER "none" CACHE STRING "none | asan | tsan")
 set_property(CACHE ENGINE_SANITIZER PROPERTY STRINGS none asan tsan)
 
 option(ENGINE_BUILD_TESTS "Build the test suites" ON)
-option(ENGINE_ENABLE_TRACY "Enable Tracy profiling" OFF)
+option(ENGINE_PROFILING "Enable Tracy profiling" ON)
+option(ENGINE_MEMORY_PROFILING "Enable Tracy memory profiling" ON)
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     set(ENGINE_LINUX_BACKEND "WAYLAND" CACHE STRING "Linux window system: WAYLAND or X11")

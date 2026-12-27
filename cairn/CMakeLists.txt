@@ -5,6 +5,9 @@ add_library(cairn STATIC
     # Core
     src/cairn/core/Logger.cpp
 
+    # Profiler
+    src/cairn/profiler/Profiler.cpp
+
     # Window
     src/cairn/window/Window.cpp
 
@@ -34,8 +37,13 @@ target_link_libraries(cairn
     engine_warnings
 )
 
-if(ENGINE_ENABLE_TRACY)
+if(ENGINE_PROFILING)
+    target_compile_definitions(cairn PUBLIC CAIRN_PROFILING=1)
     target_link_libraries(cairn PUBLIC Tracy::TracyClient)
+endif()
+
+if(ENGINE_MEMORY_PROFILING)
+    target_compile_definitions(cairn PUBLIC CAIRN_MEMORY_PROFILING=1)
 endif()
 
 if(MSVC)
