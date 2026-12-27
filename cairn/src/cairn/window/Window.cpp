@@ -217,6 +217,7 @@ namespace cairn
     void Window::poll_events() noexcept
     {
         CAIRN_MARK_FRAME();
+        CAIRN_PROFILE_SCOPE("Window::poll_events()");
         glfwPollEvents();
     }
 
