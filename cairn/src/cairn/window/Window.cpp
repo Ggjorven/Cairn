@@ -85,8 +85,6 @@ namespace cairn
 
         // Making sure we can access the data in the callbacks
         glfwSetWindowUserPointer(static_cast<GLFWwindow*>(m_Window), (void*)&m_Specification);
-
-        g_ActiveWindows++;
     }
 
     Window::~Window() noexcept
