@@ -27,9 +27,9 @@ target_link_libraries(cairn
     PUBLIC
     engine_sanitizers
     engine_buildtype
+    glm::glm
     PRIVATE
     glfw
-    glm::glm
     Vulkan::Vulkan
     Vulkan::shaderc_combined
     cairn_vma
