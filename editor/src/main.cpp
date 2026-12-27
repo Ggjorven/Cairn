@@ -26,12 +26,12 @@ int main()
     }
     catch (const Exception& ex)
     {
-        CAIRN_LOG_FATAL("unhandled exception: {0}", ex.debug_error());
+        CAIRN_LOG_FATAL(LogSystem::Core, "unhandled exception: {0}", ex.debug_error());
         return 1;
     }
     catch (const std::exception& ex)
     {
-        CAIRN_LOG_FATAL("unhandled std exception: {0}", ex.what());
+        CAIRN_LOG_FATAL(LogSystem::Core, "unhandled std exception: {0}", ex.what());
         return 2;
     }
 }

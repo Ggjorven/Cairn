@@ -11,6 +11,15 @@ namespace cairn
 {
 
     ////////////////////////////////////////////////////////////////////////////////////
+    // LogSystem
+    ////////////////////////////////////////////////////////////////////////////////////
+    enum class LogSystem : uint8_t
+    {
+        Core = 0,
+        Graphics,
+    };
+
+    ////////////////////////////////////////////////////////////////////////////////////
     // LogLevel
     ////////////////////////////////////////////////////////////////////////////////////
     enum class LogLevel : uint8_t
@@ -31,7 +40,7 @@ namespace cairn
         ISink() noexcept = default;
         virtual ~ISink() noexcept = default;
 
-        virtual void write(LogLevel level, std::string_view content) noexcept = 0;
+        virtual void write(LogSystem system, LogLevel level, std::string_view content) const noexcept = 0;
     };
 
     ////////////////////////////////////////////////////////////////////////////////////
@@ -43,7 +52,7 @@ namespace cairn
         explicit ConsoleSink(LogLevel filter = LogLevel::Info) noexcept;
         ~ConsoleSink() noexcept = default;
 
-        void write(LogLevel level, std::string_view content) noexcept override;
+        void write(LogSystem system, LogLevel level, std::string_view content) const noexcept override;
 
     private:
         const LogLevel m_Filter;
@@ -58,43 +67,43 @@ namespace cairn
         static void init(std::vector<ISink*> sinks) noexcept;
 
         template<typename... TArgs>
-        static void trace(std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
+        static void trace(LogSystem system, std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {
-            log<LogLevel::Trace>(fmt, std::forward<TArgs>(args)...);
+            log<LogLevel::Trace>(system, fmt, std::forward<TArgs>(args)...);
         }
 
         template<typename... TArgs>
-        static void info(std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
+        static void info(LogSystem system, std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {
-            log<LogLevel::Info>(fmt, std::forward<TArgs>(args)...);
+            log<LogLevel::Info>(system, fmt, std::forward<TArgs>(args)...);
         }
 
         template<typename... TArgs>
-        static void warn(std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
+        static void warn(LogSystem system, std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {
-            log<LogLevel::Warning>(fmt, std::forward<TArgs>(args)...);
+            log<LogLevel::Warning>(system, fmt, std::forward<TArgs>(args)...);
         }
 
         template<typename... TArgs>
-        static void error(std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
+        static void error(LogSystem system, std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {
-            log<LogLevel::Error>(fmt, std::forward<TArgs>(args)...);
+            log<LogLevel::Error>(system, fmt, std::forward<TArgs>(args)...);
         }
 
         template<typename... TArgs>
-        static void fatal(std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
+        static void fatal(LogSystem system, std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {
-            log<LogLevel::Fatal>(fmt, std::forward<TArgs>(args)...);
+            log<LogLevel::Fatal>(system, fmt, std::forward<TArgs>(args)...);
         }
 
     private:
         template<LogLevel level, typename... TArgs>
-        static void log(std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
+        static void log(LogSystem system, std::format_string<TArgs...> fmt, TArgs&&... args) noexcept
         {
             std::string line = std::format(fmt, std::forward<TArgs>(args)...);
             for (ISink* sink : s_Sinks)
             {
-                sink->write(level, line);
+                sink->write(system, level, line);
             }
         }
 
@@ -108,11 +117,11 @@ namespace cairn
 // Macros
 ////////////////////////////////////////////////////////////////////////////////////
 #ifdef CAIRN_CONFIG_DEBUG
-    #define CAIRN_LOG_TRACE(fmt, ...) ::cairn::Logger::trace(fmt __VA_OPT__(, ) __VA_ARGS__) // NOLINT
-    #define CAIRN_LOG_INFO(fmt, ...) ::cairn::Logger::info(fmt __VA_OPT__(, ) __VA_ARGS__)   // NOLINT
-    #define CAIRN_LOG_WARN(fmt, ...) ::cairn::Logger::warn(fmt __VA_OPT__(, ) __VA_ARGS__)   // NOLINT
-    #define CAIRN_LOG_ERROR(fmt, ...) ::cairn::Logger::error(fmt __VA_OPT__(, ) __VA_ARGS__) // NOLINT
-    #define CAIRN_LOG_FATAL(fmt, ...) ::cairn::Logger::fatal(fmt __VA_OPT__(, ) __VA_ARGS__) // NOLINT
+    #define CAIRN_LOG_TRACE(system, fmt, ...) ::cairn::Logger::trace(system, fmt __VA_OPT__(, ) __VA_ARGS__) // NOLINT
+    #define CAIRN_LOG_INFO(system, fmt, ...) ::cairn::Logger::info(system, fmt __VA_OPT__(, ) __VA_ARGS__)   // NOLINT
+    #define CAIRN_LOG_WARN(system, fmt, ...) ::cairn::Logger::warn(system, fmt __VA_OPT__(, ) __VA_ARGS__)   // NOLINT
+    #define CAIRN_LOG_ERROR(system, fmt, ...) ::cairn::Logger::error(system, fmt __VA_OPT__(, ) __VA_ARGS__) // NOLINT
+    #define CAIRN_LOG_FATAL(system, fmt, ...) ::cairn::Logger::fatal(system, fmt __VA_OPT__(, ) __VA_ARGS__) // NOLINT
 
     #ifndef CAIRN_ASSERT
         #define CAIRN_ASSERT(x, fmt, ...)                                                                                        \
@@ -120,7 +129,8 @@ namespace cairn
             {                                                                                                                    \
                 if (!(x))                                                                                                        \
                 {                                                                                                                \
-                    CAIRN_LOG_FATAL("assert: {0}, failed.\n  message: {1}\n  location: {2}:{3}\n  function: {4}", #x,            \
+                    CAIRN_LOG_FATAL(::cairn::LogSystem::Core,                                                                    \
+                        "assert: {0}, failed.\n  message: {1}\n  location: {2}:{3}\n  function: {4}", #x,                        \
                         std::format(fmt __VA_OPT__(, ) __VA_ARGS__), __FILE__, __LINE__, __func__);                              \
                     CAIRN_ABORT();                                                                                               \
                 }                                                                                                                \
@@ -131,11 +141,11 @@ namespace cairn
     #define CAIRN_UNREACHABLE() CAIRN_ASSERT(false, "Unreachable code reached.") // NOLINT
 
 #else
-    #define CAIRN_LOG_TRACE(fmt, ...)
-    #define CAIRN_LOG_INFO(fmt, ...)
-    #define CAIRN_LOG_WARN(fmt, ...)
-    #define CAIRN_LOG_ERROR(fmt, ...)
-    #define CAIRN_LOG_FATAL(fmt, ...)
+    #define CAIRN_LOG_TRACE(system, fmt, ...)
+    #define CAIRN_LOG_INFO(system, fmt, ...)
+    #define CAIRN_LOG_WARN(system, fmt, ...)
+    #define CAIRN_LOG_ERROR(system, fmt, ...)
+    #define CAIRN_LOG_FATAL(system, fmt, ...)
 
     #define CAIRN_ASSERT(x, fmt, ...)
     #define CAIRN_UNREACHABLE()

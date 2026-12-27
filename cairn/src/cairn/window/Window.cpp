@@ -15,7 +15,7 @@ namespace
 
     void glfw_error_callback(int errorCode, const char* description)
     {
-        CAIRN_LOG_ERROR("GLFW received error: {0} ({1})", description, errorCode);
+        CAIRN_LOG_ERROR(cairn::LogSystem::Graphics, "GLFW received error: {0} ({1})", description, errorCode);
     }
 
 }

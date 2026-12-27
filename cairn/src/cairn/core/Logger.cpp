@@ -10,6 +10,20 @@ namespace
 
     inline constexpr const std::string_view g_ResetColours = "\033[0m";
 
+    constexpr std::string_view logsystem_to_tag(cairn::LogSystem system) noexcept
+    {
+        switch (system)
+        {
+        case cairn::LogSystem::Core:
+            return "CORE";
+        case cairn::LogSystem::Graphics:
+            return "GRAPHICS";
+        }
+
+        CAIRN_UNREACHABLE();
+        return "UNREACHABLE";
+    }
+
     constexpr std::string_view loglevel_to_tag(cairn::LogLevel level) noexcept
     {
         switch (level)
@@ -26,6 +40,7 @@ namespace
             return "FATAL";
         }
 
+        CAIRN_UNREACHABLE();
         return "UNREACHABLE";
     }
 
@@ -45,6 +60,7 @@ namespace
             return "\033[101m\033[90m";
         }
 
+        CAIRN_UNREACHABLE();
         return "UNREACHABLE";
     }
 
@@ -72,12 +88,12 @@ namespace cairn
     {
     }
 
-    void ConsoleSink::write(LogLevel level, std::string_view content) noexcept
+    void ConsoleSink::write(LogSystem system, LogLevel level, std::string_view content) const noexcept
     {
         if (level >= m_Filter)
         {
-            std::println("{0}[{1}] [{2}]: {3}{4}", loglevel_to_colour(level), time_to_string(), loglevel_to_tag(level), content,
-                g_ResetColours);
+            std::println("{0}[{1}] [{2}] [{3}]: {4}{5}", loglevel_to_colour(level), time_to_string(), logsystem_to_tag(system),
+                loglevel_to_tag(level), content, g_ResetColours);
         }
     }
 
