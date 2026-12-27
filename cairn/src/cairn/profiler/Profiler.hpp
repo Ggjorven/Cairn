@@ -11,7 +11,8 @@
     // Memory overrides
     ////////////////////////////////////////////////////////////////////////////////////
     #if CAIRN_MEMORY_PROFILING
-        #define cnew new // NOLINT
+        #define cnew new       // NOLINT
+        #define cdelete delete // NOLINT
 
 // NOLINTBEGIN
 void* operator new(std::size_t size);
@@ -44,8 +45,6 @@ void operator delete[](void* ptr, const std::nothrow_t&) noexcept;
 void operator delete(void* ptr, std::align_val_t alignment, const std::nothrow_t&) noexcept;
 void operator delete[](void* ptr, std::align_val_t alignment, const std::nothrow_t&) noexcept;
     // NOLINTEND
-    #else
-        #define cnew new // NOLINT
     #endif
 
     ////////////////////////////////////////////////////////////////////////////////////
@@ -58,5 +57,6 @@ void operator delete[](void* ptr, std::align_val_t alignment, const std::nothrow
     #define CAIRN_MARK_FRAME()        // NOLINT
     #define CAIRN_PROFILE_SCOPE(name) // NOLINT
 
-    #define cnew new // NOLINT
+    #define cnew new       // NOLINT
+    #define cdelete delete // NOLINT
 #endif

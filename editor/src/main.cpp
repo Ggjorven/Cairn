@@ -9,8 +9,7 @@ int main()
 {
     // Logger
     ConsoleSink console(LogLevel::Trace);
-    std::vector<ISink*> sinks = {&console};
-    Logger::init(sinks);
+    Logger::init({&console});
 
     try
     {

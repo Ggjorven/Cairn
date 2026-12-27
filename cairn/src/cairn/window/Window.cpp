@@ -6,6 +6,7 @@
 #include <mutex>
 
 #include "cairn/core/Logger.hpp"
+#include "cairn/profiler/Profiler.hpp"
 
 namespace
 {
@@ -215,6 +216,7 @@ namespace cairn
 
     void Window::poll_events() noexcept
     {
+        CAIRN_MARK_FRAME();
         glfwPollEvents();
     }
 
