@@ -90,13 +90,13 @@ namespace cairn
          * This function doesn't actually close or destroy the window.
          * It just sets the close flag which causes is_open() to return false.
          */
-        void close() const noexcept;
+        void close() noexcept;
         /**
          * @brief Force closes the window.
          *
          * This function set the window close flag, but also immediately destroys the window.
          */
-        void force_close() const noexcept;
+        void force_close() noexcept;
 
         [[nodiscard]] bool is_open() const noexcept;
 
@@ -104,6 +104,7 @@ namespace cairn
         WindowSpecification m_Specification;
 
         void* m_Window = nullptr;
+        bool m_Open = true;
     };
 
 }

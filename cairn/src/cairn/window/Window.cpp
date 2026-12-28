@@ -227,19 +227,20 @@ namespace cairn
         glfwPollEvents();
     }
 
-    void Window::close() const noexcept
+    void Window::close() noexcept
     {
-        glfwSetWindowShouldClose(static_cast<GLFWwindow*>(m_Window), GLFW_TRUE);
+        m_Open = false;
     }
 
-    void Window::force_close() const noexcept
+    void Window::force_close() noexcept
     {
         close();
         glfwDestroyWindow(static_cast<GLFWwindow*>(m_Window));
+        m_Window = nullptr;
     }
 
     bool Window::is_open() const noexcept
     {
-        return !static_cast<bool>(glfwWindowShouldClose(static_cast<GLFWwindow*>(m_Window)));
+        return m_Open;
     }
 }
