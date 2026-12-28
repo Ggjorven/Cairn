@@ -108,6 +108,9 @@ namespace cairn
             {
                 WindowSpecification& data = *static_cast<WindowSpecification*>(glfwGetWindowUserPointer(window));
 
+                // NOTE: Let the event handler decide whether to close the window with close()
+                glfwSetWindowShouldClose(window, GLFW_FALSE);
+
                 WindowCloseEvent event = WindowCloseEvent();
                 data.EventCallback(event);
             });
@@ -200,8 +203,11 @@ namespace cairn
 
     Window::~Window() noexcept
     {
-        glfwDestroyWindow(static_cast<GLFWwindow*>(m_Window));
-        m_Window = nullptr;
+        if (m_Window != nullptr)
+        {
+            glfwDestroyWindow(static_cast<GLFWwindow*>(m_Window));
+            m_Window = nullptr;
+        }
 
         {
             std::scoped_lock<std::mutex> lock(g_InitializerGuard);
@@ -219,6 +225,17 @@ namespace cairn
         CAIRN_MARK_FRAME();
         CAIRN_PROFILE_SCOPE("Window::poll_events()");
         glfwPollEvents();
+    }
+
+    void Window::close() const noexcept
+    {
+        glfwSetWindowShouldClose(static_cast<GLFWwindow*>(m_Window), GLFW_TRUE);
+    }
+
+    void Window::force_close() const noexcept
+    {
+        close();
+        glfwDestroyWindow(static_cast<GLFWwindow*>(m_Window));
     }
 
     bool Window::is_open() const noexcept

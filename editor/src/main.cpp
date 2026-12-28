@@ -18,7 +18,7 @@ int main()
                 .set_size(1280, 720)
                 .set_flags(WindowFlags::Default)
                 .set_event_callback(
-                    [](Event e)
+                    [&](Event e)
                     {
                         EventHandler handler(e);
                         handler.handle<WindowResizeEvent>(
@@ -28,9 +28,40 @@ int main()
                                     wre.width(), wre.height());
                                 return true;
                             });
+                        handler.handle<WindowCloseEvent>(
+                            [&](WindowCloseEvent&)
+                            {
+                                CAIRN_LOG_TRACE(LogSystem::Graphics, "Closing window...");
+                                window.close();
+                                return true;
+                            });
                     }));
 
-        while (window.is_open())
+        Window window2 = Window(WindowSpecification()
+                .set_title("Test window")
+                .set_size(1280, 720)
+                .set_flags(WindowFlags::Default | WindowFlags::Transparent)
+                .set_event_callback(
+                    [&](Event e)
+                    {
+                        EventHandler handler(e);
+                        handler.handle<WindowResizeEvent>(
+                            [](WindowResizeEvent& wre)
+                            {
+                                CAIRN_LOG_TRACE(LogSystem::Graphics, "Resizing window to {{ Width: {0}, Height: {1} }}",
+                                    wre.width(), wre.height());
+                                return true;
+                            });
+                        handler.handle<WindowCloseEvent>(
+                            [&](WindowCloseEvent&)
+                            {
+                                CAIRN_LOG_TRACE(LogSystem::Graphics, "Closing window...");
+                                window2.force_close();
+                                return true;
+                            });
+                    }));
+
+        while (window.is_open() || window2.is_open())
         {
             Window::poll_events();
         }

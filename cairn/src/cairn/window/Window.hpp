@@ -84,6 +84,20 @@ namespace cairn
          */
         static void poll_events() noexcept;
 
+        /**
+         * @brief Sets the close flag for the window.
+         *
+         * This function doesn't actually close or destroy the window.
+         * It just sets the close flag which causes is_open() to return false.
+         */
+        void close() const noexcept;
+        /**
+         * @brief Force closes the window.
+         *
+         * This function set the window close flag, but also immediately destroys the window.
+         */
+        void force_close() const noexcept;
+
         [[nodiscard]] bool is_open() const noexcept;
 
     private:
