@@ -2,39 +2,37 @@
 
 #include <glm/glm.hpp>
 
-namespace cairn::detail
+namespace cairn
 {
 
-    // clang-format off
     ////////////////////////////////////////////////////////////////////////////////////
     // Mat3
     ////////////////////////////////////////////////////////////////////////////////////
-    template<typename T>
-    struct Mat3;
+    template<typename T = float>
+    class Mat3 : public glm::mat<3, 3, T>
+    {
+    public:
+        using Base = glm::mat<3, 3, T>;
+        using Base::Base;
 
-    template<> struct Mat3<float>           { using Type = glm::mat3; };
-    template<> struct Mat3<double>          { using Type = glm::dmat3; };
+    public:
+        constexpr Mat3() noexcept = default;
+        constexpr ~Mat3() noexcept = default;
+    };
 
     ////////////////////////////////////////////////////////////////////////////////////
     // Mat4
     ////////////////////////////////////////////////////////////////////////////////////
-    template<typename T>
-    struct Mat4;
+    template<typename T = float>
+    class Mat4 : public glm::mat<4, 4, T>
+    {
+    public:
+        using Base = glm::mat<4, 4, T>;
+        using Base::Base;
 
-    template<> struct Mat4<int>             { using Type = glm::imat4x4; };
-    template<> struct Mat4<unsigned int>    { using Type = glm::umat4x4; };
-    template<> struct Mat4<float>           { using Type = glm::mat4; };
-    template<> struct Mat4<double>          { using Type = glm::dmat4; };
-    // clang-format on
-
-}
-
-namespace cairn
-{
-
-    // template<typename T = float>
-    // using Mat3 = typename detail::Mat3<T>::Type;
-    // template<typename T = float>
-    // using Mat4 = typename detail::Mat4<T>::Type;
+    public:
+        constexpr Mat4() noexcept = default;
+        constexpr ~Mat4() noexcept = default;
+    };
 
 }

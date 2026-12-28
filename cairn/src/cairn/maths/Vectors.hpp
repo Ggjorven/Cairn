@@ -24,13 +24,42 @@ namespace cairn
         constexpr ~Vec2() noexcept = default;
     };
 
-    // template<typename T = float>
-    // using Vec2 = typename detail::Vec2<T>::Type;
-    // template<typename T = float>
-    // using Vec3 = typename detail::Vec3<T>::Type;
-    // template<typename T = float>
-    // using Vec4 = typename detail::Vec4<T>::Type;
+    ////////////////////////////////////////////////////////////////////////////////////
+    // Vec3
+    ////////////////////////////////////////////////////////////////////////////////////
+    template<typename T = float>
+    class Vec3 : public glm::vec<3, T>
+    {
+    public:
+        using Base = glm::vec<3, T>;
+        using Base::Base;
+
+    public:
+        constexpr Vec3() noexcept = default;
+        constexpr Vec3(T x, T y, T z) noexcept
+            : Base(x, y, z)
+        {
+        }
+        constexpr ~Vec3() noexcept = default;
+    };
+
+    ////////////////////////////////////////////////////////////////////////////////////
+    // Vec4
+    ////////////////////////////////////////////////////////////////////////////////////
+    template<typename T = float>
+    class Vec4 : public glm::vec<4, T>
+    {
+    public:
+        using Base = glm::vec<4, T>;
+        using Base::Base;
+
+    public:
+        constexpr Vec4() noexcept = default;
+        constexpr Vec4(T x, T y, T z, T w) noexcept
+            : Base(x, y, z, w)
+        {
+        }
+        constexpr ~Vec4() noexcept = default;
+    };
 
 }
-
-#include "cairn/maths/Vectors.inl"
