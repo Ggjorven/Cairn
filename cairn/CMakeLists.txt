@@ -8,10 +8,6 @@ add_library(cairn STATIC
     # Profiler
     src/cairn/profiler/Profiler.cpp
 
-    # Window
-    src/cairn/window/Monitor.cpp
-    src/cairn/window/Window.cpp
-
     # Graphics
     src/cairn/graphics/VMA.cpp
 )
@@ -37,6 +33,16 @@ target_link_libraries(cairn
     Threads::Threads
     engine_warnings
 )
+
+if(ENGINE_PLATFORM STREQUAL "Desktop")
+    target_sources(cairn PRIVATE
+        # Platform
+        src/cairn/platform/desktop/DesktopPlatform.cpp
+
+        # Window
+        src/cairn/window/platform/desktop/DesktopWindow.cpp
+    )
+endif()
 
 if(ENGINE_PROFILING)
     target_compile_definitions(cairn PUBLIC CAIRN_PROFILING=1)

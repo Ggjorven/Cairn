@@ -1,0 +1,105 @@
+#pragma once
+
+#include <string>
+#include <cstdint>
+#include <functional>
+
+#include "cairn/core/Core.hpp"
+#include "cairn/window/Window.hpp"
+#include "cairn/window/platform/desktop/DesktopEvents.hpp"
+
+namespace cairn
+{
+
+    ////////////////////////////////////////////////////////////////////////////////////
+    // DesktopWindowFlags
+    ////////////////////////////////////////////////////////////////////////////////////
+    enum class DesktopWindowFlags : uint16_t
+    {
+        None = 0,
+
+        Resizable = BIT(0),
+        Decorated = BIT(1),
+        Visible = BIT(2),
+        Maximized = BIT(3),
+        AlwaysOnTop = BIT(4),
+        TransparentFramebuffer = BIT(5), // NOTE: This is not supported on all platforms and can be checked with
+                                         // has_transparent_framebuffer()
+        Focused = BIT(6),
+        FocusOnShow = BIT(7),
+        CenterCursor = BIT(8),
+
+        Default = Resizable | Decorated | Visible | Focused | FocusOnShow,
+    };
+    EC_DEFINE_BITWISE(DesktopWindowFlags);
+
+    ////////////////////////////////////////////////////////////////////////////////////
+    // DesktopWindowSpecification
+    ////////////////////////////////////////////////////////////////////////////////////
+    struct DesktopWindowSpecification
+    {
+    public:
+        using EventCallbackFn = std::function<void(DesktopEvent e)>;
+
+    public:
+        std::string Title;
+        uint32_t Width = 0;
+        uint32_t Height = 0;
+        DesktopWindowFlags Flags = DesktopWindowFlags::None;
+
+        EventCallbackFn EventCallback = nullptr;
+
+    public:
+        // clang-format off
+        DesktopWindowSpecification& set_title(const std::string& title) { Title = title; return *this; }
+        DesktopWindowSpecification& set_width(uint32_t width) { Width = width; return *this; }
+        DesktopWindowSpecification& set_height(uint32_t height) { Height = height; return *this; }
+        DesktopWindowSpecification& set_size(uint32_t width, uint32_t height) { Width = width; Height = height; return *this; }
+        DesktopWindowSpecification& set_flags(DesktopWindowFlags flags) { Flags = flags; return *this; }
+        DesktopWindowSpecification& add_flags(DesktopWindowFlags flags) { Flags |= flags; return *this; }
+        DesktopWindowSpecification& set_event_callback(EventCallbackFn callback) { EventCallback = std::move(callback); return *this; }
+        // clang-format on
+    };
+
+    ////////////////////////////////////////////////////////////////////////////////////
+    // DesktopWindow
+    ////////////////////////////////////////////////////////////////////////////////////
+    class DesktopWindow : public Window
+    {
+    public:
+        /**
+         * @throws WindowInvalidSpecificationException if specification is invalid.
+         */
+        explicit DesktopWindow(const DesktopWindowSpecification& specs);
+        ~DesktopWindow() noexcept;
+
+        /**
+         * @brief Sets the close flag for the window.
+         *
+         * This function doesn't actually close or destroy the window.
+         * It just sets the close flag which causes is_open() to return false.
+         */
+        void close() noexcept;
+        /**
+         * @brief Force closes the window.
+         *
+         * This function set the window close flag, but also immediately destroys the window.
+         */
+        void force_close() noexcept;
+
+        [[nodiscard]] bool is_open() const noexcept;
+        /**
+         * @brief Checks if the window's framebuffer is actually transparent.
+         *
+         * This is a function because not all systems
+         */
+        [[nodiscard]] bool has_transparent_framebuffer() const noexcept;
+
+    private:
+        DesktopWindowSpecification m_Specification;
+
+        void* m_Window = nullptr;
+        bool m_Open = true;
+    };
+
+}

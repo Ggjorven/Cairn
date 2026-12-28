@@ -16,6 +16,7 @@ namespace cairn
     enum class LogSystem : uint8_t
     {
         Core = 0,
+        Platform,
         Graphics,
     };
 

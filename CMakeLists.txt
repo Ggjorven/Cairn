@@ -17,16 +17,20 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # ----------------------------------------------------------------
 # Options
 # ----------------------------------------------------------------
-set(ENGINE_SANITIZER "none" CACHE STRING "none | asan | tsan")
-set_property(CACHE ENGINE_SANITIZER PROPERTY STRINGS none asan tsan)
-
 option(ENGINE_BUILD_TESTS "Build the test suites" ON)
+
 option(ENGINE_PROFILING "Enable Tracy profiling" ON)
 option(ENGINE_MEMORY_PROFILING "Enable Tracy memory profiling" ON)
 
+set(ENGINE_PLATFORM "Desktop" CACHE STRING "Output platform: Currently only Desktop")
+set_property(CACHE ENGINE_PLATFORM PROPERTY STRINGS Desktop)
+
+if(NOT ENGINE_PLATFORM STREQUAL "Desktop")
+    message(FATAL_ERROR "ENGINE_PLATFORM must be Desktop (got '${ENGINE_PLATFORM}').")
+endif()
+
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     set(ENGINE_LINUX_BACKEND "WAYLAND" CACHE STRING "Linux window system: WAYLAND or X11")
-
     set_property(CACHE ENGINE_LINUX_BACKEND PROPERTY STRINGS WAYLAND X11)
 
     if(NOT ENGINE_LINUX_BACKEND STREQUAL "WAYLAND" AND NOT ENGINE_LINUX_BACKEND STREQUAL "X11")
@@ -34,6 +38,12 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     endif()
 endif()
 
+set(ENGINE_SANITIZER "none" CACHE STRING "Engine sanitizer: none | asan | tsan")
+set_property(CACHE ENGINE_SANITIZER PROPERTY STRINGS none asan tsan)
+
+if(NOT ENGINE_SANITIZER STREQUAL "none" AND NOT ENGINE_SANITIZER STREQUAL "asan" AND NOT ENGINE_SANITIZER STREQUAL "tsan")
+    message(FATAL_ERROR "ENGINE_SANITIZER must be none, asan or tsan (got '${ENGINE_SANITIZER}').")
+endif()
 # ----------------------------------------------------------------
 # Includes
 # ----------------------------------------------------------------

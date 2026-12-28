@@ -1,8 +1,11 @@
-#include "cairn/window/Monitor.hpp"
 #include <exception>
 
 #include <cairn/core/Logger.hpp>
-#include <cairn/window/Window.hpp>
+
+#include <cairn/platform/desktop/DesktopPlatform.hpp>
+
+#include <cairn/window/Events.hpp>
+#include <cairn/window/platform/desktop/DesktopWindow.hpp>
 
 using namespace cairn;
 
@@ -14,25 +17,24 @@ int main()
 
     try
     {
-        auto monitors = MonitorSpecification::get_all_monitors();
-
-        Window window = Window(WindowSpecification()
+        DesktopPlatform platform;
+        DesktopWindow window = DesktopWindow(DesktopWindowSpecification()
                 .set_title("Test window")
                 .set_size(1280, 720)
-                .set_flags(WindowFlags::Default)
+                .set_flags(DesktopWindowFlags::Default)
                 .set_event_callback(
-                    [&](Event e)
+                    [&](DesktopEvent e)
                     {
                         EventHandler handler(e);
-                        handler.handle<WindowResizeEvent>(
-                            [](WindowResizeEvent& wre)
+                        handler.handle<DesktopWindowResizeEvent>(
+                            [](DesktopWindowResizeEvent& wre)
                             {
                                 CAIRN_LOG_TRACE(LogSystem::Graphics, "Resizing window to {{ Width: {0}, Height: {1} }}",
                                     wre.width(), wre.height());
                                 return true;
                             });
-                        handler.handle<WindowCloseEvent>(
-                            [&](WindowCloseEvent&)
+                        handler.handle<DesktopWindowCloseEvent>(
+                            [&](DesktopWindowCloseEvent&)
                             {
                                 CAIRN_LOG_TRACE(LogSystem::Graphics, "Closing window...");
                                 window.force_close();
@@ -40,36 +42,9 @@ int main()
                             });
                     }));
 
-        Window window2 = Window(WindowSpecification()
-                .set_title("Test window")
-                .set_size(1280, 720)
-                .set_flags(WindowFlags::Visible | WindowFlags::Resizable | WindowFlags::Focused | WindowFlags::FocusOnShow |
-                           WindowFlags::TransparentFramebuffer)
-                .set_event_callback(
-                    [&](Event e)
-                    {
-                        EventHandler handler(e);
-                        handler.handle<WindowResizeEvent>(
-                            [](WindowResizeEvent& wre)
-                            {
-                                CAIRN_LOG_TRACE(LogSystem::Graphics, "Resizing window to {{ Width: {0}, Height: {1} }}",
-                                    wre.width(), wre.height());
-                                return true;
-                            });
-                        handler.handle<WindowCloseEvent>(
-                            [&](WindowCloseEvent&)
-                            {
-                                CAIRN_LOG_TRACE(LogSystem::Graphics, "Closing window...");
-                                window2.force_close();
-                                return true;
-                            });
-                    }));
-
-        CAIRN_LOG_TRACE(LogSystem::Core, "window is transparent: {}", window2.has_transparent_framebuffer());
-
-        while (window.is_open() || window2.is_open())
+        while (window.is_open())
         {
-            Window::poll_events();
+            platform.poll_events();
         }
 
         return 0;
