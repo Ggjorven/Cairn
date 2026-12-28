@@ -249,7 +249,7 @@ jobs:
           cache: true
 
       - name: Download build files
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: build-ubuntu-26.04-${{ matrix.preset }}
 
@@ -283,7 +283,7 @@ jobs:
           cache: true
 
       - name: Download build files
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: build-windows-2025-${{ matrix.preset }}
 
@@ -318,7 +318,7 @@ jobs:
           cache: true
 
       - name: Download build files
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: build-macos-26-${{ matrix.preset }}
 
