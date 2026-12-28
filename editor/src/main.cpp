@@ -40,7 +40,8 @@ int main()
         Window window2 = Window(WindowSpecification()
                 .set_title("Test window")
                 .set_size(1280, 720)
-                .set_flags(WindowFlags::Visible | WindowFlags::Resizable | WindowFlags::Focused | WindowFlags::FocusOnShow)
+                .set_flags(WindowFlags::Visible | WindowFlags::Resizable | WindowFlags::Focused | WindowFlags::FocusOnShow |
+                           WindowFlags::TransparentFramebuffer)
                 .set_event_callback(
                     [&](Event e)
                     {

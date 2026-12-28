@@ -7,19 +7,7 @@
 
 #include "cairn/core/Logger.hpp"
 #include "cairn/profiler/Profiler.hpp"
-
-namespace
-{
-
-    std::mutex g_InitializerGuard; // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
-    uint32_t g_ActiveWindows = 0;  // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
-
-    void glfw_error_callback(int errorCode, const char* description)
-    {
-        CAIRN_LOG_ERROR(cairn::LogSystem::Graphics, "GLFW received error: {0} ({1})", description, errorCode);
-    }
-
-}
+#include "cairn/window/Platform.hpp"
 
 namespace cairn
 {
@@ -41,8 +29,8 @@ namespace cairn
 
         // GLFW initialization
         {
-            std::scoped_lock<std::mutex> lock(g_InitializerGuard);
-            if (g_ActiveWindows == 0)
+            std::scoped_lock<std::mutex> lock(detail::g_GLFWInitializerGuard);
+            if (!detail::g_GLFWInitialized && detail::g_GLFWActiveWindows == 0)
             {
                 int result = glfwInit();
                 if (result == GLFW_FALSE)
@@ -53,11 +41,12 @@ namespace cairn
                     throw WindowPlatformInitException(std::source_location::current(), "failed to initialize glfw ({}): {}",
                         errorCode, ((description != nullptr) ? description : "no description available"));
                 }
+                detail::g_GLFWInitialized = true;
 
-                glfwSetErrorCallback(glfw_error_callback);
+                glfwSetErrorCallback(detail::glfw_error_callback);
             }
 
-            g_ActiveWindows++;
+            detail::g_GLFWActiveWindows++;
         }
 
         // Set user set flags
@@ -81,7 +70,7 @@ namespace cairn
             const char* description = nullptr;
             int errorCode = glfwGetError(&description);
 
-            g_ActiveWindows--;
+            detail::g_GLFWActiveWindows--;
             throw WindowCreateException(std::source_location::current(), "failed to create window: ", errorCode,
                 ((description != nullptr) ? description : "no description available"));
         }
@@ -91,7 +80,7 @@ namespace cairn
             static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::Decorated)));
 
         // Making sure we can access the data in the callbacks
-        glfwSetWindowUserPointer(static_cast<GLFWwindow*>(m_Window), (void*)&m_Specification);
+        glfwSetWindowUserPointer(static_cast<GLFWwindow*>(m_Window), static_cast<void*>(&m_Specification));
 
         // Setting the callbacks
         glfwSetWindowSizeCallback(static_cast<GLFWwindow*>(m_Window),
@@ -211,13 +200,14 @@ namespace cairn
         }
 
         {
-            std::scoped_lock<std::mutex> lock(g_InitializerGuard);
-            if (g_ActiveWindows == 1)
+            std::scoped_lock<std::mutex> lock(detail::g_GLFWInitializerGuard);
+            if (detail::g_GLFWInitialized && detail::g_GLFWActiveWindows == 1)
             {
                 glfwTerminate();
+                detail::g_GLFWInitialized = false;
             }
 
-            g_ActiveWindows--;
+            detail::g_GLFWActiveWindows--;
         }
     }
 

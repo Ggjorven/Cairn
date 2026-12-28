@@ -9,6 +9,7 @@ add_library(cairn STATIC
     src/cairn/profiler/Profiler.cpp
 
     # Window
+    src/cairn/window/Monitor.cpp
     src/cairn/window/Window.cpp
 
     # Graphics

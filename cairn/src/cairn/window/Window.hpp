@@ -1,6 +1,5 @@
 #pragma once
 
-#include <algorithm>
 #include <string>
 #include <cstdint>
 #include <functional>
@@ -85,6 +84,12 @@ namespace cairn
          * @warning Must be called from the main thread.
          */
         static void poll_events() noexcept;
+        /**
+         * @brief Polls window events for all windows.
+         *
+         * @warning Must be called from the main thread.
+         */
+        static std::vector<Monitor> get_monitors() noexcept;
 
         /**
          * @brief Sets the close flag for the window.
