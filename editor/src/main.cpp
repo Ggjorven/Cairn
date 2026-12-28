@@ -1,3 +1,4 @@
+#include "cairn/window/Monitor.hpp"
 #include <exception>
 
 #include <cairn/core/Logger.hpp>
@@ -13,6 +14,8 @@ int main()
 
     try
     {
+        auto monitors = MonitorSpecification::get_all_monitors();
+
         Window window = Window(WindowSpecification()
                 .set_title("Test window")
                 .set_size(1280, 720)

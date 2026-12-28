@@ -6,6 +6,7 @@
 
 #include "cairn/core/Core.hpp"
 #include "cairn/core/Exception.hpp"
+#include "cairn/window/Monitor.hpp"
 #include "cairn/window/Events.hpp"
 
 namespace cairn
@@ -49,7 +50,11 @@ namespace cairn
         std::string Title;
         uint32_t Width = 0;
         uint32_t Height = 0;
+
         WindowFlags Flags = WindowFlags::None;
+
+        Monitor* FullscreenDisplay =
+            nullptr; // NOTE: When this is set to a display it creates a fullscreen window on that display
 
         EventCallbackFn EventCallback = nullptr;
 
@@ -61,6 +66,7 @@ namespace cairn
         WindowSpecification& set_size(uint32_t width, uint32_t height) { Width = width; Height = height; return *this; }
         WindowSpecification& set_flags(WindowFlags flags) { Flags = flags; return *this; }
         WindowSpecification& add_flags(WindowFlags flags) { Flags |= flags; return *this; }
+        WindowSpecification& set_fullscreen_display(Monitor* display) { FullscreenDisplay = display; return *this; }
         WindowSpecification& set_event_callback(EventCallbackFn callback) { EventCallback = std::move(callback); return *this; }
         // clang-format on
     };
@@ -84,12 +90,6 @@ namespace cairn
          * @warning Must be called from the main thread.
          */
         static void poll_events() noexcept;
-        /**
-         * @brief Polls window events for all windows.
-         *
-         * @warning Must be called from the main thread.
-         */
-        static std::vector<Monitor> get_monitors() noexcept;
 
         /**
          * @brief Sets the close flag for the window.

@@ -16,6 +16,7 @@ namespace cairn
     // Exceptions
     ////////////////////////////////////////////////////////////////////////////////////
     CAIRN_EXCEPTION(MonitorPlatformInitException);
+    CAIRN_EXCEPTION(MonitorNotFoundException);
 
     ////////////////////////////////////////////////////////////////////////////////////
     // MonitorSpecification
@@ -33,14 +34,14 @@ namespace cairn
 
         struct
         {
-            uint32_t X;
-            uint32_t Y;
+            int32_t X;
+            int32_t Y;
         } Position; // Note: Position is specified in screen coordinates
 
         struct
         {
-            uint32_t X;
-            uint32_t Y;
+            int32_t X;
+            int32_t Y;
             uint32_t Width;
             uint32_t Height;
         } WorkArea; // NOTE: Area not occupied by task bars or menus. Area is specified in screen coordinates.
@@ -71,9 +72,11 @@ namespace cairn
         }
 
     private:
-        explicit MonitorSpecification(const std::string& name, uint32_t physicalWidth, uint32_t physicalHeight, uint32_t virtualX,
-            uint32_t virtualY, uint32_t workAreaX, uint32_t workAreaY, uint32_t workAreaWidth, uint32_t workAreaHeight,
-            Monitor* handle) noexcept;
+        explicit MonitorSpecification(const std::string& name, uint32_t physicalWidth, uint32_t physicalHeight, int32_t virtualX,
+            int32_t virtualY, int32_t workAreaX, int32_t workAreaY, uint32_t workAreaWidth, uint32_t workAreaHeight,
+            Monitor* handle);
+
+        [[nodiscard]] static MonitorSpecification from_handle(Monitor* handle);
 
     private:
         Monitor* m_Handle;

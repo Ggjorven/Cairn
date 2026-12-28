@@ -50,20 +50,21 @@ namespace cairn
         }
 
         // Set user set flags
-        glfwWindowHint(GLFW_RESIZABLE, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::Resizable)));
-        glfwWindowHint(GLFW_VISIBLE, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::Visible)));
-        glfwWindowHint(GLFW_MAXIMIZED, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::Maximized)));
-        glfwWindowHint(GLFW_FLOATING, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::AlwaysOnTop)));
+        glfwWindowHint(GLFW_RESIZABLE, static_cast<int>(static_cast<bool>(m_Specification.Flags & WindowFlags::Resizable)));
+        glfwWindowHint(GLFW_VISIBLE, static_cast<int>(static_cast<bool>(m_Specification.Flags & WindowFlags::Visible)));
+        glfwWindowHint(GLFW_MAXIMIZED, static_cast<int>(static_cast<bool>(m_Specification.Flags & WindowFlags::Maximized)));
+        glfwWindowHint(GLFW_FLOATING, static_cast<int>(static_cast<bool>(m_Specification.Flags & WindowFlags::AlwaysOnTop)));
+        glfwWindowHint(GLFW_TRANSPARENT_FRAMEBUFFER,
+            static_cast<int>(static_cast<bool>(m_Specification.Flags & WindowFlags::TransparentFramebuffer)));
+        glfwWindowHint(GLFW_FOCUSED, static_cast<int>(static_cast<bool>(m_Specification.Flags & WindowFlags::Focused)));
+        glfwWindowHint(GLFW_FOCUS_ON_SHOW, static_cast<int>(static_cast<bool>(m_Specification.Flags & WindowFlags::FocusOnShow)));
         glfwWindowHint(
-            GLFW_TRANSPARENT_FRAMEBUFFER, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::TransparentFramebuffer)));
-        glfwWindowHint(GLFW_FOCUSED, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::Focused)));
-        glfwWindowHint(GLFW_FOCUS_ON_SHOW, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::FocusOnShow)));
-        glfwWindowHint(GLFW_CENTER_CURSOR, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::CenterCursor)));
+            GLFW_CENTER_CURSOR, static_cast<int>(static_cast<bool>(m_Specification.Flags & WindowFlags::CenterCursor)));
 
         // Create the window
         glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
-        m_Window = glfwCreateWindow(
-            static_cast<int>(specs.Width), static_cast<int>(specs.Height), specs.Title.c_str(), nullptr, nullptr);
+        m_Window = glfwCreateWindow(static_cast<int>(m_Specification.Width), static_cast<int>(m_Specification.Height),
+            m_Specification.Title.c_str(), reinterpret_cast<GLFWmonitor*>(m_Specification.FullscreenDisplay), nullptr);
 
         if (m_Window == nullptr)
         {
