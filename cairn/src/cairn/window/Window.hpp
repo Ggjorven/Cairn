@@ -31,7 +31,8 @@ namespace cairn
         Visible = BIT(2),
         Maximized = BIT(3),
         AlwaysOnTop = BIT(4),
-        TransparentFramebuffer = BIT(5), // NOTE: This is not supported on all platforms
+        TransparentFramebuffer = BIT(5), // NOTE: This is not supported on all platforms and can be checked with
+                                         // has_transparent_framebuffer()
         Focused = BIT(6),
         FocusOnShow = BIT(7),
         CenterCursor = BIT(8),
@@ -53,8 +54,6 @@ namespace cairn
 
         EventCallbackFn EventCallback = nullptr;
 
-        float Transparency = 1.0F;
-
     public:
         // clang-format off
         WindowSpecification& set_title(const std::string& title) { Title = title; return *this; }
@@ -64,7 +63,6 @@ namespace cairn
         WindowSpecification& set_flags(WindowFlags flags) { Flags = flags; return *this; }
         WindowSpecification& add_flags(WindowFlags flags) { Flags |= flags; return *this; }
         WindowSpecification& set_event_callback(EventCallbackFn callback) { EventCallback = std::move(callback); return *this; }
-        WindowSpecification& set_transparency(float transparency) { Transparency = std::clamp(transparency, 0.0F, 1.0F); return *this; }
         // clang-format on
     };
 
@@ -103,6 +101,12 @@ namespace cairn
         void force_close() noexcept;
 
         [[nodiscard]] bool is_open() const noexcept;
+        /**
+         * @brief Checks if the window's framebuffer is actually transparent.
+         *
+         * This is a function because not all systems
+         */
+        [[nodiscard]] bool has_transparent_framebuffer() const noexcept;
 
     private:
         WindowSpecification m_Specification;

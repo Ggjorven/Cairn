@@ -59,8 +59,9 @@ int main()
                                 window2.force_close();
                                 return true;
                             });
-                    })
-                .set_transparency(0.5F));
+                    }));
+
+        CAIRN_LOG_TRACE(LogSystem::Core, "window is transparent: {}", window2.has_transparent_framebuffer());
 
         while (window.is_open() || window2.is_open())
         {

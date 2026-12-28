@@ -76,8 +76,6 @@ namespace cairn
         m_Window = glfwCreateWindow(
             static_cast<int>(specs.Width), static_cast<int>(specs.Height), specs.Title.c_str(), nullptr, nullptr);
 
-        glfwSetWindowOpacity(static_cast<GLFWwindow*>(m_Window), std::clamp(m_Specification.Transparency, 0.0F, 1.0F));
-
         if (m_Window == nullptr)
         {
             const char* description = nullptr;
@@ -245,5 +243,10 @@ namespace cairn
     bool Window::is_open() const noexcept
     {
         return m_Open;
+    }
+
+    bool Window::has_transparent_framebuffer() const noexcept
+    {
+        return static_cast<bool>(glfwGetWindowAttrib(static_cast<GLFWwindow*>(m_Window), GLFW_TRANSPARENT_FRAMEBUFFER));
     }
 }
