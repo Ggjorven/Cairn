@@ -23,12 +23,12 @@ namespace cairn
         }
         constexpr ~WindowResizeEvent() noexcept = default;
 
-        constexpr uint32_t width() const noexcept
+        [[nodiscard]] constexpr uint32_t width() const noexcept
         {
             return m_Width;
         }
 
-        constexpr uint32_t height() const noexcept
+        [[nodiscard]] constexpr uint32_t height() const noexcept
         {
             return m_Height;
         }
@@ -57,12 +57,12 @@ namespace cairn
         }
         constexpr ~KeyPressedEvent() noexcept = default;
 
-        constexpr Key key_code() const noexcept
+        [[nodiscard]] constexpr Key key_code() const noexcept
         {
             return m_Keycode;
         }
 
-        constexpr int repeat_count() const noexcept
+        [[nodiscard]] constexpr int repeat_count() const noexcept
         {
             return m_RepeatCount;
         }
@@ -81,7 +81,7 @@ namespace cairn
         }
         constexpr ~KeyReleasedEvent() noexcept = default;
 
-        constexpr Key key_code() const noexcept
+        [[nodiscard]] constexpr Key key_code() const noexcept
         {
             return m_Keycode;
         }
@@ -99,7 +99,7 @@ namespace cairn
         }
         constexpr ~KeyTypedEvent() noexcept = default;
 
-        constexpr unsigned int key_code() const noexcept
+        [[nodiscard]] constexpr unsigned int key_code() const noexcept
         {
             return m_KeyCode;
         }
@@ -120,12 +120,12 @@ namespace cairn
         }
         constexpr ~MouseMovedEvent() noexcept = default;
 
-        constexpr float x() const noexcept
+        [[nodiscard]] constexpr float x() const noexcept
         {
             return m_MouseX;
         }
 
-        constexpr float y() const noexcept
+        [[nodiscard]] constexpr float y() const noexcept
         {
             return m_MouseY;
         }
@@ -144,12 +144,12 @@ namespace cairn
         }
         constexpr ~MouseScrolledEvent() noexcept = default;
 
-        constexpr float x_offset() const noexcept
+        [[nodiscard]] constexpr float x_offset() const noexcept
         {
             return m_XOffset;
         }
 
-        constexpr float y_offset() const noexcept
+        [[nodiscard]] constexpr float y_offset() const noexcept
         {
             return m_YOffset;
         }
@@ -168,7 +168,7 @@ namespace cairn
         }
         constexpr ~MouseButtonPressedEvent() noexcept = default;
 
-        constexpr MouseButton button_code() const noexcept
+        [[nodiscard]] constexpr MouseButton button_code() const noexcept
         {
             return m_Button;
         }
@@ -186,7 +186,7 @@ namespace cairn
         }
         constexpr ~MouseButtonReleasedEvent() noexcept = default;
 
-        constexpr MouseButton button_code() const noexcept
+        [[nodiscard]] constexpr MouseButton button_code() const noexcept
         {
             return m_Button;
         }
