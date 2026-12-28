@@ -65,7 +65,8 @@ namespace cairn
         glfwWindowHint(GLFW_VISIBLE, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::Visible)));
         glfwWindowHint(GLFW_MAXIMIZED, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::Maximized)));
         glfwWindowHint(GLFW_FLOATING, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::AlwaysOnTop)));
-        glfwWindowHint(GLFW_TRANSPARENT_FRAMEBUFFER, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::Transparent)));
+        glfwWindowHint(
+            GLFW_TRANSPARENT_FRAMEBUFFER, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::TransparentFramebuffer)));
         glfwWindowHint(GLFW_FOCUSED, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::Focused)));
         glfwWindowHint(GLFW_FOCUS_ON_SHOW, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::FocusOnShow)));
         glfwWindowHint(GLFW_CENTER_CURSOR, static_cast<int>(static_cast<bool>(specs.Flags & WindowFlags::CenterCursor)));
@@ -74,6 +75,8 @@ namespace cairn
         glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
         m_Window = glfwCreateWindow(
             static_cast<int>(specs.Width), static_cast<int>(specs.Height), specs.Title.c_str(), nullptr, nullptr);
+
+        glfwSetWindowOpacity(static_cast<GLFWwindow*>(m_Window), std::clamp(m_Specification.Transparency, 0.0F, 1.0F));
 
         if (m_Window == nullptr)
         {

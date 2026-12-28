@@ -32,7 +32,7 @@ int main()
                             [&](WindowCloseEvent&)
                             {
                                 CAIRN_LOG_TRACE(LogSystem::Graphics, "Closing window...");
-                                window.close();
+                                window.force_close();
                                 return true;
                             });
                     }));
@@ -40,7 +40,7 @@ int main()
         Window window2 = Window(WindowSpecification()
                 .set_title("Test window")
                 .set_size(1280, 720)
-                .set_flags(WindowFlags::Default | WindowFlags::Transparent)
+                .set_flags(WindowFlags::Visible | WindowFlags::Resizable | WindowFlags::Focused | WindowFlags::FocusOnShow)
                 .set_event_callback(
                     [&](Event e)
                     {
@@ -59,7 +59,8 @@ int main()
                                 window2.force_close();
                                 return true;
                             });
-                    }));
+                    })
+                .set_transparency(0.5F));
 
         while (window.is_open() || window2.is_open())
         {
