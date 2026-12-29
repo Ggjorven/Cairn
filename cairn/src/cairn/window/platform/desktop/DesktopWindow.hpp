@@ -69,6 +69,10 @@ namespace cairn
     public:
         /**
          * @throws WindowInvalidSpecificationException if specification is invalid.
+         * @throws WindowPlatformNotInitializedException if DesktopPlatform was not created/initialized beforehand.
+         * @throws WindowCreateException if the platform fails to create the window according to the required specifications.
+         *
+         * @warning DesktopPlatform must have been initialized beforehand.
          */
         explicit DesktopWindow(const DesktopWindowSpecification& specs);
         ~DesktopWindow() noexcept;

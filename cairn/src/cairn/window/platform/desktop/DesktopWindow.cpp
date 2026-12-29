@@ -1,4 +1,6 @@
 #include "DesktopWindow.hpp"
+#include "cairn/core/Exception.hpp"
+#include "cairn/window/Window.hpp"
 
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
@@ -7,6 +9,14 @@
 
 namespace
 {
+
+    // NOTE: Since glfw doesn't expose a method to check if it has been initialized I made this method based on:
+    // https://github.com/glfw/glfw/issues/2036#issuecomment-1066146060
+    bool glfw_is_initialized()
+    {
+        (void)glfwGetKeyScancode(GLFW_KEY_0);
+        return glfwGetError(nullptr) != GLFW_NOT_INITIALIZED;
+    }
 
     constexpr std::string_view glfw_platform_to_string(int platform)
     {
@@ -50,6 +60,8 @@ namespace cairn
         CAIRN_VERIFY(m_Specification.Height != 0, WindowInvalidSpecificationException, "window height must be non-zero");
         CAIRN_VERIFY(
             m_Specification.EventCallback != nullptr, WindowInvalidSpecificationException, "window must have an event callback");
+
+        CAIRN_VERIFY(glfw_is_initialized(), WindowPlatformNotInitializedException, "window platform is not initialized");
 
         // Set user set flags
         glfwWindowHint(GLFW_RESIZABLE, static_cast<int>(static_cast<bool>(specs.Flags & DesktopWindowFlags::Resizable)));
