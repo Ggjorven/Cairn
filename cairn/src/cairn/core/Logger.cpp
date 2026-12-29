@@ -16,6 +16,8 @@ namespace
         {
         case cairn::LogSystem::Core:
             return "CORE";
+        case cairn::LogSystem::Client:
+            return "CLIENT";
         case cairn::LogSystem::Platform:
             return "PLATFORM";
         case cairn::LogSystem::Graphics:

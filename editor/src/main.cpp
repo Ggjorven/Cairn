@@ -29,21 +29,25 @@ int main()
                         handler.handle<DesktopWindowResizeEvent>(
                             [](DesktopWindowResizeEvent& wre)
                             {
-                                CAIRN_LOG_TRACE(LogSystem::Graphics, "Resizing window to {{ Width: {0}, Height: {1} }}",
+                                CAIRN_LOG_TRACE(LogSystem::Client, "Resizing window to {{ Width: {0}, Height: {1} }}",
                                     wre.width(), wre.height());
                                 return true;
                             });
                         handler.handle<DesktopWindowCloseEvent>(
                             [&](DesktopWindowCloseEvent&)
                             {
-                                CAIRN_LOG_TRACE(LogSystem::Graphics, "Closing window...");
+                                CAIRN_LOG_TRACE(LogSystem::Client, "Closing window...");
                                 window.force_close();
                                 return true;
                             });
                     }));
 
+        const DesktopInput& input = window.get_input();
+
         while (window.is_open())
         {
+            CAIRN_LOG_TRACE(LogSystem::Client, "W is currently being held: {}.", input.is_key_pressed(Key::W));
+
             platform.poll_events();
         }
 
