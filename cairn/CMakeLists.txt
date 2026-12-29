@@ -41,6 +41,7 @@ if(ENGINE_PLATFORM STREQUAL "Desktop")
 
         # Window
         src/cairn/window/platform/desktop/DesktopWindow.cpp
+        src/cairn/window/platform/desktop/DesktopInput.cpp
     )
 endif()
 

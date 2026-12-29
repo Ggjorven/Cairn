@@ -50,7 +50,7 @@ namespace cairn
     // DesktopWindow
     ////////////////////////////////////////////////////////////////////////////////////
     DesktopWindow::DesktopWindow(const DesktopWindowSpecification& specs)
-        : m_Specification(specs)
+        : m_Specification(specs), m_Input(*this)
     {
         CAIRN_LOG_INFO(LogSystem::Graphics, "Creating new window {{ Title: \"{0}\", Width: {1}, Height: {2} }}.",
             m_Specification.Title, m_Specification.Width, m_Specification.Height);
@@ -235,5 +235,10 @@ namespace cairn
     bool DesktopWindow::has_transparent_framebuffer() const noexcept
     {
         return static_cast<bool>(glfwGetWindowAttrib(static_cast<GLFWwindow*>(m_Window), GLFW_TRANSPARENT_FRAMEBUFFER));
+    }
+
+    const DesktopInput& DesktopWindow::get_input() const noexcept
+    {
+        return m_Input;
     }
 }

@@ -6,6 +6,7 @@
 
 #include "cairn/core/Core.hpp"
 #include "cairn/window/Window.hpp"
+#include "cairn/window/platform/desktop/DesktopInput.hpp"
 #include "cairn/window/platform/desktop/DesktopEvents.hpp"
 
 namespace cairn
@@ -101,11 +102,16 @@ namespace cairn
          */
         [[nodiscard]] bool has_transparent_framebuffer() const noexcept;
 
+        [[nodiscard]] const DesktopInput& get_input() const noexcept;
+
     private:
         DesktopWindowSpecification m_Specification;
-
         void* m_Window = nullptr;
         bool m_Open = true;
+
+        DesktopInput m_Input;
+
+        friend class DesktopInput;
     };
 
 }
