@@ -18,6 +18,7 @@ namespace cairn
         ~DesktopPlatform() noexcept;
 
         void poll_events() const noexcept override;
+        void wait_events() const noexcept override;
     };
 
 }

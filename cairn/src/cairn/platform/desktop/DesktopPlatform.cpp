@@ -50,4 +50,10 @@ namespace cairn
         glfwPollEvents();
     }
 
+    void DesktopPlatform::wait_events() const noexcept
+    {
+        CAIRN_PROFILE_SCOPE("Platform::wait_events()");
+        glfwWaitEvents();
+    }
+
 }

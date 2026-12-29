@@ -25,6 +25,12 @@ namespace cairn
          * @warning Must be called from the main thread.
          */
         virtual void poll_events() const noexcept = 0;
+        /**
+         * @brief Poll all platform events.
+         *
+         * @warning Must be called from the main thread.
+         */
+        virtual void wait_events() const noexcept = 0;
     };
 
 }
