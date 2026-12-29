@@ -25,6 +25,8 @@ namespace cairn
         AlwaysOnTop = BIT(4),
         TransparentFramebuffer = BIT(5), // NOTE: This is not supported on all platforms and can be checked with
                                          // has_transparent_framebuffer()
+                                         // For example on X11 with a graphics API other than OpenGL:
+                                         // https://github.com/glfw/glfw/issues/1683
         Focused = BIT(6),
         FocusOnShow = BIT(7),
         CenterCursor = BIT(8),
