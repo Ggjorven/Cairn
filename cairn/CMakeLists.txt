@@ -9,7 +9,6 @@ add_library(cairn STATIC
     src/cairn/profiler/Profiler.cpp
 
     # Graphics
-    src/cairn/graphics/VMA.cpp
 )
 add_library(Cairn::Cairn ALIAS cairn)
 
@@ -27,9 +26,6 @@ target_link_libraries(cairn
     glm::glm
     PRIVATE
     glfw
-    Vulkan::Vulkan
-    Vulkan::shaderc_combined
-    cairn_vma
     Threads::Threads
     engine_warnings
 )
@@ -42,6 +38,24 @@ if(ENGINE_PLATFORM STREQUAL "Desktop")
         # Window
         src/cairn/window/platform/desktop/DesktopWindow.cpp
         src/cairn/window/platform/desktop/DesktopInput.cpp
+    )
+endif()
+
+if(ENGINE_PLATFORM STREQUAL "Vulkan")
+    target_link_libraries(cairn
+        PRIVATE
+        Vulkan::Vulkan
+        Vulkan::shaderc_combined
+        cairn_vma
+    )
+
+    target_sources(cairn PRIVATE
+        # Vulkan
+        src/cairn/graphics/api/vulkan/Vulkan.cpp
+    )
+elseif(ENGINE_PLATFORM STREQUAL "Null")
+    target_sources(cairn PRIVATE
+        # Null
     )
 endif()
 

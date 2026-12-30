@@ -22,12 +22,31 @@ option(ENGINE_BUILD_TESTS "Build the test suites" ON)
 option(ENGINE_PROFILING "Enable Tracy profiling" ON)
 option(ENGINE_MEMORY_PROFILING "Enable Tracy memory profiling" ON)
 
+if(ENGINE_PROFILING)
+    if(ENGINE_MEMORY_PROFILING)
+        message(STATUS "Enabling profiling (+ memory).")
+    else()
+        message(STATUS "Enabling profiling.")
+    endif()
+endif()
+
 set(ENGINE_PLATFORM "Desktop" CACHE STRING "Output platform: Currently only Desktop")
 set_property(CACHE ENGINE_PLATFORM PROPERTY STRINGS Desktop)
 
 if(NOT ENGINE_PLATFORM STREQUAL "Desktop")
     message(FATAL_ERROR "ENGINE_PLATFORM must be Desktop (got '${ENGINE_PLATFORM}').")
 endif()
+
+message(STATUS "Selected build platform: ${ENGINE_PLATFORM}.")
+
+set(ENGINE_API "Vulkan" CACHE STRING "Rendering API: Vulkan or Null")
+set_property(CACHE ENGINE_API PROPERTY STRINGS Vulkan Null)
+
+if(NOT ENGINE_API STREQUAL "Vulkan" AND NOT ENGINE_API STREQUAL "Null")
+    message(FATAL_ERROR "ENGINE_API must be Vulkan or Null (got '${ENGINE_PLATFORM}').")
+endif()
+
+message(STATUS "Selected API: ${ENGINE_API}.")
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     set(ENGINE_LINUX_BACKEND "WAYLAND" CACHE STRING "Linux window system: WAYLAND or X11")
@@ -36,6 +55,8 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     if(NOT ENGINE_LINUX_BACKEND STREQUAL "WAYLAND" AND NOT ENGINE_LINUX_BACKEND STREQUAL "X11")
         message(FATAL_ERROR "ENGINE_LINUX_BACKEND must be WAYLAND or X11 (got '${ENGINE_LINUX_BACKEND}').")
     endif()
+
+    message(STATUS "Selected linux backend: ${ENGINE_LINUX_BACKEND}.")
 endif()
 
 set(ENGINE_SANITIZER "none" CACHE STRING "Engine sanitizer: none | asan | tsan")
