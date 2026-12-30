@@ -1,17 +1,45 @@
 @startuml
-interface CommandList {
-	+start_recording()
-	+stop_recording()
+interface Window {
 }
-class VulkanCommandList {
-	+start_recording()
-	+stop_recording()
-}
-class OpenGLCommandList {
-	+start_recording()
-	+stop_recording()
+note left of Window : This class is defined elsewhere
+
+interface APIInstance {
+	+APIInstance()
+
+	-Instance
 }
 
-CommandList <|.. VulkanCommandList
-CommandList <|.. OpenGLCommandList
+interface APISurface {
+	+APISurface(const Window& window, const APIInstance& instance)
+	+void recreate(const Window& window, const APIInstance& instance)
+
+	-Surface
+}
+note "APISurface should be recreate()'ed when window is re-attached after release (mobile)." as WindowSurfaceNote
+Window .. WindowSurfaceNote
+WindowSurfaceNote ..> APISurface
+
+interface APIDevice {
+	+APIDevice(const APIInstance& instance, const APISurface& surface);
+
+	-LogicalDevice
+	-PhysicalDevice
+}
+
+interface APISwapchain {
+	+APISwapchain(const APIDevice& device, const APISurface& surface)
+	+void recreate(const APISurface& surface)
+
+	-Swapchain
+	-Surface&
+	-Images
+}
+note "When an APISurface is recreate()'ed APISwapchain should also be recreate()'ed." as SurfaceSwapchainNote
+APISurface .. SurfaceSwapchainNote
+SurfaceSwapchainNote ..> APISwapchain
+
+Window ..> APIInstance
+APIInstance ..> APISurface
+APISurface ..> APIDevice
+APIDevice ..> APISwapchain
 @enduml
