@@ -97,7 +97,9 @@ if(ENGINE_API STREQUAL "Vulkan")
 		list(APPEND CMAKE_BUILD_RPATH "$ENV{VULKAN_SDK}/lib")
 	endif()
 
-	find_path(CAIRN_VMA_INCLUDE_DIR NAMES vk_mem_alloc.h
+	# Require VMA
+	find_path(CAIRN_VMA_INCLUDE_DIR
+		NAMES vk_mem_alloc.h
 		HINTS ${Vulkan_INCLUDE_DIRS} # Use VMA from the same SDK as the Vulkan headers.
 		PATH_SUFFIXES vma
 		NO_DEFAULT_PATH)
@@ -108,4 +110,17 @@ if(ENGINE_API STREQUAL "Vulkan")
 
 	add_library(cairn_vma INTERFACE)
 	target_include_directories(cairn_vma SYSTEM INTERFACE "${CAIRN_VMA_INCLUDE_DIR}")
+
+	# Require Vulkan-Utility-Libraries
+	find_path(CAIRN_VULKAN_UTILITY_INCLUDE_DIR
+		NAMES vulkan/utility/vk_format_utils.h
+		HINTS ${Vulkan_INCLUDE_DIRS}
+		NO_DEFAULT_PATH
+		REQUIRED
+	)
+
+	if(NOT CAIRN_VULKAN_UTILITY_INCLUDE_DIR)
+		message(FATAL_ERROR "Cairn: Vulkan Utility Libraries' headers not found in the Vulkan SDK. Install the SDK's Utility Libraries component.")
+	endif()
+	# NOTE: We don't need a seperate target with the utility include since it will be included from the vulkan sdk's include dir
 endif()
