@@ -48,7 +48,8 @@ endif()
 if(ENGINE_API STREQUAL "Vulkan")
     target_sources(cairn PRIVATE
         # Vulkan
-        src/cairn/graphics/api/vulkan/Vulkan.cpp
+        # src/cairn/graphics/api/vulkan/VulkanDevice.cpp
+        src/cairn/graphics/api/vulkan/detail/Vulkan.cpp
     )
 
     target_link_libraries(cairn PRIVATE
