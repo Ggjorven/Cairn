@@ -39,23 +39,34 @@ if(ENGINE_PLATFORM STREQUAL "Desktop")
         src/cairn/window/platform/desktop/DesktopWindow.cpp
         src/cairn/window/platform/desktop/DesktopInput.cpp
     )
+
+    target_compile_definitions(cairn PUBLIC
+        CAIRN_PLATFORM_DESKTOP
+    )
 endif()
 
 if(ENGINE_PLATFORM STREQUAL "Vulkan")
-    target_link_libraries(cairn
-        PRIVATE
+    target_sources(cairn PRIVATE
+        # Vulkan
+        src/cairn/graphics/api/vulkan/Vulkan.cpp
+    )
+
+    target_link_libraries(cairn PRIVATE
         Vulkan::Vulkan
         Vulkan::shaderc_combined
         cairn_vma
     )
 
-    target_sources(cairn PRIVATE
-        # Vulkan
-        src/cairn/graphics/api/vulkan/Vulkan.cpp
+    target_compile_definitions(cairn PUBLIC
+        CAIRN_API_VULKAN
     )
 elseif(ENGINE_PLATFORM STREQUAL "Null")
     target_sources(cairn PRIVATE
         # Null
+    )
+
+    target_compile_definitions(cairn PUBLIC
+        CAIRN_API_NULL
     )
 endif()
 
