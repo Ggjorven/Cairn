@@ -19,16 +19,16 @@ namespace cairn
 ////////////////////////////////////////////////////////////////////////////////////
 // Helper macro
 ////////////////////////////////////////////////////////////////////////////////////
-#define CAIRN_VK_VERIFY_IMPL2(expr, str, num)                                                                                    \
-    VkResult verify##num = expr;                                                                                                 \
-    if (verify##num != VK_SUCCESS)                                                                                               \
-    {                                                                                                                            \
-        throw ::cairn::VulkanException(std::source_location::current(), "vulkan failed with error {0}.\n  expression: {1}.",     \
-            string_VkResult(verify##num), str);                                                                                  \
-    }
-#define CAIRN_VK_VERIFY_IMPL(expr, str, num) CAIRN_VK_VERIFY_IMPL2(expr, str, num) // NOLINT
-
 #ifdef CAIRN_CONFIG_DEBUG
+    #define CAIRN_VK_VERIFY_IMPL2(expr, str, num)                                                                                \
+        VkResult verify##num = expr;                                                                                             \
+        if (verify##num != VK_SUCCESS)                                                                                           \
+        {                                                                                                                        \
+            throw ::cairn::VulkanException(std::source_location::current(), "vulkan failed with error {0}.\n  expression: {1}.", \
+                string_VkResult(verify##num), str);                                                                              \
+        }
+    #define CAIRN_VK_VERIFY_IMPL(expr, str, num) CAIRN_VK_VERIFY_IMPL2(expr, str, num) // NOLINT
+
     #define CAIRN_VK_VERIFY(expr) CAIRN_VK_VERIFY_IMPL((expr), #expr, __COUNTER__) // NOLINT
 #else
     #define CAIRN_VK_VERIFY(expr) expr // NOLINT
