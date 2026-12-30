@@ -54,6 +54,9 @@ DS_Store
 **/.DS_Store
 **/*.DS_Store
 
+# Astah
+**.lock
+
 # Other
 **/.cache
 **/compile_commands/**

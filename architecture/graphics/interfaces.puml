@@ -1,0 +1,17 @@
+@startuml
+interface CommandList {
+	+start_recording()
+	+stop_recording()
+}
+class VulkanCommandList {
+	+start_recording()
+	+stop_recording()
+}
+class OpenGLCommandList {
+	+start_recording()
+	+stop_recording()
+}
+
+CommandList <|.. VulkanCommandList
+CommandList <|.. OpenGLCommandList
+@enduml
