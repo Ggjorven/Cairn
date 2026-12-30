@@ -42,12 +42,8 @@ int main()
                             });
                     }));
 
-        const DesktopInput& input = window.get_input();
-
         while (window.is_open())
         {
-            CAIRN_LOG_TRACE(LogSystem::Client, "W is currently being held: {}.", input.is_key_pressed(Key::W));
-
             platform.poll_events();
         }
 

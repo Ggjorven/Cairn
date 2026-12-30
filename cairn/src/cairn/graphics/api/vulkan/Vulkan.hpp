@@ -10,7 +10,7 @@ namespace cairn
 {
 
     ////////////////////////////////////////////////////////////////////////////////////
-    // Helper macro
+    // Exception
     ////////////////////////////////////////////////////////////////////////////////////
     CAIRN_EXCEPTION(VulkanException);
 
@@ -21,9 +21,9 @@ namespace cairn
 ////////////////////////////////////////////////////////////////////////////////////
 #define CAIRN_VK_VERIFY_IMPL2(expr, str, num)                                                                                    \
     VkResult verify##num = expr;                                                                                                 \
-    if (result##num != VK_SUCCESS)                                                                                               \
+    if (verify##num != VK_SUCCESS)                                                                                               \
     {                                                                                                                            \
-        throw VulkanException(std::source_location::current(), "vulkan failed with error: {0}.\n\t  expression: {1}.",           \
+        throw ::cairn::VulkanException(std::source_location::current(), "vulkan failed with error {0}.\n  expression: {1}.",     \
             string_VkResult(verify##num), str);                                                                                  \
     }
 #define CAIRN_VK_VERIFY_IMPL(expr, str, num) CAIRN_VK_VERIFY_IMPL2(expr, str, num) // NOLINT
