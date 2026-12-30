@@ -52,16 +52,19 @@ namespace cairn
     private:
         [[nodiscard]] static std::string flat_error(const std::string& what) noexcept
         {
-            const auto loweredView =
-                std::ranges::views::transform(what, [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
-            std::string lowered = std::string(loweredView.begin(), loweredView.end());
+            std::string result = what;
 
-            if (lowered.ends_with('.'))
+            if (!result.empty() && (result.size() == 1 || !std::isupper(static_cast<unsigned char>(result[1])))) // NOLINT
             {
-                return lowered.substr(0ULL, lowered.size() - 1ULL);
+                result[0] = static_cast<char>(std::tolower(static_cast<unsigned char>(result[0]))); // NOLINT
             }
 
-            return lowered;
+            if (result.ends_with('.'))
+            {
+                result.pop_back();
+            }
+
+            return result;
         }
 
         [[nodiscard]] static std::string error_sentence(const std::string& flatError) noexcept
