@@ -45,7 +45,7 @@ if(ENGINE_PLATFORM STREQUAL "Desktop")
     )
 endif()
 
-if(ENGINE_PLATFORM STREQUAL "Vulkan")
+if(ENGINE_API STREQUAL "Vulkan")
     target_sources(cairn PRIVATE
         # Vulkan
         src/cairn/graphics/api/vulkan/Vulkan.cpp
@@ -60,7 +60,7 @@ if(ENGINE_PLATFORM STREQUAL "Vulkan")
     target_compile_definitions(cairn PUBLIC
         CAIRN_API_VULKAN
     )
-elseif(ENGINE_PLATFORM STREQUAL "Null")
+elseif(ENGINE_API STREQUAL "Null")
     target_sources(cairn PRIVATE
         # Null
     )
