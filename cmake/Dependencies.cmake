@@ -28,7 +28,13 @@ FetchContent_Declare(glfw
     GIT_REPOSITORY https://github.com/glfw/glfw.git
     GIT_TAG 3.5.1
     GIT_SHALLOW TRUE)
-FetchContent_MakeAvailable(glfw)
+
+function(make_glfw_available_quietly)
+	set(CMAKE_MESSAGE_LOG_LEVEL WARNING)
+	FetchContent_MakeAvailable(glfw)
+endfunction()
+
+make_glfw_available_quietly()
 
 # ----------------------------------------------------------------
 # GLM
@@ -37,7 +43,13 @@ FetchContent_Declare(glm
 	GIT_REPOSITORY https://github.com/g-truc/glm.git
 	GIT_TAG 1.0.3
 	GIT_SHALLOW TRUE)
-FetchContent_MakeAvailable(glm)
+
+function(make_glm_available_quietly)
+	set(CMAKE_MESSAGE_LOG_LEVEL WARNING)
+	FetchContent_MakeAvailable(glm)
+endfunction()
+
+make_glm_available_quietly()
 
 # ----------------------------------------------------------------
 # Catch2
@@ -64,7 +76,13 @@ if(ENGINE_PROFILING)
         GIT_TAG v0.15.1
         GIT_SUBMODULES ""
         GIT_SHALLOW TRUE)
-    FetchContent_MakeAvailable(tracy)
+
+	function(make_tracy_available_quietly)
+		set(CMAKE_MESSAGE_LOG_LEVEL WARNING)
+		FetchContent_MakeAvailable(tracy)
+	endfunction()
+
+	make_tracy_available_quietly()
 endif()
 
 # ----------------------------------------------------------------
@@ -85,7 +103,7 @@ if(ENGINE_API STREQUAL "Vulkan")
 		NO_DEFAULT_PATH)
 
 	if(NOT CAIRN_VMA_INCLUDE_DIR)
-		message(FATAL_ERROR "Vulkan Memory Allocator headers not found in the Vulkan SDK. Install the SDK's VMA component.")
+		message(FATAL_ERROR "Cairn: Vulkan Memory Allocator headers not found in the Vulkan SDK. Install the SDK's VMA component.")
 	endif()
 
 	add_library(cairn_vma INTERFACE)

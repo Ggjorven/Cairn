@@ -24,9 +24,9 @@ option(ENGINE_MEMORY_PROFILING "Enable Tracy memory profiling" ON)
 
 if(ENGINE_PROFILING)
     if(ENGINE_MEMORY_PROFILING)
-        message(STATUS "Enabling profiling (+ memory).")
+        message(STATUS "Cairn: Enabling profiling (+ memory).")
     else()
-        message(STATUS "Enabling profiling.")
+        message(STATUS "Cairn: Enabling profiling.")
     endif()
 endif()
 
@@ -34,37 +34,38 @@ set(ENGINE_PLATFORM "Desktop" CACHE STRING "Output platform: Currently only Desk
 set_property(CACHE ENGINE_PLATFORM PROPERTY STRINGS Desktop)
 
 if(NOT ENGINE_PLATFORM STREQUAL "Desktop")
-    message(FATAL_ERROR "ENGINE_PLATFORM must be Desktop (got '${ENGINE_PLATFORM}').")
+    message(FATAL_ERROR "Cairn: ENGINE_PLATFORM must be Desktop (got '${ENGINE_PLATFORM}').")
 endif()
 
-message(STATUS "Selected build platform: ${ENGINE_PLATFORM}.")
+message(STATUS "Cairn: Selected build platform: ${ENGINE_PLATFORM}.")
 
 set(ENGINE_API "Vulkan" CACHE STRING "Rendering API: Vulkan or Null")
 set_property(CACHE ENGINE_API PROPERTY STRINGS Vulkan Null)
 
 if(NOT ENGINE_API STREQUAL "Vulkan" AND NOT ENGINE_API STREQUAL "Null")
-    message(FATAL_ERROR "ENGINE_API must be Vulkan or Null (got '${ENGINE_PLATFORM}').")
+    message(FATAL_ERROR "Cairn: ENGINE_API must be Vulkan or Null (got '${ENGINE_PLATFORM}').")
 endif()
 
-message(STATUS "Selected API: ${ENGINE_API}.")
+message(STATUS "Cairn: Selected API: ${ENGINE_API}.")
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     set(ENGINE_LINUX_BACKEND "WAYLAND" CACHE STRING "Linux window system: WAYLAND or X11")
     set_property(CACHE ENGINE_LINUX_BACKEND PROPERTY STRINGS WAYLAND X11)
 
     if(NOT ENGINE_LINUX_BACKEND STREQUAL "WAYLAND" AND NOT ENGINE_LINUX_BACKEND STREQUAL "X11")
-        message(FATAL_ERROR "ENGINE_LINUX_BACKEND must be WAYLAND or X11 (got '${ENGINE_LINUX_BACKEND}').")
+        message(FATAL_ERROR "Cairn: ENGINE_LINUX_BACKEND must be WAYLAND or X11 (got '${ENGINE_LINUX_BACKEND}').")
     endif()
 
-    message(STATUS "Selected linux backend: ${ENGINE_LINUX_BACKEND}.")
+    message(STATUS "Cairn: Selected linux backend: ${ENGINE_LINUX_BACKEND}.")
 endif()
 
 set(ENGINE_SANITIZER "none" CACHE STRING "Engine sanitizer: none | asan | tsan")
 set_property(CACHE ENGINE_SANITIZER PROPERTY STRINGS none asan tsan)
 
 if(NOT ENGINE_SANITIZER STREQUAL "none" AND NOT ENGINE_SANITIZER STREQUAL "asan" AND NOT ENGINE_SANITIZER STREQUAL "tsan")
-    message(FATAL_ERROR "ENGINE_SANITIZER must be none, asan or tsan (got '${ENGINE_SANITIZER}').")
+    message(FATAL_ERROR "Cairn: ENGINE_SANITIZER must be none, asan or tsan (got '${ENGINE_SANITIZER}').")
 endif()
+
 # ----------------------------------------------------------------
 # Includes
 # ----------------------------------------------------------------

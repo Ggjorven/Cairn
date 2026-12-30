@@ -12,11 +12,11 @@ endif()
 
 if(_san)
     if(NOT CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-        message(FATAL_ERROR "Sanitizers need GCC or Clang")
+		message(FATAL_ERROR "Cairn: Sanitizers need GCC or Clang")
     endif()
 
     target_compile_options(engine_sanitizers INTERFACE ${_san} -fno-omit-frame-pointer -g)
     target_link_options(engine_sanitizers INTERFACE ${_san})
 
-    message(STATUS "Sanitizer enabled: ${ENGINE_SANITIZER}")
+	message(STATUS "Cairn: Sanitizer enabled: ${ENGINE_SANITIZER}")
 endif()
