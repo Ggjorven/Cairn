@@ -7,6 +7,8 @@
 #include <cairn/window/Events.hpp>
 #include <cairn/window/platform/desktop/DesktopWindow.hpp>
 
+#include <cairn/graphics/api/vulkan/VulkanInstance.hpp>
+
 using namespace cairn;
 
 int main()
@@ -41,6 +43,8 @@ int main()
                                 return true;
                             });
                     }));
+
+        VulkanInstance instance;
 
         while (window.is_open())
         {

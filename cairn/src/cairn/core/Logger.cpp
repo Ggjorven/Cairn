@@ -22,6 +22,8 @@ namespace
             return "PLATFORM";
         case cairn::LogSystem::Graphics:
             return "GRAPHICS";
+        case cairn::LogSystem::Renderer:
+            return "RENDERER";
         }
 
         CAIRN_UNREACHABLE();

@@ -43,22 +43,34 @@ if(ENGINE_PLATFORM STREQUAL "Desktop")
     target_compile_definitions(cairn PUBLIC
         CAIRN_PLATFORM_DESKTOP
     )
+
+    if(ENGINE_LINUX_BACKEND STREQUAL "WAYLAND")
+        target_compile_definitions(cairn PUBLIC
+            CAIRN_DISPLAY_WAYLAND
+        )
+    elseif(ENGINE_LINUX_BACKEND STREQUAL "X11")
+        target_compile_definitions(cairn PUBLIC
+            CAIRN_DISPLAY_X11
+        )
+    endif()
 endif()
 
 if(ENGINE_API STREQUAL "Vulkan")
     target_sources(cairn PRIVATE
         # Vulkan
-        # src/cairn/graphics/api/vulkan/VulkanDevice.cpp
+        src/cairn/graphics/api/vulkan/VulkanInstance.cpp
         src/cairn/graphics/api/vulkan/detail/Vulkan.cpp
     )
 
-    target_link_libraries(cairn PRIVATE
+    target_link_libraries(cairn PUBLIC
         Vulkan::Vulkan
         Vulkan::shaderc_combined
         cairn_vma
+        cairn_volk
     )
 
     target_compile_definitions(cairn PUBLIC
+        VK_NO_PROTOTYPES
         CAIRN_API_VULKAN
     )
 elseif(ENGINE_API STREQUAL "Null")

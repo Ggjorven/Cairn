@@ -111,6 +111,20 @@ if(ENGINE_API STREQUAL "Vulkan")
 	add_library(cairn_vma INTERFACE)
 	target_include_directories(cairn_vma SYSTEM INTERFACE "${CAIRN_VMA_INCLUDE_DIR}")
 
+	# Require Volk
+	find_path(CAIRN_VOLK_INCLUDE_DIR
+		NAMES volk.h
+		HINTS ${Vulkan_INCLUDE_DIRS} # Use VMA from the same SDK as the Vulkan headers.
+		PATH_SUFFIXES volk
+		NO_DEFAULT_PATH)
+
+	if(NOT CAIRN_VOLK_INCLUDE_DIR)
+		message(FATAL_ERROR "Cairn: Volk headers not found in the Vulkan SDK. Install the SDK's Volk component.")
+	endif()
+
+	add_library(cairn_volk INTERFACE)
+	target_include_directories(cairn_volk SYSTEM INTERFACE "${CAIRN_VOLK_INCLUDE_DIR}")
+
 	# Require Vulkan-Utility-Libraries
 	find_path(CAIRN_VULKAN_UTILITY_INCLUDE_DIR
 		NAMES vulkan/utility/vk_format_utils.h
