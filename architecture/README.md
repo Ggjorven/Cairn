@@ -3,7 +3,7 @@
 To model the design of this engine PlantUML was used. The diagrams have been split into multiple components and then further split into class, sequence and other diagrams.
 
 > [!NOTE]
-> This shows all the diagrams from the [`main`](https://github.com/Ggjorven/Cairn/tree/main) class even on other branches.
+> This shows all the diagrams from the [`main`](https://github.com/Ggjorven/Cairn/tree/main) branch even on other branches.
 
 ## Table of Contents
 
