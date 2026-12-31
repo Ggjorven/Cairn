@@ -59,7 +59,7 @@ jobs:
           git ls-files -z 'cairn/*.cpp' 'cairn/*.hpp' 'cairn/*.h' 'editor/*.cpp' 'editor/*.hpp' 'editor/*.h' | xargs -0 -r clang-format-19 --dry-run --Werror
 
       - name: Configure debug
-        run: cmake --preset debug -G Ninja
+        run: cmake --preset debug -G Ninja -DCAIRN_PROFILING=ON -DCAIRN_MEMORY_PROFILING=ON
 
       - name: Check debug with clang-tidy
         id: tidy-debug
@@ -67,7 +67,7 @@ jobs:
         run: run-clang-tidy-19 -quiet -p build/debug '/(cairn/(src|tests)|editor/src)/'
 
       - name: Configure release
-        run: cmake --preset release -G Ninja
+        run: cmake --preset release -G Ninja -DCAIRN_PROFILING=ON -DCAIRN_MEMORY_PROFILING=ON
 
       - name: Check release with clang-tidy
         id: tidy-release
@@ -110,7 +110,7 @@ jobs:
           cache: true
 
       - name: Configure
-        run: cmake --preset ${{ matrix.preset }} -G Ninja
+        run: cmake --preset ${{ matrix.preset }} -G Ninja -DCAIRN_PROFILING=ON -DCAIRN_MEMORY_PROFILING=ON
 
       - name: Build
         run: cmake --build --preset ${{ matrix.preset }} --parallel
@@ -159,7 +159,7 @@ jobs:
           cache: true
 
       - name: Configure
-        run: cmake --preset ${{ matrix.preset }} -G Ninja
+        run: cmake --preset ${{ matrix.preset }} -G Ninja -DCAIRN_PROFILING=ON -DCAIRN_MEMORY_PROFILING=ON
 
       - name: Build
         run: cmake --build --preset ${{ matrix.preset }} --parallel
@@ -209,7 +209,7 @@ jobs:
           cache: true
 
       - name: Configure
-        run: cmake --preset ${{ matrix.preset }} -G Ninja
+        run: cmake --preset ${{ matrix.preset }} -G Ninja- -DCAIRN_PROFILING=ON -DCAIRN_MEMORY_PROFILING=ON
 
       - name: Build
         run: cmake --build --preset ${{ matrix.preset }} --parallel
