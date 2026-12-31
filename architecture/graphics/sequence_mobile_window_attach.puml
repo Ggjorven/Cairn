@@ -1,0 +1,12 @@
+@startuml
+actor User as User
+participant App as App
+participant Window as Window
+participant APISurface as APISurface
+participant APISwapchain as APISwapchain
+
+User -> App : (Re-)open window
+App -> Window : (Re-)set the native window
+Window -> APISurface : (Re-)create the surface
+APISurface -> APISwapchain : (Re-)create the swapchain
+@enduml
