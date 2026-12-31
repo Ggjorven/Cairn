@@ -1,12 +1,24 @@
 @startuml
 actor User as User
+actor "Mobile OS" as OS
 participant App as App
 participant Window as Window
 participant APISurface as APISurface
 participant APISwapchain as APISwapchain
 
-User -> App : (Re-)open window
-App -> Window : (Re-)set the native window
-Window -> APISurface : (Re-)create the surface
-APISurface -> APISwapchain : (Re-)create the swapchain
+User -> OS : Leave app
+OS -> App : Window about to be destroyed
+App -> APISwapchain : Destroy swapchain
+App -> APISurface : Destroy surface
+App -> Window : Reset window pointer
+OS <-- App : Callback returns
+
+== Later ==
+
+User -> OS : Reopen app
+OS -> App : Window created
+App -> Window : Set window pointer
+App -> APISurface : Create surface
+App -> APISwapchain : Create swapchain
+
 @enduml
