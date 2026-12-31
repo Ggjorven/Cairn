@@ -2,7 +2,7 @@
 
 This file contains the rendered UML diagrams for the graphics section.
 
-> [!INFO]
+> [!NOTE]
 > This shows all the diagrams from the [`main`](https://github.com/Ggjorven/Cairn/tree/main) class even on other branches.
 
 ## Table of Contents
