@@ -22,44 +22,44 @@ include(cmake/Platform.cmake)
 # ----------------------------------------------------------------
 # Options
 # ----------------------------------------------------------------
-option(ENGINE_BUILD_TESTS "Build the test suites" ON)
+option(CAIRN_BUILD_TESTS "Build the test suites" ON)
 
-option(ENGINE_PROFILING "Enable Tracy profiling" ON)
-option(ENGINE_MEMORY_PROFILING "Enable Tracy memory profiling" ON)
+option(CAIRN_PROFILING "Enable Tracy profiling" OFF)
+option(CAIRN_MEMORY_PROFILING "Enable Tracy memory profiling" OFF)
 
-if(ENGINE_PROFILING)
-    if(ENGINE_MEMORY_PROFILING)
+if(CAIRN_PROFILING)
+    if(CAIRN_MEMORY_PROFILING)
         message(STATUS "Cairn: Enabling profiling (+ memory).")
     else()
         message(STATUS "Cairn: Enabling profiling.")
     endif()
 endif()
 
-set(ENGINE_API "Vulkan" CACHE STRING "Rendering API: Vulkan or Null")
-set_property(CACHE ENGINE_API PROPERTY STRINGS Vulkan Null)
+set(CAIRN_API "Vulkan" CACHE STRING "Rendering API: Vulkan or Null")
+set_property(CACHE CAIRN_API PROPERTY STRINGS Vulkan Null)
 
-if(NOT ENGINE_API STREQUAL "Vulkan" AND NOT ENGINE_API STREQUAL "Null")
-    message(FATAL_ERROR "Cairn: ENGINE_API must be Vulkan or Null (got '${ENGINE_API}').")
+if(NOT CAIRN_API STREQUAL "Vulkan" AND NOT CAIRN_API STREQUAL "Null")
+    message(FATAL_ERROR "Cairn: CAIRN_API must be Vulkan or Null (got '${CAIRN_API}').")
 endif()
 
-message(STATUS "Cairn: Selected API: ${ENGINE_API}.")
+message(STATUS "Cairn: Selected API: ${CAIRN_API}.")
 
 if(CAIRN_PLATFORM_LINUX)
-    set(ENGINE_LINUX_BACKEND "WAYLAND" CACHE STRING "Linux window system: WAYLAND or X11")
-    set_property(CACHE ENGINE_LINUX_BACKEND PROPERTY STRINGS WAYLAND X11)
+    set(CAIRN_LINUX_BACKEND "WAYLAND" CACHE STRING "Linux window system: WAYLAND or X11")
+    set_property(CACHE CAIRN_LINUX_BACKEND PROPERTY STRINGS WAYLAND X11)
 
-    if(NOT ENGINE_LINUX_BACKEND STREQUAL "WAYLAND" AND NOT ENGINE_LINUX_BACKEND STREQUAL "X11")
-        message(FATAL_ERROR "Cairn: ENGINE_LINUX_BACKEND must be WAYLAND or X11 (got '${ENGINE_LINUX_BACKEND}').")
+    if(NOT CAIRN_LINUX_BACKEND STREQUAL "WAYLAND" AND NOT CAIRN_LINUX_BACKEND STREQUAL "X11")
+        message(FATAL_ERROR "Cairn: CAIRN_LINUX_BACKEND must be WAYLAND or X11 (got '${CAIRN_LINUX_BACKEND}').")
     endif()
 
-    message(STATUS "Cairn: Selected linux backend: ${ENGINE_LINUX_BACKEND}.")
+    message(STATUS "Cairn: Selected linux backend: ${CAIRN_LINUX_BACKEND}.")
 endif()
 
-set(ENGINE_SANITIZER "none" CACHE STRING "Engine sanitizer: none | asan | tsan")
-set_property(CACHE ENGINE_SANITIZER PROPERTY STRINGS none asan tsan)
+set(CAIRN_SANITIZER "none" CACHE STRING "Engine sanitizer: none | asan | tsan")
+set_property(CACHE CAIRN_SANITIZER PROPERTY STRINGS none asan tsan)
 
-if(NOT ENGINE_SANITIZER STREQUAL "none" AND NOT ENGINE_SANITIZER STREQUAL "asan" AND NOT ENGINE_SANITIZER STREQUAL "tsan")
-    message(FATAL_ERROR "Cairn: ENGINE_SANITIZER must be none, asan or tsan (got '${ENGINE_SANITIZER}').")
+if(NOT CAIRN_SANITIZER STREQUAL "none" AND NOT CAIRN_SANITIZER STREQUAL "asan" AND NOT CAIRN_SANITIZER STREQUAL "tsan")
+    message(FATAL_ERROR "Cairn: CAIRN_SANITIZER must be none, asan or tsan (got '${CAIRN_SANITIZER}').")
 endif()
 
 # ----------------------------------------------------------------

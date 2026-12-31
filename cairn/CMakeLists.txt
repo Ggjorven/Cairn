@@ -41,18 +41,20 @@ if(CAIRN_PLATFORM_DESKTOP)
         src/cairn/window/platform/desktop/DesktopInput.cpp
     )
 
-    if(ENGINE_LINUX_BACKEND STREQUAL "WAYLAND")
-        target_compile_definitions(cairn PUBLIC
-            CAIRN_DISPLAY_WAYLAND
-        )
-    elseif(ENGINE_LINUX_BACKEND STREQUAL "X11")
-        target_compile_definitions(cairn PUBLIC
-            CAIRN_DISPLAY_X11
-        )
+    if(CAIRN_PLATFORM_LINUX)
+        if(CAIRN_LINUX_BACKEND STREQUAL "WAYLAND")
+            target_compile_definitions(cairn PUBLIC
+                CAIRN_DISPLAY_WAYLAND
+            )
+        elseif(CAIRN_LINUX_BACKEND STREQUAL "X11")
+            target_compile_definitions(cairn PUBLIC
+                CAIRN_DISPLAY_X11
+            )
+        endif()
     endif()
 endif()
 
-if(ENGINE_API STREQUAL "Vulkan")
+if(CAIRN_API STREQUAL "Vulkan")
     target_sources(cairn PRIVATE
         # Vulkan
         src/cairn/graphics/api/vulkan/VulkanInstance.cpp
@@ -70,7 +72,7 @@ if(ENGINE_API STREQUAL "Vulkan")
         VK_NO_PROTOTYPES
         CAIRN_API_VULKAN
     )
-elseif(ENGINE_API STREQUAL "Null")
+elseif(CAIRN_API STREQUAL "Null")
     target_sources(cairn PRIVATE
         # Null
     )
@@ -80,12 +82,12 @@ elseif(ENGINE_API STREQUAL "Null")
     )
 endif()
 
-if(ENGINE_PROFILING)
+if(CAIRN_PROFILING)
     target_compile_definitions(cairn PUBLIC CAIRN_PROFILING=1)
     target_link_libraries(cairn PUBLIC Tracy::TracyClient)
 endif()
 
-if(ENGINE_MEMORY_PROFILING)
+if(CAIRN_MEMORY_PROFILING)
     target_compile_definitions(cairn PUBLIC CAIRN_MEMORY_PROFILING=1)
 endif()
 
@@ -97,7 +99,7 @@ endif()
 # ----------------------------------------------------------------
 # Cairn tests
 # ----------------------------------------------------------------
-if(ENGINE_BUILD_TESTS)
+if(CAIRN_BUILD_TESTS)
     # Unit
     add_subdirectory(tests/unit)
 

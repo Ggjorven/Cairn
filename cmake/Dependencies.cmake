@@ -15,7 +15,7 @@ set(GLFW_INSTALL OFF CACHE BOOL "" FORCE)
 set(GLM_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 
 if(CAIRN_PLATFORM_LINUX)
-    if(ENGINE_LINUX_BACKEND STREQUAL "X11")
+    if(CAIRN_LINUX_BACKEND STREQUAL "X11")
 		set(GLFW_BUILD_WAYLAND OFF CACHE BOOL "" FORCE)
 		set(GLFW_BUILD_X11 ON CACHE BOOL "" FORCE)
     else()
@@ -54,7 +54,7 @@ make_glm_available_quietly()
 # ----------------------------------------------------------------
 # Catch2
 # ----------------------------------------------------------------
-if(ENGINE_BUILD_TESTS)
+if(CAIRN_BUILD_TESTS)
     include(CTest)
     FetchContent_Declare(Catch2
         GIT_REPOSITORY https://github.com/catchorg/Catch2.git
@@ -68,7 +68,7 @@ endif()
 # ----------------------------------------------------------------
 # Tracy
 # ----------------------------------------------------------------
-if(ENGINE_PROFILING)
+if(CAIRN_PROFILING)
     set(TRACY_ENABLE ON CACHE BOOL "" FORCE)
 
     FetchContent_Declare(tracy
@@ -88,7 +88,7 @@ endif()
 # ----------------------------------------------------------------
 # Vulkan
 # ----------------------------------------------------------------
-if(ENGINE_API STREQUAL "Vulkan")
+if(CAIRN_API STREQUAL "Vulkan")
 	find_package(Vulkan REQUIRED COMPONENTS shaderc_combined)
 
 	# The MacOS SDK's Vulkan framework uses @rpath in its install name. Add its

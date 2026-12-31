@@ -68,9 +68,9 @@ There are also 2 sanitizer presets to make sure there is no undefined behavior o
 
     The default Linux window system is Wayland. To build for X11 instead, configure with:
     ```sh
-    cmake --preset debug -G "Unix Makefiles" -DENGINE_LINUX_BACKEND=X11
+    cmake --preset debug -G "Unix Makefiles" -DCAIRN_LINUX_BACKEND=X11
     ```
-    To switch back, configure with `-DENGINE_LINUX_BACKEND=WAYLAND`. The selected backend determines which GLFW support is built.
+    To switch back, configure with `-DCAIRN_LINUX_BACKEND=WAYLAND`. The selected backend determines which GLFW support is built.
 
 2. Compile the engine, editor, and tests:
     ```sh
