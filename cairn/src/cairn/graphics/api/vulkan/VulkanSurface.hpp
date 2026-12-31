@@ -21,8 +21,11 @@ namespace cairn
     {
     public:
         explicit VulkanSurface(Window& window);
-        ~VulkanSurface() noexcept(false);
+        ~VulkanSurface() noexcept;
 
+        /*
+         * @brief Returns the extension name for the current platform's surface.
+         */
         [[nodiscard]] static std::string_view get_surface_name() noexcept;
 
     private:
