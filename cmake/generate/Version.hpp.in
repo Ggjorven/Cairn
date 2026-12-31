@@ -1,0 +1,19 @@
+#pragma once
+
+#include <cstdint>
+#include <string_view>
+
+namespace cairn::detail
+{
+
+	class Version
+	{
+	public:
+		inline static constexpr uint8_t Major = @PROJECT_VERSION_MAJOR@; // NOLINT
+		inline static constexpr uint8_t Minor = @PROJECT_VERSION_MINOR@; // NOLINT
+		inline static constexpr uint8_t Patch = @PROJECT_VERSION_PATCH@; // NOLINT
+
+		inline static constexpr std::string_view String = "@PROJECT_VERSION@"; // NOLINT
+	};
+
+}

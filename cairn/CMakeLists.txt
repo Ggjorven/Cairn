@@ -31,6 +31,14 @@ target_link_libraries(cairn
     engine_warnings
 )
 
+configure_file(
+    ${CMAKE_SOURCE_DIR}/cmake/generate/Version.hpp.in
+    ${CMAKE_CURRENT_BINARY_DIR}/generated/cairn/core/Version.hpp
+    @ONLY)
+
+target_include_directories(cairn PUBLIC
+    ${CMAKE_CURRENT_BINARY_DIR}/generated)
+
 if(CAIRN_PLATFORM_DESKTOP)
     target_sources(cairn PRIVATE
         # Platform
@@ -58,6 +66,7 @@ if(CAIRN_API STREQUAL "Vulkan")
     target_sources(cairn PRIVATE
         # Vulkan
         src/cairn/graphics/api/vulkan/VulkanInstance.cpp
+        src/cairn/graphics/api/vulkan/VulkanSurface.cpp
         src/cairn/graphics/api/vulkan/detail/Vulkan.cpp
     )
 
@@ -90,7 +99,6 @@ if(CAIRN_PROFILING)
         target_compile_definitions(cairn PUBLIC CAIRN_MEMORY_PROFILING=1)
     endif()
 endif()
-
 
 if(MSVC)
     # Public headers use __VA_OPT__, which requires MSVC's conforming preprocessor.
