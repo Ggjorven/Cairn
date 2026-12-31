@@ -41,6 +41,7 @@ Build instructions for this project can be found in the relevant BUILDING.md fil
 - [GLFW](https://github.com/glfw/glfw) - Multi-platform library for windowing and input.
 - [glm](https://github.com/g-truc/glm) - Mathematics library for graphics software.
 - [VMA](https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator) - Easy to integrate Vulkan memory allocation library.
+- [volk](https://github.com/zeux/volk) - Easy to integrate Vulkan memory allocation library.
 - [shaderc](https://github.com/google/shaderc) - A collection of tools, libraries and tests for shader compilation.
 - [tracy](https://github.com/wolfpld/tracy) - A real time, nanosecond resolution frame profiler.
 - [Catch2](https://github.com/catchorg/catch2) - A modern test framework for unit-tests.
