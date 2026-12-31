@@ -1,5 +1,7 @@
 add_executable(unit_tests
-    first.cpp
+    Events.cpp
+    Exceptions.cpp
+    Maths.cpp
 )
 
 target_link_libraries(unit_tests PRIVATE
