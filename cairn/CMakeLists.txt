@@ -21,6 +21,7 @@ target_compile_definitions(cairn PUBLIC
 
 target_link_libraries(cairn
     PUBLIC
+    engine_platform
     engine_sanitizers
     engine_buildtype
     glm::glm
@@ -30,7 +31,7 @@ target_link_libraries(cairn
     engine_warnings
 )
 
-if(ENGINE_PLATFORM STREQUAL "Desktop")
+if(CAIRN_PLATFORM_DESKTOP)
     target_sources(cairn PRIVATE
         # Platform
         src/cairn/platform/desktop/DesktopPlatform.cpp
@@ -38,10 +39,6 @@ if(ENGINE_PLATFORM STREQUAL "Desktop")
         # Window
         src/cairn/window/platform/desktop/DesktopWindow.cpp
         src/cairn/window/platform/desktop/DesktopInput.cpp
-    )
-
-    target_compile_definitions(cairn PUBLIC
-        CAIRN_PLATFORM_DESKTOP
     )
 
     if(ENGINE_LINUX_BACKEND STREQUAL "WAYLAND")

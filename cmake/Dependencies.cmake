@@ -14,7 +14,7 @@ set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
 set(GLFW_INSTALL OFF CACHE BOOL "" FORCE)
 set(GLM_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 
-if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+if(CAIRN_PLATFORM_LINUX)
     if(ENGINE_LINUX_BACKEND STREQUAL "X11")
 		set(GLFW_BUILD_WAYLAND OFF CACHE BOOL "" FORCE)
 		set(GLFW_BUILD_X11 ON CACHE BOOL "" FORCE)
@@ -93,7 +93,7 @@ if(ENGINE_API STREQUAL "Vulkan")
 
 	# The MacOS SDK's Vulkan framework uses @rpath in its install name. Add its
 	# parent directory so executables can run directly from the build tree.
-	if(APPLE AND DEFINED ENV{VULKAN_SDK} AND EXISTS "$ENV{VULKAN_SDK}/lib/vulkan.framework")
+	if(CAIRN_PLATFORM_APPLE AND DEFINED ENV{VULKAN_SDK} AND EXISTS "$ENV{VULKAN_SDK}/lib/vulkan.framework")
 		list(APPEND CMAKE_BUILD_RPATH "$ENV{VULKAN_SDK}/lib")
 	endif()
 

@@ -14,38 +14,6 @@
 #endif
 
 ////////////////////////////////////////////////////////////////////////////////////
-// Platform
-////////////////////////////////////////////////////////////////////////////////////
-#if (defined(_WIN32) || defined(_WIN64)) && (!defined(CAIRN_PLATFORM_WINDOWS) && !defined(CAIRN_PLATFORM_DESKTOP))
-    #define CAIRN_PLATFORM_WINDOWS 1 // NOLINT
-    #define CAIRN_PLATFORM_DESKTOP 1 // NOLINT
-#elif defined(__ANDROID__) && (!defined(CAIRN_PLATFORM_ANDROID) && !defined(CAIRN_PLATFORM_MOBILE))
-    #define CAIRN_PLATFORM_ANDROID 1 // NOLINT
-    #define CAIRN_PLATFORM_MOBILE 1  // NOLINT
-#elif defined(__APPLE__) && ((!defined(CAIRN_PLATFORM_MACOS) || defined(CAIRN_PLATFORM_IOS)) &&                                  \
-                                (!defined(CAIRN_PLATFORM_DESKTOP) || !defined(CAIRN_PLATFORM_MOBILE)))
-    #include <TargetConditionals.h>
-    #if TARGET_OS_IPHONE
-        #define CAIRN_PLATFORM_IOS 1    // NOLINT
-        #define CAIRN_PLATFORM_MOBILE 1 // NOLINT
-    #elif TARGET_OS_MAC
-        #define CAIRN_PLATFORM_MACOS 1   // NOLINT
-        #define CAIRN_PLATFORM_DESKTOP 1 // NOLINT
-    #endif
-#elif defined(__linux__) && (!defined(CAIRN_PLATFORM_LINUX) && !defined(CAIRN_PLATFORM_DESKTOP))
-    #define CAIRN_PLATFORM_LINUX 1   // NOLINT
-    #define CAIRN_PLATFORM_DESKTOP 1 // NOLINT
-#endif
-
-#if defined(__ANDROID__) || defined(__linux__) || defined(__APPLE__)
-    #define CAIRN_PLATFORM_POSIX 1 // NOLINT
-#endif
-
-#if defined(__APPLE__)
-    #define CAIRN_PLATFORM_APPLE 1 // NOLINT
-#endif
-
-////////////////////////////////////////////////////////////////////////////////////
 // Configuration
 ////////////////////////////////////////////////////////////////////////////////////
 #if !defined(CAIRN_CONFIG_DEBUG) && !defined(CAIRN_CONFIG_RELEASE)

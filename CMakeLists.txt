@@ -15,6 +15,11 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # ----------------------------------------------------------------
+# Variables
+# ----------------------------------------------------------------
+include(cmake/Platform.cmake)
+
+# ----------------------------------------------------------------
 # Options
 # ----------------------------------------------------------------
 option(ENGINE_BUILD_TESTS "Build the test suites" ON)
@@ -30,25 +35,16 @@ if(ENGINE_PROFILING)
     endif()
 endif()
 
-set(ENGINE_PLATFORM "Desktop" CACHE STRING "Output platform: Currently only Desktop")
-set_property(CACHE ENGINE_PLATFORM PROPERTY STRINGS Desktop)
-
-if(NOT ENGINE_PLATFORM STREQUAL "Desktop")
-    message(FATAL_ERROR "Cairn: ENGINE_PLATFORM must be Desktop (got '${ENGINE_PLATFORM}').")
-endif()
-
-message(STATUS "Cairn: Selected build platform: ${ENGINE_PLATFORM}.")
-
 set(ENGINE_API "Vulkan" CACHE STRING "Rendering API: Vulkan or Null")
 set_property(CACHE ENGINE_API PROPERTY STRINGS Vulkan Null)
 
 if(NOT ENGINE_API STREQUAL "Vulkan" AND NOT ENGINE_API STREQUAL "Null")
-    message(FATAL_ERROR "Cairn: ENGINE_API must be Vulkan or Null (got '${ENGINE_PLATFORM}').")
+    message(FATAL_ERROR "Cairn: ENGINE_API must be Vulkan or Null (got '${ENGINE_API}').")
 endif()
 
 message(STATUS "Cairn: Selected API: ${ENGINE_API}.")
 
-if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+if(CAIRN_PLATFORM_LINUX)
     set(ENGINE_LINUX_BACKEND "WAYLAND" CACHE STRING "Linux window system: WAYLAND or X11")
     set_property(CACHE ENGINE_LINUX_BACKEND PROPERTY STRINGS WAYLAND X11)
 
@@ -67,7 +63,7 @@ if(NOT ENGINE_SANITIZER STREQUAL "none" AND NOT ENGINE_SANITIZER STREQUAL "asan"
 endif()
 
 # ----------------------------------------------------------------
-# Includes
+# Interface includes
 # ----------------------------------------------------------------
 include(cmake/Sanitizers.cmake)     # defines engine_sanitizers
 include(cmake/Warnings.cmake)       # defines engine_warnings
