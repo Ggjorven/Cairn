@@ -1,7 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include "cairn/maths/Matrices.hpp"
-#include "cairn/maths/Vectors.hpp"
+#include <cairn/maths/Matrices.hpp>
+#include <cairn/maths/Vectors.hpp>
 
 TEST_CASE("Vectors preserve their components", "[Maths]")
 {

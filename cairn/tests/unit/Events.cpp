@@ -1,8 +1,8 @@
-#include <variant>
-
 #include <catch2/catch_test_macros.hpp>
 
-#include "cairn/window/Events.hpp"
+#include <cairn/window/Events.hpp>
+
+#include <variant>
 
 namespace
 {
