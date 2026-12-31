@@ -12,6 +12,8 @@
 namespace cairn
 {
 
+    class VulkanSurface;
+
     ////////////////////////////////////////////////////////////////////////////////////
     // DesktopWindowFlags
     ////////////////////////////////////////////////////////////////////////////////////
@@ -112,6 +114,7 @@ namespace cairn
         DesktopInput m_Input;
 
         friend class DesktopInput;
+        friend class VulkanSurface;
     };
 
 }

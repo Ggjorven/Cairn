@@ -5,6 +5,8 @@
 namespace cairn
 {
 
+    class VulkanSurface;
+
     ////////////////////////////////////////////////////////////////////////////////////
     // Exceptions
     ////////////////////////////////////////////////////////////////////////////////////
@@ -38,6 +40,8 @@ namespace cairn
 #ifdef CAIRN_CONFIG_DEBUG
         VkDebugUtilsMessengerEXT m_DebugMessenger = VK_NULL_HANDLE;
 #endif
+
+        friend class VulkanSurface;
     };
 
 }

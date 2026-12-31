@@ -9,6 +9,8 @@
 namespace cairn
 {
 
+    class VulkanInstance;
+
     ////////////////////////////////////////////////////////////////////////////////////
     // Exception
     ////////////////////////////////////////////////////////////////////////////////////
@@ -20,8 +22,11 @@ namespace cairn
     class VulkanSurface
     {
     public:
-        explicit VulkanSurface(Window& window);
+        explicit VulkanSurface(VulkanInstance& instance, Window& window);
         ~VulkanSurface() noexcept;
+
+        void release() noexcept;
+        void reattach(Window& window);
 
         /*
          * @brief Returns the extension name for the current platform's surface.
@@ -29,6 +34,7 @@ namespace cairn
         [[nodiscard]] static std::string_view get_surface_name() noexcept;
 
     private:
+        VulkanInstance& m_Instance;
         VkSurfaceKHR m_Surface = VK_NULL_HANDLE;
     };
 

@@ -270,6 +270,8 @@ namespace cairn
         CAIRN_VK_VERIFY(vkCreateInstance(&createInfo, nullptr, &m_Instance));
         volkLoadInstance(m_Instance);
 
+        CAIRN_LOG_TRACE(LogSystem::Graphics, "Successfully created vulkan instance...");
+
         // Create debug messenger
 #ifdef CAIRN_CONFIG_DEBUG
         if (std::ranges::contains(instanceExtensions, VK_EXT_DEBUG_UTILS_EXTENSION_NAME))

@@ -8,6 +8,7 @@
 #include <cairn/window/platform/desktop/DesktopWindow.hpp>
 
 #include <cairn/graphics/api/vulkan/VulkanInstance.hpp>
+#include <cairn/graphics/api/vulkan/VulkanSurface.hpp>
 
 using namespace cairn;
 
@@ -45,6 +46,7 @@ int main()
                     }));
 
         VulkanInstance instance;
+        VulkanSurface surface(instance, window);
 
         while (window.is_open())
         {
