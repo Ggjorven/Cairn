@@ -48,7 +48,7 @@ jobs:
         uses: jakoch/install-vulkan-sdk-action@v1.8.2
         with:
           vulkan_version: 1.4.370.0
-          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
+          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.volk,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.volk' || '' }}
           install_runtime: false
           cache: true
 
@@ -105,7 +105,7 @@ jobs:
         uses: jakoch/install-vulkan-sdk-action@v1.8.2
         with:
           vulkan_version: 1.4.370.0
-          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
+          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.volk,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.volk' || '' }}
           install_runtime: false
           cache: true
 
@@ -154,7 +154,7 @@ jobs:
         uses: jakoch/install-vulkan-sdk-action@v1.8.2
         with:
           vulkan_version: 1.4.370.0
-          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
+          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.volk,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.volk' || '' }}
           install_runtime: false
           cache: true
 
@@ -204,7 +204,7 @@ jobs:
         uses: jakoch/install-vulkan-sdk-action@v1.8.2
         with:
           vulkan_version: 1.4.370.0
-          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
+          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.volk,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.volk' || '' }}
           install_runtime: false
           cache: true
 
@@ -244,7 +244,7 @@ jobs:
         uses: jakoch/install-vulkan-sdk-action@v1.8.2
         with:
           vulkan_version: 1.4.370.0
-          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
+          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.volk,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.volk' || '' }}
           install_runtime: false
           cache: true
 
@@ -278,7 +278,7 @@ jobs:
         uses: jakoch/install-vulkan-sdk-action@v1.8.2
         with:
           vulkan_version: 1.4.370.0
-          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
+          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.volk,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.volk' || '' }}
           install_runtime: false
           cache: true
 
@@ -313,7 +313,7 @@ jobs:
         uses: jakoch/install-vulkan-sdk-action@v1.8.2
         with:
           vulkan_version: 1.4.370.0
-          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma' || '' }}
+          optional_components: ${{ runner.os == 'Windows' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.volk,com.lunarg.vulkan.debug' || runner.os == 'macOS' && 'com.lunarg.vulkan.vma,com.lunarg.vulkan.volk' || '' }}
           install_runtime: false
           cache: true
 
