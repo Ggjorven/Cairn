@@ -209,7 +209,7 @@ jobs:
           cache: true
 
       - name: Configure
-        run: cmake --preset ${{ matrix.preset }} -G Ninja- -DCAIRN_PROFILING=ON -DCAIRN_MEMORY_PROFILING=ON
+        run: cmake --preset ${{ matrix.preset }} -G Ninja -DCAIRN_PROFILING=ON -DCAIRN_MEMORY_PROFILING=ON
 
       - name: Build
         run: cmake --build --preset ${{ matrix.preset }} --parallel
