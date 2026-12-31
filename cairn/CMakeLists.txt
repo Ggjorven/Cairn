@@ -85,11 +85,12 @@ endif()
 if(CAIRN_PROFILING)
     target_compile_definitions(cairn PUBLIC CAIRN_PROFILING=1)
     target_link_libraries(cairn PUBLIC Tracy::TracyClient)
+
+    if(CAIRN_MEMORY_PROFILING)
+        target_compile_definitions(cairn PUBLIC CAIRN_MEMORY_PROFILING=1)
+    endif()
 endif()
 
-if(CAIRN_MEMORY_PROFILING)
-    target_compile_definitions(cairn PUBLIC CAIRN_MEMORY_PROFILING=1)
-endif()
 
 if(MSVC)
     # Public headers use __VA_OPT__, which requires MSVC's conforming preprocessor.
