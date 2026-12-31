@@ -210,6 +210,8 @@ namespace cairn
     {
         if (m_Window != nullptr)
         {
+            CAIRN_LOG_INFO(LogSystem::Graphics, "Destroying window...");
+
             glfwDestroyWindow(static_cast<GLFWwindow*>(m_Window));
             m_Window = nullptr;
         }
@@ -222,6 +224,8 @@ namespace cairn
 
     void DesktopWindow::force_close() noexcept
     {
+        CAIRN_LOG_INFO(LogSystem::Graphics, "Force-closing window...");
+
         close();
         glfwDestroyWindow(static_cast<GLFWwindow*>(m_Window));
         m_Window = nullptr;
