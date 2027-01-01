@@ -130,12 +130,15 @@ namespace cairn
     class name : public ::cairn::Exception /* NOLINT */                                                                          \
     {                                                                                                                            \
     public:                                                                                                                      \
-        using ::cairn::Exception::Exception;                                                                                     \
-                                                                                                                                 \
-    public:                                                                                                                      \
         template<typename... TArgs>                                                                                              \
         explicit name(std::source_location location, std::format_string<TArgs...> fmt, TArgs&&... args)                          \
             : Exception(std::format(fmt, std::forward<TArgs>(args)...), std::type_index(typeid(name)), location)                 \
+        {                                                                                                                        \
+        }                                                                                                                        \
+                                                                                                                                 \
+    protected:                                                                                                                   \
+        name(const std::string& message, std::type_index type, std::source_location location)                                    \
+            : ::cairn::Exception(message, type, location)                                                                        \
         {                                                                                                                        \
         }                                                                                                                        \
     }
@@ -144,12 +147,15 @@ namespace cairn
     class name : public base               /* NOLINT */                                                                          \
     {                                                                                                                            \
     public:                                                                                                                      \
-        using base::base;                                                                                                        \
-                                                                                                                                 \
-    public:                                                                                                                      \
         template<typename... TArgs>                                                                                              \
         explicit name(std::source_location location, std::format_string<TArgs...> fmt, TArgs&&... args)                          \
             : base(std::format(fmt, std::forward<TArgs>(args)...), std::type_index(typeid(name)), location)                      \
+        {                                                                                                                        \
+        }                                                                                                                        \
+                                                                                                                                 \
+    protected:                                                                                                                   \
+        name(const std::string& message, std::type_index type, std::source_location location)                                    \
+            : base(message, type, location)                                                                                      \
         {                                                                                                                        \
         }                                                                                                                        \
     }

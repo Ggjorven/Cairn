@@ -9,6 +9,8 @@ namespace
 {
     CAIRN_EXCEPTION(TestException);
     CAIRN_EXCEPTION(OtherException);
+    CAIRN_DERIVE_EXCEPTION(DerivedException, TestException);
+    CAIRN_DERIVE_EXCEPTION(NestedException, DerivedException);
 }
 
 TEST_CASE("Exception formats its message", "[Exceptions]")
@@ -27,6 +29,19 @@ TEST_CASE("Exception supplies a message when it is empty", "[Exceptions]")
 
     CHECK(exception.flat_error() == cairn::Exception::s_EmptyMessage);
     CHECK(exception.error_sentence() == "Developer left error message empty.");
+}
+
+TEST_CASE("Derived exceptions preserve their most-derived type", "[Exceptions]")
+{
+    NestedException exception(std::source_location::current(), "Missing item {}", 42);
+    cairn::ExceptionHandler<cairn::Exception> handler(exception);
+    bool called = false;
+
+    CHECK(exception.flat_error() == "missing item 42");
+    CHECK(exception.static_type() == std::type_index(typeid(NestedException)));
+    CHECK_FALSE(handler.handle<DerivedException>([](DerivedException&) { return true; }));
+    CHECK(handler.handle<NestedException>([&called](NestedException&) { called = true; return true; }));
+    CHECK(called);
 }
 
 TEST_CASE("ExceptionHandler dispatches only the matching type", "[Exceptions]")
