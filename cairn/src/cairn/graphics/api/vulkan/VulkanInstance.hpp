@@ -1,5 +1,7 @@
 #pragma once
 
+#include "cairn/graphics/APIInstance.hpp"
+
 #include "cairn/graphics/api/vulkan/detail/Vulkan.hpp"
 
 namespace cairn
@@ -16,7 +18,7 @@ namespace cairn
     ////////////////////////////////////////////////////////////////////////////////////
     // VulkanInstance
     ////////////////////////////////////////////////////////////////////////////////////
-    class VulkanInstance
+    class VulkanInstance : public APIInstance
     {
     public:
         /*
@@ -25,7 +27,7 @@ namespace cairn
          * not found.
          * @throws VulkanExtensionNotFoundException When a required vulkan extension cannot be found.
          */
-        explicit VulkanInstance();
+        explicit VulkanInstance(APIInstanceMode mode = APIInstanceMode::Windowed);
         /*
          * @throws VulkanException When a vulkan expression return anything but VK_SUCCESS.
          * */
@@ -36,6 +38,8 @@ namespace cairn
         void create_instance();
 
     private:
+        APIInstanceMode m_Mode;
+
         VkInstance m_Instance = VK_NULL_HANDLE;
 #ifdef CAIRN_CONFIG_DEBUG
         VkDebugUtilsMessengerEXT m_DebugMessenger = VK_NULL_HANDLE;

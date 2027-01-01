@@ -57,7 +57,7 @@ namespace
         return false;
     }
 
-    std::vector<const char*> get_instance_extensions()
+    std::vector<const char*> get_instance_extensions(cairn::APIInstanceMode mode)
     {
         // Fetch all available extensions
         uint32_t extensionCount = 0;
@@ -85,8 +85,23 @@ namespace
         };
 
         // Add all extensions
-        addIfExists(VK_KHR_SURFACE_EXTENSION_NAME, true);
-        addIfExists(cairn::VulkanSurface::get_surface_name().data(), true);
+        if (mode == cairn::APIInstanceMode::Windowed || mode == cairn::APIInstanceMode::Headless)
+        {
+            addIfExists(VK_KHR_SURFACE_EXTENSION_NAME, true);
+
+            switch (mode)
+            {
+            case cairn::APIInstanceMode::Windowed:
+                addIfExists(cairn::VulkanSurface::get_platform_surface_name().data(), true);
+                break;
+            case cairn::APIInstanceMode::Headless:
+                addIfExists(VK_EXT_HEADLESS_SURFACE_EXTENSION_NAME, true);
+                break;
+
+            default:
+                break;
+            }
+        }
 
 #ifdef CAIRN_CONFIG_DEBUG
         addIfExists(VK_EXT_DEBUG_UTILS_EXTENSION_NAME, false);
@@ -149,7 +164,8 @@ namespace cairn
     ////////////////////////////////////////////////////////////////////////////////////
     // VulkanInstance
     ////////////////////////////////////////////////////////////////////////////////////
-    VulkanInstance::VulkanInstance()
+    VulkanInstance::VulkanInstance(APIInstanceMode mode)
+        : m_Mode(mode)
     {
         load_vulkan();
         create_instance();
@@ -202,7 +218,7 @@ namespace cairn
         appInfo.apiVersion = VK_MAKE_API_VERSION(0, 1, 3, 0); // Maximum API version the app uses
 
         // Instance info
-        std::vector<const char*> instanceExtensions = get_instance_extensions();
+        std::vector<const char*> instanceExtensions = get_instance_extensions(m_Mode);
         std::vector<const char*> instanceLayers = get_instance_layers();
 
         VkInstanceCreateInfo createInfo = {};
