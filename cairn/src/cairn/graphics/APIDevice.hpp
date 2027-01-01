@@ -1,7 +1,14 @@
 #pragma once
 
+#include "cairn/graphics/APIException.hpp"
+
 namespace cairn
 {
+
+    ////////////////////////////////////////////////////////////////////////////////////
+    // Exceptions
+    ////////////////////////////////////////////////////////////////////////////////////
+    CAIRN_DERIVE_EXCEPTION(APIDeviceFeatureUnavailableException, APIException);
 
     ////////////////////////////////////////////////////////////////////////////////////
     // APIDevice
@@ -10,7 +17,7 @@ namespace cairn
     {
     public:
         explicit APIDevice() noexcept = default;
-        ~APIDevice() noexcept = default;
+        virtual ~APIDevice() noexcept = default;
     };
 
 }

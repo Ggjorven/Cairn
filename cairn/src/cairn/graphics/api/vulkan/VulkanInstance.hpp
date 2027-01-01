@@ -19,7 +19,7 @@ namespace cairn
          * @throws APIOperationFailed When a vulkan expression returns anything but VK_SUCCESS.
          * @throws APIVersionUnsupportedException When the found vulkan version is below 1.1.
          * not found.
-         * @throws APIFeatureUnavailableException When a required vulkan extension cannot be found.
+         * @throws APIInstanceFeatureUnavailableException When a required vulkan extension cannot be found.
          */
         explicit VulkanInstance(APIInstanceMode mode = APIInstanceMode::Windowed);
         ~VulkanInstance() noexcept override;

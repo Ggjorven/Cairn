@@ -11,7 +11,7 @@ namespace cairn
     // Exceptions
     ////////////////////////////////////////////////////////////////////////////////////
     CAIRN_DERIVE_EXCEPTION(APIVersionUnsupportedException, APIException);
-    CAIRN_DERIVE_EXCEPTION(APIFeatureUnavailableException, APIException);
+    CAIRN_DERIVE_EXCEPTION(APIInstanceFeatureUnavailableException, APIException);
 
     ////////////////////////////////////////////////////////////////////////////////////
     // APIInstanceMode

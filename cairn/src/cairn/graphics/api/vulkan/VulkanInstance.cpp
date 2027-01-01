@@ -74,7 +74,7 @@ namespace
             {
                 if (required)
                 {
-                    throw cairn::APIFeatureUnavailableException(
+                    throw cairn::APIInstanceFeatureUnavailableException(
                         std::source_location::current(), "unable to find instance extension: {0}", extension);
                 }
 
