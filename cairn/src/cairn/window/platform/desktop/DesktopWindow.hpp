@@ -56,13 +56,13 @@ namespace cairn
 
     public:
         // clang-format off
-        DesktopWindowSpecification& set_title(const std::string& title) { Title = title; return *this; }
-        DesktopWindowSpecification& set_width(uint32_t width) { Width = width; return *this; }
-        DesktopWindowSpecification& set_height(uint32_t height) { Height = height; return *this; }
-        DesktopWindowSpecification& set_size(uint32_t width, uint32_t height) { Width = width; Height = height; return *this; }
-        DesktopWindowSpecification& set_flags(DesktopWindowFlags flags) { Flags = flags; return *this; }
-        DesktopWindowSpecification& add_flags(DesktopWindowFlags flags) { Flags |= flags; return *this; }
-        DesktopWindowSpecification& set_event_callback(EventCallbackFn callback) { EventCallback = std::move(callback); return *this; }
+        DesktopWindowSpecification& set_title(const std::string& title) noexcept { Title = title; return *this; }
+        DesktopWindowSpecification& set_width(uint32_t width) noexcept { Width = width; return *this; }
+        DesktopWindowSpecification& set_height(uint32_t height) noexcept { Height = height; return *this; }
+        DesktopWindowSpecification& set_size(uint32_t width, uint32_t height) noexcept { Width = width; Height = height; return *this; }
+        DesktopWindowSpecification& set_flags(DesktopWindowFlags flags) noexcept { Flags = flags; return *this; }
+        DesktopWindowSpecification& add_flags(DesktopWindowFlags flags) noexcept { Flags |= flags; return *this; }
+        DesktopWindowSpecification& set_event_callback(EventCallbackFn callback) noexcept { EventCallback = std::move(callback); return *this; }
         // clang-format on
     };
 

@@ -8,6 +8,7 @@ namespace cairn
 {
 
     class VulkanSurface;
+    class VulkanDevice;
 
     ////////////////////////////////////////////////////////////////////////////////////
     // VulkanInstance
@@ -37,6 +38,7 @@ namespace cairn
 #endif
 
         friend class VulkanSurface;
+        friend class VulkanDevice;
     };
 
 }
