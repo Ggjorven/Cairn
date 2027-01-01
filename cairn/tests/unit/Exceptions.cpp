@@ -40,7 +40,12 @@ TEST_CASE("Derived exceptions preserve their most-derived type", "[Exceptions]")
     CHECK(exception.flat_error() == "missing item 42");
     CHECK(exception.static_type() == std::type_index(typeid(NestedException)));
     CHECK_FALSE(handler.handle<DerivedException>([](DerivedException&) { return true; }));
-    CHECK(handler.handle<NestedException>([&called](NestedException&) { called = true; return true; }));
+    CHECK(handler.handle<NestedException>(
+        [&called](NestedException&)
+        {
+            called = true;
+            return true;
+        }));
     CHECK(called);
 }
 
