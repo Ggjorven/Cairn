@@ -74,7 +74,7 @@ namespace
             {
                 if (required)
                 {
-                    throw cairn::VulkanExtensionNotFoundException(
+                    throw cairn::APIFeatureUnavailableException(
                         std::source_location::current(), "unable to find instance extension: {0}", extension);
                 }
 
@@ -196,8 +196,8 @@ namespace cairn
         auto apiVersion = volkGetInstanceVersion();
         if (apiVersion < VK_API_VERSION_1_1)
         {
-            throw VulkanVersionOutdatedException(
-                std::source_location::current(), "found vulkan loader is below the minimum of 1.1");
+            throw APIVersionUnsupportedException(
+                std::source_location::current(), "loaded vulkan loader below the minimum version of 1.1");
         }
 
         CAIRN_LOG_TRACE(LogSystem::Graphics, "Loaded vulkan version: {0}.{1}.{2}", VK_VERSION_MAJOR(apiVersion),

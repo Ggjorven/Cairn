@@ -91,17 +91,19 @@ namespace cairn
     ////////////////////////////////////////////////////////////////////////////////////
     // ExceptionHandler
     ////////////////////////////////////////////////////////////////////////////////////
+    template<typename TBaseException = Exception>
+        requires(std::is_base_of_v<Exception, TBaseException>)
     class ExceptionHandler
     {
     public:
-        explicit ExceptionHandler(Exception& exception)
+        explicit ExceptionHandler(TBaseException& exception)
             : m_Exception(exception)
         {
         }
 
         template<typename TException, typename F>
         bool handle(const F& func)
-            requires(std::is_base_of_v<Exception, TException> &&
+            requires(std::is_base_of_v<TBaseException, TException> &&
                      std::is_same_v<std::invoke_result_t<F, std::remove_cvref_t<TException>&>, bool>)
         {
             using TClean = std::remove_cvref_t<TException>;
@@ -116,7 +118,7 @@ namespace cairn
         }
 
     private:
-        Exception& m_Exception;
+        TBaseException& m_Exception;
     };
 
 }
@@ -124,7 +126,6 @@ namespace cairn
 ////////////////////////////////////////////////////////////////////////////////////
 // Macros
 ////////////////////////////////////////////////////////////////////////////////////
-// NOLINT
 #define CAIRN_EXCEPTION(name)              /* NOLINT */                                                                          \
     class name : public ::cairn::Exception /* NOLINT */                                                                          \
     {                                                                                                                            \
@@ -135,6 +136,20 @@ namespace cairn
         template<typename... TArgs>                                                                                              \
         explicit name(std::source_location location, std::format_string<TArgs...> fmt, TArgs&&... args)                          \
             : Exception(std::format(fmt, std::forward<TArgs>(args)...), std::type_index(typeid(name)), location)                 \
+        {                                                                                                                        \
+        }                                                                                                                        \
+    }
+
+#define CAIRN_DERIVE_EXCEPTION(name, base) /* NOLINT */                                                                          \
+    class name : public base               /* NOLINT */                                                                          \
+    {                                                                                                                            \
+    public:                                                                                                                      \
+        using base::base;                                                                                                        \
+                                                                                                                                 \
+    public:                                                                                                                      \
+        template<typename... TArgs>                                                                                              \
+        explicit name(std::source_location location, std::format_string<TArgs...> fmt, TArgs&&... args)                          \
+            : base(std::format(fmt, std::forward<TArgs>(args)...), std::type_index(typeid(name)), location)                      \
         {                                                                                                                        \
         }                                                                                                                        \
     }

@@ -32,7 +32,7 @@ TEST_CASE("Exception supplies a message when it is empty", "[Exceptions]")
 TEST_CASE("ExceptionHandler dispatches only the matching type", "[Exceptions]")
 {
     TestException exception(std::source_location::current(), "Error");
-    cairn::ExceptionHandler handler(exception);
+    cairn::ExceptionHandler<cairn::Exception> handler(exception);
     bool called = false;
 
     CHECK_FALSE(handler.handle<OtherException>(

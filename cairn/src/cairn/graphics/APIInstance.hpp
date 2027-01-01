@@ -1,9 +1,17 @@
 #pragma once
 
+#include "cairn/graphics/APIException.hpp"
+
 #include <cstdint>
 
 namespace cairn
 {
+
+    ////////////////////////////////////////////////////////////////////////////////////
+    // Exceptions
+    ////////////////////////////////////////////////////////////////////////////////////
+    CAIRN_DERIVE_EXCEPTION(APIVersionUnsupportedException, APIException);
+    CAIRN_DERIVE_EXCEPTION(APIFeatureUnavailableException, APIException);
 
     ////////////////////////////////////////////////////////////////////////////////////
     // APIInstanceMode
@@ -31,7 +39,7 @@ namespace cairn
     {
     public:
         explicit APIInstance() noexcept = default;
-        ~APIInstance() noexcept = default;
+        virtual ~APIInstance() noexcept = default;
     };
 
 }

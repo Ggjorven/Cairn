@@ -10,28 +10,19 @@ namespace cairn
     class VulkanSurface;
 
     ////////////////////////////////////////////////////////////////////////////////////
-    // Exceptions
-    ////////////////////////////////////////////////////////////////////////////////////
-    CAIRN_EXCEPTION(VulkanVersionOutdatedException);
-    CAIRN_EXCEPTION(VulkanExtensionNotFoundException);
-
-    ////////////////////////////////////////////////////////////////////////////////////
     // VulkanInstance
     ////////////////////////////////////////////////////////////////////////////////////
     class VulkanInstance : public APIInstance
     {
     public:
         /*
-         * @throws VulkanException When a vulkan expression return anything but VK_SUCCESS.
-         * @throws VulkanVersionOutdatedException When the found vulkan version is below 1.1.
+         * @throws APIOperationFailed When a vulkan expression returns anything but VK_SUCCESS.
+         * @throws APIVersionUnsupportedException When the found vulkan version is below 1.1.
          * not found.
-         * @throws VulkanExtensionNotFoundException When a required vulkan extension cannot be found.
+         * @throws APIFeatureUnavailableException When a required vulkan extension cannot be found.
          */
         explicit VulkanInstance(APIInstanceMode mode = APIInstanceMode::Windowed);
-        /*
-         * @throws VulkanException When a vulkan expression return anything but VK_SUCCESS.
-         * */
-        ~VulkanInstance() noexcept;
+        ~VulkanInstance() noexcept override;
 
     private:
         static void load_vulkan();

@@ -20,7 +20,7 @@ namespace cairn
     VulkanSurface::VulkanSurface(VulkanInstance& instance)
         : m_Instance(instance)
     {
-        CAIRN_VERIFY(m_Instance.m_Mode == APIInstanceMode::Headless, VulkanInstanceAndSurfaceIncompatibleException,
+        CAIRN_VERIFY(m_Instance.m_Mode == APIInstanceMode::Headless, APISurfaceIncompatibleException,
             "creating surface without a window even though the instance was not created with the headless mode");
 
         create_surface(nullptr);
@@ -29,7 +29,7 @@ namespace cairn
     VulkanSurface::VulkanSurface(VulkanInstance& instance, Window& window)
         : m_Instance(instance)
     {
-        CAIRN_VERIFY(m_Instance.m_Mode == APIInstanceMode::Windowed, VulkanInstanceAndSurfaceIncompatibleException,
+        CAIRN_VERIFY(m_Instance.m_Mode == APIInstanceMode::Windowed, APISurfaceIncompatibleException,
             "creating surface with a window even though the instance was not created with the windowed mode");
 
         reattach(window);
@@ -53,7 +53,7 @@ namespace cairn
 
     void VulkanSurface::reattach(Window& window)
     {
-        CAIRN_VERIFY(m_Instance.m_Mode == APIInstanceMode::Windowed, VulkanInstanceAndSurfaceIncompatibleException,
+        CAIRN_VERIFY(m_Instance.m_Mode == APIInstanceMode::Windowed, APISurfaceIncompatibleException,
             "reattaching to surface with a window even though the instance was not created with the windowed mode");
 
 #ifdef CAIRN_PLATFORM_DESKTOP

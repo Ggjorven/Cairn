@@ -4,17 +4,7 @@
 #include <vulkan/vk_enum_string_helper.h>
 #include <vk_mem_alloc.h>
 
-#include "cairn/core/Exception.hpp"
-
-namespace cairn
-{
-
-    ////////////////////////////////////////////////////////////////////////////////////
-    // Exception
-    ////////////////////////////////////////////////////////////////////////////////////
-    CAIRN_EXCEPTION(VulkanException);
-
-}
+#include "cairn/graphics/APIException.hpp"
 
 ////////////////////////////////////////////////////////////////////////////////////
 // Helper macro
@@ -24,8 +14,8 @@ namespace cairn
         VkResult verify##num = expr;                                                                                             \
         if (verify##num != VK_SUCCESS)                                                                                           \
         {                                                                                                                        \
-            throw ::cairn::VulkanException(std::source_location::current(), "vulkan failed with error {0}.\n  expression: {1}.", \
-                string_VkResult(verify##num), str);                                                                              \
+            throw ::cairn::APIOperationFailedException(std::source_location::current(),                                          \
+                "vulkan failed with error {0}.\n  expression: {1}.", string_VkResult(verify##num), str);                         \
         }
     #define CAIRN_VK_VERIFY_IMPL(expr, str, num) CAIRN_VK_VERIFY_IMPL2(expr, str, num) // NOLINT
 
