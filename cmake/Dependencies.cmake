@@ -27,7 +27,8 @@ endif()
 FetchContent_Declare(glfw
     GIT_REPOSITORY https://github.com/glfw/glfw.git
     GIT_TAG 3.5.1
-    GIT_SHALLOW TRUE)
+    GIT_SHALLOW TRUE
+	SYSTEM)
 
 function(make_glfw_available_quietly)
 	set(CMAKE_MESSAGE_LOG_LEVEL WARNING)
@@ -42,7 +43,8 @@ make_glfw_available_quietly()
 FetchContent_Declare(glm
 	GIT_REPOSITORY https://github.com/g-truc/glm.git
 	GIT_TAG 1.0.3
-	GIT_SHALLOW TRUE)
+	GIT_SHALLOW TRUE
+	SYSTEM)
 
 function(make_glm_available_quietly)
 	set(CMAKE_MESSAGE_LOG_LEVEL WARNING)
@@ -59,7 +61,8 @@ if(CAIRN_BUILD_TESTS)
     FetchContent_Declare(Catch2
         GIT_REPOSITORY https://github.com/catchorg/Catch2.git
         GIT_TAG v3.16.1
-        GIT_SHALLOW TRUE)
+        GIT_SHALLOW TRUE
+		SYSTEM)
     FetchContent_MakeAvailable(Catch2)
     list(APPEND CMAKE_MODULE_PATH "${catch2_SOURCE_DIR}/extras")
     include(Catch)
@@ -75,7 +78,8 @@ if(CAIRN_PROFILING)
         GIT_REPOSITORY https://github.com/wolfpld/tracy.git
         GIT_TAG v0.15.1
         GIT_SUBMODULES ""
-        GIT_SHALLOW TRUE)
+        GIT_SHALLOW TRUE
+		SYSTEM)
 
 	function(make_tracy_available_quietly)
 		set(CMAKE_MESSAGE_LOG_LEVEL WARNING)
