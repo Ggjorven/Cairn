@@ -47,7 +47,11 @@ namespace cairn
         /*
          * @brief Returns the extension name for the current platform's surface.
          */
-        [[nodiscard]] static std::string_view get_platform_surface_name() noexcept;
+        [[nodiscard]] static std::string_view get_platform_surface_name(bool headless = false) noexcept;
+
+        // clang-format off
+        VkSurfaceKHR get_vk_surface() const noexcept { return m_Surface; }
+        // clang-format on
 
     private:
         // NOTE: nullptr means headless

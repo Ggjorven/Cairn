@@ -23,6 +23,11 @@ namespace cairn
         explicit VulkanDevice(VulkanInstance& instance, VulkanSurface& surface);
         ~VulkanDevice() noexcept override;
 
+        // clang-format off
+        VkPhysicalDevice get_vk_physical_device() const noexcept { return m_PhysicalDevice; }
+        VkDevice get_vk_logical_device() const noexcept { return m_LogicalDevice; }
+        // clang-format on
+
     private:
         VkPhysicalDevice m_PhysicalDevice = VK_NULL_HANDLE;
         VkDevice m_LogicalDevice = VK_NULL_HANDLE;

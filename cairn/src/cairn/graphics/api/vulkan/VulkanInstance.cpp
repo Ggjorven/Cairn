@@ -88,19 +88,7 @@ namespace
         if (mode == cairn::APIInstanceMode::Windowed || mode == cairn::APIInstanceMode::Headless)
         {
             addIfExists(VK_KHR_SURFACE_EXTENSION_NAME, true);
-
-            switch (mode)
-            {
-            case cairn::APIInstanceMode::Windowed:
-                addIfExists(cairn::VulkanSurface::get_platform_surface_name().data(), true);
-                break;
-            case cairn::APIInstanceMode::Headless:
-                addIfExists(VK_EXT_HEADLESS_SURFACE_EXTENSION_NAME, true);
-                break;
-
-            default:
-                break;
-            }
+            addIfExists(cairn::VulkanSurface::get_platform_surface_name(mode == cairn::APIInstanceMode::Headless).data(), true);
         }
 
 #ifdef CAIRN_CONFIG_DEBUG
@@ -233,29 +221,29 @@ namespace cairn
         createInfo.ppEnabledLayerNames = (instanceLayers.empty() ? nullptr : instanceLayers.data());
 
         // Validation settings
-        constexpr static uint32_t s_TrueValue = 1U;
-        constexpr static uint32_t s_MessageLimit = 3U;
-        constexpr static auto s_ValidationSettings = std::to_array<VkLayerSettingEXT>({
+        uint32_t trueValue = 1U;
+        uint32_t messageLimit = 3U;
+        auto validationSettings = std::to_array<VkLayerSettingEXT>({
             // NOTE: Only the values that are not on by default have been set here
             // see: https://vulkan.lunarg.com/doc/view/latest/windows/khronos_validation_layer.html
-            {"VK_LAYER_KHRONOS_validation", "validate_sync", VK_LAYER_SETTING_TYPE_BOOL32_EXT, 1, &s_TrueValue},
-            {"VK_LAYER_KHRONOS_validation", "validate_best_practices", VK_LAYER_SETTING_TYPE_BOOL32_EXT, 1, &s_TrueValue},
-            {"VK_LAYER_KHRONOS_validation", "validate_best_practices_arm", VK_LAYER_SETTING_TYPE_BOOL32_EXT, 1, &s_TrueValue},
-            {"VK_LAYER_KHRONOS_validation", "validate_best_practices_amd", VK_LAYER_SETTING_TYPE_BOOL32_EXT, 1, &s_TrueValue},
+            {"VK_LAYER_KHRONOS_validation", "validate_sync", VK_LAYER_SETTING_TYPE_BOOL32_EXT, 1, &trueValue},
+            {"VK_LAYER_KHRONOS_validation", "validate_best_practices", VK_LAYER_SETTING_TYPE_BOOL32_EXT, 1, &trueValue},
+            {"VK_LAYER_KHRONOS_validation", "validate_best_practices_arm", VK_LAYER_SETTING_TYPE_BOOL32_EXT, 1, &trueValue},
+            {"VK_LAYER_KHRONOS_validation", "validate_best_practices_amd", VK_LAYER_SETTING_TYPE_BOOL32_EXT, 1, &trueValue},
 #ifndef CAIRN_PLATFORM_APPLE
-            {"VK_LAYER_KHRONOS_validation", "validate_best_practices_nvidia", VK_LAYER_SETTING_TYPE_BOOL32_EXT, 1, &s_TrueValue},
+            {"VK_LAYER_KHRONOS_validation", "validate_best_practices_nvidia", VK_LAYER_SETTING_TYPE_BOOL32_EXT, 1, &trueValue},
 #endif
 #ifndef CAIRN_PLATFORM_MOBILE
-            {"VK_LAYER_KHRONOS_validation", "gpuav_enable", VK_LAYER_SETTING_TYPE_BOOL32_EXT, 1, &s_TrueValue},
-            {"VK_LAYER_KHRONOS_validation", "gpuav_shader_instrumentation", VK_LAYER_SETTING_TYPE_BOOL32_EXT, 1, &s_TrueValue},
+            {"VK_LAYER_KHRONOS_validation", "gpuav_enable", VK_LAYER_SETTING_TYPE_BOOL32_EXT, 1, &trueValue},
+            {"VK_LAYER_KHRONOS_validation", "gpuav_shader_instrumentation", VK_LAYER_SETTING_TYPE_BOOL32_EXT, 1, &trueValue},
 #endif
-            {"VK_LAYER_KHRONOS_validation", "duplicate_message_limit", VK_LAYER_SETTING_TYPE_UINT32_EXT, 1, &s_MessageLimit},
+            {"VK_LAYER_KHRONOS_validation", "duplicate_message_limit", VK_LAYER_SETTING_TYPE_UINT32_EXT, 1, &messageLimit},
         });
 
         VkLayerSettingsCreateInfoEXT layerSettings = {};
         layerSettings.sType = VK_STRUCTURE_TYPE_LAYER_SETTINGS_CREATE_INFO_EXT;
-        layerSettings.settingCount = static_cast<uint32_t>(s_ValidationSettings.size());
-        layerSettings.pSettings = s_ValidationSettings.data();
+        layerSettings.settingCount = static_cast<uint32_t>(validationSettings.size());
+        layerSettings.pSettings = validationSettings.data();
 
         VkDebugUtilsMessengerCreateInfoEXT debugCreateInfo = {};
         debugCreateInfo.sType = VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT;

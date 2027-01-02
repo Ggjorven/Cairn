@@ -7,9 +7,6 @@
 namespace cairn
 {
 
-    class VulkanSurface;
-    class VulkanDevice;
-
     ////////////////////////////////////////////////////////////////////////////////////
     // VulkanInstance
     ////////////////////////////////////////////////////////////////////////////////////
@@ -25,6 +22,15 @@ namespace cairn
         explicit VulkanInstance(APIInstanceMode mode = APIInstanceMode::Windowed);
         ~VulkanInstance() noexcept override;
 
+        // clang-format off
+        APIInstanceMode get_mode() const noexcept { return m_Mode; }
+
+        VkInstance get_vk_instance() const noexcept { return m_Instance; }
+#ifdef CAIRN_CONFIG_DEBUG
+        VkDebugUtilsMessengerEXT get_vk_debug_messenger() const noexcept { return m_DebugMessenger; }
+#endif
+        // clang-format on
+
     private:
         static void load_vulkan();
         void create_instance();
@@ -36,9 +42,6 @@ namespace cairn
 #ifdef CAIRN_CONFIG_DEBUG
         VkDebugUtilsMessengerEXT m_DebugMessenger = VK_NULL_HANDLE;
 #endif
-
-        friend class VulkanSurface;
-        friend class VulkanDevice;
     };
 
 }
