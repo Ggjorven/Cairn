@@ -24,8 +24,8 @@ namespace cairn
         ~VulkanDevice() noexcept override;
 
         // clang-format off
-        VkPhysicalDevice get_vk_physical_device() const noexcept { return m_PhysicalDevice; }
-        VkDevice get_vk_logical_device() const noexcept { return m_LogicalDevice; }
+        [[nodiscard]] VkPhysicalDevice get_vk_physical_device() const noexcept { return m_PhysicalDevice; }
+        [[nodiscard]] VkDevice get_vk_logical_device() const noexcept { return m_LogicalDevice; }
         // clang-format on
 
     private:

@@ -23,11 +23,11 @@ namespace cairn
         ~VulkanInstance() noexcept override;
 
         // clang-format off
-        APIInstanceMode get_mode() const noexcept { return m_Mode; }
+        [[nodiscard]] APIInstanceMode get_mode() const noexcept { return m_Mode; }
 
-        VkInstance get_vk_instance() const noexcept { return m_Instance; }
+        [[nodiscard]] VkInstance get_vk_instance() const noexcept { return m_Instance; }
 #ifdef CAIRN_CONFIG_DEBUG
-        VkDebugUtilsMessengerEXT get_vk_debug_messenger() const noexcept { return m_DebugMessenger; }
+        [[nodiscard]] VkDebugUtilsMessengerEXT get_vk_debug_messenger() const noexcept { return m_DebugMessenger; }
 #endif
         // clang-format on
 

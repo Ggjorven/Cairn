@@ -50,7 +50,7 @@ namespace cairn
         [[nodiscard]] static std::string_view get_platform_surface_name(bool headless = false) noexcept;
 
         // clang-format off
-        VkSurfaceKHR get_vk_surface() const noexcept { return m_Surface; }
+        [[nodiscard]] VkSurfaceKHR get_vk_surface() const noexcept { return m_Surface; }
         // clang-format on
 
     private:
