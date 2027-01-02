@@ -8,15 +8,18 @@ namespace cairn
     ////////////////////////////////////////////////////////////////////////////////////
     // Exceptions
     ////////////////////////////////////////////////////////////////////////////////////
-    CAIRN_EXCEPTION(WindowInvalidSpecificationException);
-    CAIRN_EXCEPTION(WindowPlatformNotInitializedException);
-    CAIRN_EXCEPTION(WindowCreateException);
+    CAIRN_EXCEPTION(WindowException);
+
+    CAIRN_DERIVE_EXCEPTION(WindowInvalidSpecificationException, WindowException);
+    CAIRN_DERIVE_EXCEPTION(WindowPlatformNotInitializedException, WindowException);
+    CAIRN_DERIVE_EXCEPTION(WindowCreateException, WindowException);
 
     ////////////////////////////////////////////////////////////////////////////////////
     // Window
     ////////////////////////////////////////////////////////////////////////////////////
     class Window
     {
+
         // TODO: Some kind of shared interface
     };
 
