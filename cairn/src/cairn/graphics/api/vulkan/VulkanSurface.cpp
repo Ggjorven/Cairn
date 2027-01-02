@@ -23,7 +23,17 @@ namespace cairn
         CAIRN_VERIFY(m_Instance.get_mode() == APIInstanceMode::Headless, APISurfaceIncompatibleException,
             "creating surface without a window even though the instance was not created with the headless mode");
 
-        create_surface(nullptr);
+        CAIRN_LOG_TRACE(LogSystem::Graphics, "Creating vulkan surface...");
+
+        // Headless
+        VkHeadlessSurfaceCreateInfoEXT createInfo = {};
+        createInfo.sType = VK_STRUCTURE_TYPE_HEADLESS_SURFACE_CREATE_INFO_EXT;
+        createInfo.pNext = nullptr;
+        createInfo.flags = 0;
+
+        CAIRN_VK_VERIFY(vkCreateHeadlessSurfaceEXT(m_Instance.get_vk_instance(), &createInfo, nullptr, &m_Surface));
+
+        CAIRN_LOG_TRACE(LogSystem::Graphics, "Successfully created vulkan surface.");
     }
 
     VulkanSurface::VulkanSurface(VulkanInstance& instance, Window& window)
@@ -56,12 +66,16 @@ namespace cairn
         CAIRN_VERIFY(m_Instance.get_mode() == APIInstanceMode::Windowed, APISurfaceIncompatibleException,
             "reattaching to surface with a window even though the instance was not created with the windowed mode");
 
+        CAIRN_LOG_TRACE(LogSystem::Graphics, "(Re-)attaching vulkan surface...");
+
 #ifdef CAIRN_PLATFORM_DESKTOP
         DesktopWindow& desktopWindow = static_cast<DesktopWindow&>(window);
-        create_surface(desktopWindow.m_Window);
+        m_Surface = desktopWindow.create_vk_surface(m_Instance.get_vk_instance());
 #else
-    #error Cairn Vulkan: No surface creation defined for the current platform.
+    #error Cairn Vulkan: No surface creation based on window defined for the current platform.
 #endif
+
+        CAIRN_LOG_TRACE(LogSystem::Graphics, "Succesfully (re-)attached vulkan surface.");
     }
 
     std::string_view VulkanSurface::get_platform_surface_name(bool headless) noexcept
@@ -88,34 +102,6 @@ namespace cairn
 #else
     #error Cairn Vulkan: Unsupported platform...
 #endif
-    }
-
-    void VulkanSurface::create_surface(void* nativeWindow)
-    {
-        CAIRN_LOG_TRACE(LogSystem::Graphics, "Creating vulkan surface...");
-
-        // Non-headless
-        if (nativeWindow != nullptr)
-        {
-#ifdef CAIRN_PLATFORM_DESKTOP
-            CAIRN_VK_VERIFY(glfwCreateWindowSurface(
-                m_Instance.get_vk_instance(), static_cast<GLFWwindow*>(nativeWindow), nullptr, &m_Surface));
-#else
-    #error Cairn Vulkan: No surface creation defined for the current platform.
-#endif
-        }
-        // Headless
-        else
-        {
-            VkHeadlessSurfaceCreateInfoEXT createInfo = {};
-            createInfo.sType = VK_STRUCTURE_TYPE_HEADLESS_SURFACE_CREATE_INFO_EXT;
-            createInfo.pNext = nullptr;
-            createInfo.flags = 0;
-
-            CAIRN_VK_VERIFY(vkCreateHeadlessSurfaceEXT(m_Instance.get_vk_instance(), &createInfo, nullptr, &m_Surface));
-        }
-
-        CAIRN_LOG_TRACE(LogSystem::Graphics, "Successfully created vulkan surface.");
     }
 
 }

@@ -245,4 +245,12 @@ namespace cairn
     {
         return m_Input;
     }
+
+    VkSurfaceKHR DesktopWindow::create_vk_surface(VkInstance instance) const
+    {
+        VkSurfaceKHR surface = VK_NULL_HANDLE;
+        CAIRN_VK_VERIFY(glfwCreateWindowSurface(instance, static_cast<GLFWwindow*>(m_Window), nullptr, &surface));
+        return surface;
+    }
+
 }

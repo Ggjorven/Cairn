@@ -54,10 +54,6 @@ namespace cairn
         // clang-format on
 
     private:
-        // NOTE: nullptr means headless
-        void create_surface(void* nativeWindow = nullptr);
-
-    private:
         VulkanInstance& m_Instance;
         VkSurfaceKHR m_Surface = VK_NULL_HANDLE;
     };

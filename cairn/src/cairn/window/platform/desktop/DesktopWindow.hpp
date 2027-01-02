@@ -5,9 +5,12 @@
 #include <functional>
 
 #include "cairn/core/Core.hpp"
+
 #include "cairn/window/Window.hpp"
 #include "cairn/window/platform/desktop/DesktopInput.hpp"
 #include "cairn/window/platform/desktop/DesktopEvents.hpp"
+
+#include "cairn/graphics/api/vulkan/detail/Vulkan.hpp"
 
 namespace cairn
 {
@@ -26,10 +29,12 @@ namespace cairn
         Visible = BIT(2),
         Maximized = BIT(3),
         AlwaysOnTop = BIT(4),
-        TransparentFramebuffer = BIT(5), // NOTE: This is not supported on all platforms and can be checked with
-                                         // has_transparent_framebuffer()
-                                         // For example on X11 with a graphics API other than OpenGL:
-                                         // https://github.com/glfw/glfw/issues/1683
+        /*
+         * @warning This is not supported on all platforms and can be checked with has_transparent_framebuffer()
+         * For example on X11 with a graphics API other than OpenGL:
+         * https://github.com/glfw/glfw/issues/1683
+         */
+        TransparentFramebuffer = BIT(5),
         Focused = BIT(6),
         FocusOnShow = BIT(7),
         CenterCursor = BIT(8),
@@ -72,7 +77,7 @@ namespace cairn
     class DesktopWindow : public Window
     {
     public:
-        /**
+        /*
          * @throws WindowInvalidSpecificationException if specification is invalid.
          * @throws WindowPlatformNotInitializedException if DesktopPlatform was not created/initialized beforehand.
          * @throws WindowCreateException if the platform fails to create the window according to the required specifications.
@@ -82,14 +87,14 @@ namespace cairn
         explicit DesktopWindow(const DesktopWindowSpecification& specs);
         ~DesktopWindow() noexcept;
 
-        /**
+        /*
          * @brief Sets the close flag for the window.
          *
          * This function doesn't actually close or destroy the window.
          * It just sets the close flag which causes is_open() to return false.
          */
         void close() noexcept;
-        /**
+        /*
          * @brief Force closes the window.
          *
          * This function set the window close flag, but also immediately destroys the window.
@@ -97,14 +102,24 @@ namespace cairn
         void force_close() noexcept;
 
         [[nodiscard]] bool is_open() const noexcept;
-        /**
+        /*
          * @brief Checks if the window's framebuffer is actually transparent.
          *
          * This is a function because not all systems
          */
         [[nodiscard]] bool has_transparent_framebuffer() const noexcept;
 
+        /*
+         * @brief Checks if the window's framebuffer is actually transparent.
+         */
         [[nodiscard]] const DesktopInput& get_input() const noexcept;
+
+        /*
+         * @throws APIOperationFailedException When a vulkan command returns anything but VK_SUCCESS.
+         *
+         * @warning This is an internal method.
+         */
+        [[nodiscard]] VkSurfaceKHR create_vk_surface(VkInstance instance) const;
 
     private:
         DesktopWindowSpecification m_Specification;
